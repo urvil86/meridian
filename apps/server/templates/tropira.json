@@ -1,0 +1,1008 @@
+{
+ "template": {
+  "id": "tropira",
+  "name": "Tropira · Programme and tender",
+  "family": "Programme and tender",
+  "therapyArea": "Vaccines",
+  "description": "Countries introduce on a financing calendar; routine coverage ramps; introduction campaigns run for two years; outbreaks add reactive demand; tenders award a probability-weighted share.",
+  "kind": "vaccine"
+ },
+ "model": {
+  "currency": "USD",
+  "volumeUnit": "doses",
+  "supply": {
+   "enabled": true,
+   "capacity": [
+    {
+     "driver": "cap"
+    },
+    {
+     "driver": "capAvail"
+    }
+   ],
+   "inventoryWeeks": "woc",
+   "returnsRate": "retR",
+   "returnsCredit": "retCredit",
+   "recognition": "sellIn"
+  },
+  "groups": [
+   "Population & burden",
+   "Policy & recommendation",
+   "Coverage & completion",
+   "Competition & share",
+   "Channel & access",
+   "Supply & phasing",
+   "Price & GTN",
+   "Launch & timing"
+  ],
+  "id": "tropira",
+  "name": "Tropira",
+  "meta": {
+   "brand": "Tropira",
+   "generic": "Two-dose tropical disease vaccine",
+   "code": "VX-640",
+   "therapyArea": "Vaccines",
+   "family": "Programme and tender",
+   "indication": "Routine and campaign immunisation in endemic countries",
+   "lifecycle": "Pre-launch",
+   "archetype": "Programme & tender · introductions on a financing calendar, campaigns and tender awards",
+   "description": "Countries introduce on a financing calendar; routine coverage ramps; introduction campaigns run for two years; outbreaks add reactive demand; tenders award a probability-weighted share.",
+   "question": "How large is the tender business through 2036, and how sensitive is it to introduction timing and a second supplier?"
+  },
+  "timeline": {
+   "start": "2026-01",
+   "end": "2038-12",
+   "yearStartMonth": 1
+  },
+  "markets": [
+   {
+    "id": "LAC",
+    "name": "Latin America and Caribbean"
+   },
+   {
+    "id": "AFR",
+    "name": "Africa (alliance-supported)"
+   },
+   {
+    "id": "SEA",
+    "name": "South and South-East Asia"
+   },
+   {
+    "id": "MEN",
+    "name": "Middle East and North Africa"
+   }
+  ],
+  "channels": [
+   {
+    "id": "c1",
+    "name": "Public tender"
+   },
+   {
+    "id": "c2",
+    "name": "Private and travel"
+   }
+  ],
+  "drivers": {
+   "target": {
+    "id": "target",
+    "label": "Routine target cohort entering the programme",
+    "group": "Population & burden",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "LAC": 10.5,
+     "AFR": 26,
+     "SEA": 24,
+     "MEN": 7.5
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "LAC": -0.004,
+      "AFR": 0.018,
+      "SEA": 0.002,
+      "MEN": 0.005
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "UN WPP birth cohorts; programme target ages (2026)",
+    "tags": [
+     "pop"
+    ]
+   },
+   "cov": {
+    "id": "cov",
+    "label": "Routine coverage (introduction timing and ramp)",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0
+    },
+    "status": "draft",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "path": {
+     "method": "points",
+     "points": {
+      "LAC": {
+       "2027": 0,
+       "2028": 0.253,
+       "2029": 0.507,
+       "2030": 0.76,
+       "2031": 0.76
+      },
+      "AFR": {
+       "2029": 0,
+       "2030": 0.136,
+       "2031": 0.272,
+       "2032": 0.408,
+       "2033": 0.544,
+       "2034": 0.68,
+       "2035": 0.68
+      },
+      "SEA": {
+       "2028": 0,
+       "2029": 0.2,
+       "2030": 0.4,
+       "2031": 0.6,
+       "2032": 0.8,
+       "2033": 0.8
+      },
+      "MEN": {
+       "2028": 0,
+       "2029": 0.18,
+       "2030": 0.36,
+       "2031": 0.54,
+       "2032": 0.72,
+       "2033": 0.72
+      }
+     }
+    },
+    "source": "Programme introduction calendars; coverage of comparable vaccines",
+    "tags": [
+     "coverage"
+    ]
+   },
+   "ret2": {
+    "id": "ret2",
+    "label": "Retention dose 1 → dose 2",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.9
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Comparable two-dose programme vaccines",
+    "tags": [
+     "ret"
+    ]
+   },
+   "waste": {
+    "id": "waste",
+    "label": "Wastage uplift (1 + open-vial wastage)",
+    "group": "Coverage & completion",
+    "unit": "ratio",
+    "kind": "value",
+    "value": {
+     "LAC": 1.12,
+     "AFR": 1.2,
+     "SEA": 1.15,
+     "MEN": 1.12
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Programme wastage reports"
+   },
+   "win": {
+    "id": "win",
+    "label": "Tender share (probability-weighted)",
+    "group": "Competition & share",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "LAC": 0.55,
+     "AFR": 0.42,
+     "SEA": 0.5,
+     "MEN": 0.48
+    },
+    "status": "draft",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "source": "Tender history, capacity and price position",
+    "tags": [
+     "share"
+    ]
+   },
+   "campSize": {
+    "id": "campSize",
+    "label": "Campaign target (multi-age cohorts)",
+    "group": "Population & burden",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "LAC": 52,
+     "AFR": 156,
+     "SEA": 120,
+     "MEN": 30
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Past multi-age campaigns"
+   },
+   "campPhase": {
+    "id": "campPhase",
+    "label": "Campaign phasing (share of target reached that year)",
+    "group": "Policy & recommendation",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "path": {
+     "method": "steps",
+     "points": {
+      "LAC": {
+       "2028": 1,
+       "2029": 0.6,
+       "2030": 0
+      },
+      "AFR": {
+       "2030": 1,
+       "2031": 0.6,
+       "2032": 0
+      },
+      "SEA": {
+       "2029": 1,
+       "2030": 0.6,
+       "2031": 0
+      },
+      "MEN": {
+       "2029": 1,
+       "2030": 0.6,
+       "2031": 0
+      }
+     }
+    },
+    "source": "Introduction plans: year 1 full, year 2 at 60%"
+   },
+   "campCov": {
+    "id": "campCov",
+    "label": "Campaign coverage",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "LAC": 0.8,
+     "AFR": 0.72,
+     "SEA": 0.78,
+     "MEN": 0.7
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Past campaign coverage surveys",
+    "tags": [
+     "coverage"
+    ]
+   },
+   "outbreak": {
+    "id": "outbreak",
+    "label": "Expected reactive doses from outbreaks per year",
+    "group": "Population & burden",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "LAC": 0.24,
+     "AFR": 0.9,
+     "SEA": 0.22,
+     "MEN": 0.08
+    },
+    "status": "confirmed",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "source": "Outbreak frequency × past response campaigns",
+    "tags": [
+     "outbreak"
+    ]
+   },
+   "introduced": {
+    "id": "introduced",
+    "label": "Vaccine introduced in the national programme",
+    "group": "Policy & recommendation",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "path": {
+     "method": "steps",
+     "points": {
+      "LAC": {
+       "2028": 1
+      },
+      "AFR": {
+       "2030": 1
+      },
+      "SEA": {
+       "2029": 1
+      },
+      "MEN": {
+       "2029": 1
+      }
+     }
+    },
+    "source": "National introduction calendars"
+   },
+   "mix_c1": {
+    "id": "mix_c1",
+    "label": "Share of demand through public tenders",
+    "group": "Channel & access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "LAC": 0.93,
+     "AFR": 0.98,
+     "SEA": 0.95,
+     "MEN": 0.9
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Channel analog"
+   },
+   "launch": {
+    "id": "launch",
+    "label": "Brand availability (prequalification)",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": {
+     "all": "2028-01"
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Prequalification timeline",
+    "tags": [
+     "launch"
+    ]
+   },
+   "t2p": {
+    "id": "t2p",
+    "label": "Years to full tender share",
+    "group": "Competition & share",
+    "unit": "years",
+    "kind": "value",
+    "value": {
+     "all": 0.25
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Tender cycle",
+    "tags": [
+     "t2p"
+    ]
+   },
+   "cap": {
+    "id": "cap",
+    "label": "Supply capacity, released doses per year",
+    "group": "Supply & phasing",
+    "unit": "count",
+    "kind": "value",
+    "value": {
+     "all": 70000000
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Supply planning",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "all": 0.02
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "S&OP supply plan (lots released); 18–36 month lead time",
+    "tags": [
+     "capacity"
+    ]
+   },
+   "capAvail": {
+    "id": "capAvail",
+    "label": "Expected capacity available after batch failures",
+    "group": "Supply & phasing",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.994
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Batch history: 5% chance of losing 12% of annual volume",
+    "tags": [
+     "capacity"
+    ]
+   },
+   "woc": {
+    "id": "woc",
+    "label": "Channel inventory cover (weeks)",
+    "group": "Supply & phasing",
+    "unit": "weeks",
+    "kind": "value",
+    "value": {
+     "LAC": 8,
+     "AFR": 10,
+     "SEA": 8,
+     "MEN": 8
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Distributor and ordering data"
+   },
+   "retR": {
+    "id": "retR",
+    "label": "Expired or returned doses (share of shipments)",
+    "group": "Supply & phasing",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.01
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "ERP returns history"
+   },
+   "retCredit": {
+    "id": "retCredit",
+    "label": "Credit given on returns",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.6
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Commercial terms",
+    "tags": [
+     "gtn"
+    ]
+   },
+   "price_c1": {
+    "id": "price_c1",
+    "label": "Price per dose · Public tender",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "LAC": 11.5,
+     "AFR": 4.8,
+     "SEA": 8.5,
+     "MEN": 14
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "all": -0.015
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "Contract and list price files (2026)",
+    "tags": [
+     "price",
+     "price_c1"
+    ]
+   },
+   "gtn_c1": {
+    "id": "gtn_c1",
+    "label": "Gross-to-net · Public tender",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "LAC": 0.03,
+     "AFR": 0.02,
+     "SEA": 0.03,
+     "MEN": 0.03
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Finance GTN instance",
+    "tags": [
+     "gtn"
+    ]
+   },
+   "price_c2": {
+    "id": "price_c2",
+    "label": "Price per dose · Private and travel",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "LAC": 38,
+     "AFR": 22,
+     "SEA": 26,
+     "MEN": 45
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "all": -0.015
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "Contract and list price files (2026)",
+    "tags": [
+     "price",
+     "price_c2"
+    ]
+   },
+   "gtn_c2": {
+    "id": "gtn_c2",
+    "label": "Gross-to-net · Private and travel",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.1
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Finance GTN instance",
+    "tags": [
+     "gtn"
+    ]
+   }
+  },
+  "flow": {
+   "roots": [
+    {
+     "id": "rt",
+     "label": "Routine cohort",
+     "children": [
+      {
+       "id": "cv",
+       "label": "Routine coverage",
+       "children": [
+        {
+         "id": "d1",
+         "label": "Two-dose course",
+         "children": [
+          {
+           "id": "r_w",
+           "label": "Wastage uplift",
+           "children": [
+            {
+             "id": "r_win",
+             "label": "Tender share",
+             "children": [
+              {
+               "id": "r_ch",
+               "label": "Channel",
+               "children": [
+                {
+                 "id": "r_c1",
+                 "label": "Public tender",
+                 "children": [],
+                 "type": "multiply",
+                 "factors": [],
+                 "shareDriver": "mix_c1",
+                 "channel": "c1",
+                 "revenue": {
+                  "price": "price_c1",
+                  "gtn": "gtn_c1",
+                  "channel": "c1"
+                 }
+                },
+                {
+                 "id": "r_c2",
+                 "label": "Private and travel",
+                 "children": [],
+                 "type": "multiply",
+                 "factors": [],
+                 "channel": "c2",
+                 "revenue": {
+                  "price": "price_c2",
+                  "gtn": "gtn_c2",
+                  "channel": "c2"
+                 }
+                }
+               ],
+               "type": "split"
+              }
+             ],
+             "type": "multiply",
+             "factors": [
+              {
+               "driver": "win",
+               "uptake": {
+                "launch": "launch",
+                "t2p": "t2p",
+                "curve": "linear"
+               }
+              }
+             ],
+             "tags": [
+              "brand"
+             ]
+            }
+           ],
+           "type": "multiply",
+           "factors": [
+            {
+             "driver": "waste"
+            }
+           ]
+          }
+         ],
+         "type": "schedule",
+         "variants": [
+          {
+           "label": "Course",
+           "doses": [
+            {
+             "label": "Dose 1",
+             "ageMonths": 0
+            },
+            {
+             "label": "Dose 2",
+             "ageMonths": 6,
+             "retention": "ret2"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "type": "multiply",
+       "factors": [
+        {
+         "driver": "cov"
+        }
+       ],
+       "tags": [
+        "patients"
+       ]
+      }
+     ],
+     "type": "population",
+     "driver": "target",
+     "scale": 1000000,
+     "mode": "annual",
+     "tags": [
+      "pop"
+     ]
+    },
+    {
+     "id": "cp",
+     "label": "Introduction campaign",
+     "children": [
+      {
+       "id": "cph",
+       "label": "Campaign year",
+       "children": [
+        {
+         "id": "cc",
+         "label": "Campaign coverage",
+         "children": [
+          {
+           "id": "d2",
+           "label": "Two-dose course",
+           "children": [
+            {
+             "id": "c_w",
+             "label": "Wastage uplift",
+             "children": [
+              {
+               "id": "c_win",
+               "label": "Tender share",
+               "children": [
+                {
+                 "id": "c_ch",
+                 "label": "Channel",
+                 "children": [
+                  {
+                   "id": "c_c1",
+                   "label": "Public tender",
+                   "children": [],
+                   "type": "multiply",
+                   "factors": [],
+                   "shareDriver": "mix_c1",
+                   "channel": "c1",
+                   "revenue": {
+                    "price": "price_c1",
+                    "gtn": "gtn_c1",
+                    "channel": "c1"
+                   }
+                  },
+                  {
+                   "id": "c_c2",
+                   "label": "Private and travel",
+                   "children": [],
+                   "type": "multiply",
+                   "factors": [],
+                   "channel": "c2",
+                   "revenue": {
+                    "price": "price_c2",
+                    "gtn": "gtn_c2",
+                    "channel": "c2"
+                   }
+                  }
+                 ],
+                 "type": "split"
+                }
+               ],
+               "type": "multiply",
+               "factors": [
+                {
+                 "driver": "win",
+                 "uptake": {
+                  "launch": "launch",
+                  "t2p": "t2p",
+                  "curve": "linear"
+                 }
+                }
+               ],
+               "tags": [
+                "brand"
+               ]
+              }
+             ],
+             "type": "multiply",
+             "factors": [
+              {
+               "driver": "waste"
+              }
+             ]
+            }
+           ],
+           "type": "schedule",
+           "variants": [
+            {
+             "label": "Course",
+             "doses": [
+              {
+               "label": "Dose 1",
+               "ageMonths": 0
+              },
+              {
+               "label": "Dose 2",
+               "ageMonths": 6,
+               "retention": "ret2"
+              }
+             ]
+            }
+           ]
+          }
+         ],
+         "type": "multiply",
+         "factors": [
+          {
+           "driver": "campCov"
+          }
+         ],
+         "tags": [
+          "patients"
+         ]
+        }
+       ],
+       "type": "multiply",
+       "factors": [
+        {
+         "driver": "campPhase"
+        }
+       ]
+      }
+     ],
+     "type": "population",
+     "driver": "campSize",
+     "scale": 1000000,
+     "mode": "annual"
+    },
+    {
+     "id": "ob",
+     "label": "Outbreak response",
+     "children": [
+      {
+       "id": "obi",
+       "label": "After introduction",
+       "children": [
+        {
+         "id": "ob_win",
+         "label": "Tender share",
+         "children": [],
+         "type": "multiply",
+         "factors": [
+          {
+           "driver": "win",
+           "uptake": {
+            "launch": "launch",
+            "t2p": "t2p",
+            "curve": "linear"
+           }
+          }
+         ],
+         "channel": "c1",
+         "revenue": {
+          "price": "price_c1",
+          "gtn": "gtn_c1",
+          "channel": "c1"
+         }
+        }
+       ],
+       "type": "multiply",
+       "factors": [
+        {
+         "driver": "introduced"
+        }
+       ]
+      }
+     ],
+     "type": "population",
+     "driver": "outbreak",
+     "scale": 1000000,
+     "mode": "annual"
+    }
+   ]
+  },
+  "events": [
+   {
+    "id": "e1",
+    "name": "Second prequalified supplier enters tenders",
+    "type": "Competitor launch",
+    "date": "2031-01",
+    "target": {
+     "driver": "win"
+    },
+    "effect": "multiply",
+    "magnitude": -0.22,
+    "shape": "ramp",
+    "enabled": true,
+    "source": "Pipeline watch",
+    "confidence": "medium",
+    "rampMonths": 36
+   },
+   {
+    "id": "e2",
+    "name": "Alliance co-financing approved for Africa",
+    "type": "Financing",
+    "date": "2030-01",
+    "target": {
+     "driver": "cov"
+    },
+    "effect": "multiply",
+    "magnitude": 0.1,
+    "shape": "ramp",
+    "enabled": false,
+    "source": "Agent monitor",
+    "confidence": "low",
+    "rampMonths": 24,
+    "markets": [
+     "AFR"
+    ]
+   },
+   {
+    "id": "e3",
+    "name": "Large outbreak triggers emergency stockpile order",
+    "type": "Outbreak",
+    "date": "2031-01",
+    "target": {
+     "driver": "outbreak"
+    },
+    "effect": "multiply",
+    "magnitude": 1.5,
+    "shape": "pulse",
+    "enabled": false,
+    "source": "Agent monitor",
+    "confidence": "low",
+    "pulseMonths": 12
+   },
+   {
+    "id": "e5",
+    "name": "Price cut to secure a multi-year tender",
+    "type": "Contracting",
+    "date": "2030-01",
+    "target": {
+     "tag": "price"
+    },
+    "effect": "multiply",
+    "magnitude": -0.1,
+    "shape": "step",
+    "enabled": false,
+    "source": "Agent monitor",
+    "confidence": "medium"
+   }
+  ],
+  "scenarios": [
+   {
+    "id": "base",
+    "name": "Base",
+    "kind": "base",
+    "probability": 0.5,
+    "narrative": "Staggered national introductions 2028–30, a second supplier from 2031, outbreak demand at expected value.",
+    "multipliers": {},
+    "events": {}
+   },
+   {
+    "id": "up",
+    "name": "Upside",
+    "kind": "upside",
+    "probability": 0.25,
+    "multipliers": {
+     "win": 1.1
+    },
+    "events": {
+     "e2": true,
+     "e3": true
+    },
+    "narrative": "Co-financing approved for Africa and a large outbreak triggers stockpile orders."
+   },
+   {
+    "id": "down",
+    "name": "Downside",
+    "kind": "downside",
+    "probability": 0.25,
+    "multipliers": {
+     "win": 0.9
+    },
+    "events": {
+     "e5": true
+    },
+    "narrative": "Introductions slip a year and a multi-year tender is won at a lower price.",
+    "launchShiftMonths": 12
+   }
+  ],
+  "uncertain": [
+   "win",
+   "campSize",
+   "campCov",
+   "waste",
+   "outbreak",
+   "price_c1",
+   "target"
+  ],
+  "valuation": {
+   "margin": 0.45,
+   "wacc": 0.1,
+   "baseYear": 2026,
+   "windowStart": 2027,
+   "windowEnd": 2036
+  }
+ }
+}

@@ -1,0 +1,2250 @@
+{
+ "template": {
+  "id": "respivia",
+  "name": "Respivia · Vaccines",
+  "family": "Market Stock-Flow · cohort depletion",
+  "therapyArea": "Vaccines",
+  "description": "Recommended age and risk cohorts carry an unvaccinated gap; each season captures part of it, while ageing-in, mortality and possible revaccination refill or drain the pool.",
+  "kind": "vaccine"
+ },
+ "model": {
+  "id": "vac",
+  "name": "Respivia",
+  "meta": {
+   "brand": "Respivia",
+   "generic": "RSV prefusion F vaccine",
+   "code": "FRX-112",
+   "therapyArea": "Vaccines",
+   "indication": "Prevention of RSV lower respiratory tract disease in older adults",
+   "moa": "Bivalent RSV prefusion F protein subunit vaccine",
+   "lifecycle": "Mature",
+   "lifecycleNote": "Launched Sep 2023 · 3 competitors in market",
+   "archetype": "Market Stock-Flow · cohort depletion",
+   "description": "Recommended age and risk cohorts carry an unvaccinated gap; each season captures part of it, while ageing-in, mortality and possible revaccination refill or drain the pool.",
+   "question": "With the 2023 backlog depleted, what is the steady-state season for Respivia, and how much would an ACIP revaccination recommendation add?",
+   "tpp": [
+    [
+     "Route & schedule",
+     "Single 0.5 mL IM dose; revaccination interval not yet recommended"
+    ],
+    [
+     "Efficacy",
+     "VE 82% vs RSV-LRTD in season 1; 74% across two seasons"
+    ],
+    [
+     "Recommendation",
+     "ACIP: all adults 75+; 60–74 and 50–59 at increased risk"
+    ],
+    [
+     "Channel",
+     "Retail pharmacy ~78%, physician office and LTC ~22%"
+    ],
+    [
+     "Competitive set",
+     "Adjuvanted protein vaccine, mRNA vaccine"
+    ]
+   ],
+   "analogs": [
+    {
+     "name": "Recombinant zoster vaccine, 50+",
+     "curve": [
+      0,
+      1,
+      0.95,
+      0.8,
+      0.72,
+      0.7
+     ]
+    },
+    {
+     "name": "PCV20, adults",
+     "curve": [
+      0,
+      1,
+      0.78,
+      0.66,
+      0.62,
+      0.6
+     ]
+    },
+    {
+     "name": "RSV class (observed)",
+     "curve": [
+      0,
+      1,
+      0.48,
+      0.5,
+      0.46,
+      0.45
+     ]
+    }
+   ],
+   "sources": [
+    [
+     "Pharmacy & medical claims",
+     "Doses by brand, channel, age",
+     "Snowflake · auto",
+     "Sep 2026",
+     "measured"
+    ],
+    [
+     "CDC RSVVaxView",
+     "Coverage by age group",
+     "Public registry",
+     "Jun 2026",
+     "measured"
+    ],
+    [
+     "Finance net sales",
+     "Net revenue by month",
+     "Snowflake · auto",
+     "Sep 2026",
+     "measured"
+    ],
+    [
+     "US Census projections",
+     "Cohort populations",
+     "Public registry",
+     "Jan 2026",
+     "measured"
+    ],
+    [
+     "ACIP meeting minutes",
+     "Recommendation timing",
+     "Manual upload",
+     "Jun 2026",
+     "assumed"
+    ],
+    [
+     "Finance GTN instance",
+     "GTN by channel",
+     "Model link · pinned",
+     "Sep 2026",
+     "assumed"
+    ]
+   ],
+   "status": "In progress"
+  },
+  "timeline": {
+   "start": "2023-01",
+   "end": "2037-12",
+   "yearStartMonth": 1
+  },
+  "currency": "USD",
+  "volumeUnit": "doses",
+  "markets": [
+   {
+    "id": "US",
+    "name": "United States"
+   }
+  ],
+  "channels": [],
+  "drivers": {
+   "pop75": {
+    "id": "pop75",
+    "label": "Adults 75+",
+    "group": "Epidemiology & funnel",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "US": 23.6
+    },
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.033
+     },
+     "from": "2023-01",
+     "step": "annual"
+    },
+    "tags": [],
+    "source": "US Census projections",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "pop60": {
+    "id": "pop60",
+    "label": "Adults 60–74",
+    "group": "Epidemiology & funnel",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "US": 57.9
+    },
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.008
+     },
+     "from": "2023-01",
+     "step": "annual"
+    },
+    "tags": [],
+    "source": "US Census projections",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "pop50": {
+    "id": "pop50",
+    "label": "Adults 50–59",
+    "group": "Epidemiology & funnel",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "US": 42.6
+    },
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.002
+     },
+     "from": "2023-01",
+     "step": "annual"
+    },
+    "tags": [],
+    "source": "US Census projections",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "risk60": {
+    "id": "risk60",
+    "label": "At increased risk · 60–74",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.48,
+    "tags": [],
+    "source": "NHIS chronic condition prevalence",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "risk50": {
+    "id": "risk50",
+    "label": "At increased risk · 50–59",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.32,
+    "tags": [],
+    "source": "NHIS chronic condition prevalence",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "ceil75": {
+    "id": "ceil75",
+    "label": "Coverage ceiling · 75+",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.58,
+    "tags": [],
+    "source": "Shingrix 2-dose completion + flu 75+ coverage analog",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "ceil60": {
+    "id": "ceil60",
+    "label": "Coverage ceiling · 60–74 at risk",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.42,
+    "tags": [],
+    "source": "Pneumococcal adult coverage analog",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "ceil50": {
+    "id": "ceil50",
+    "label": "Coverage ceiling · 50–59 at risk",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.3,
+    "tags": [],
+    "source": "Agent estimate from 50–64 pneumococcal coverage",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "draft"
+   },
+   "exit75": {
+    "id": "exit75",
+    "label": "Yearly cohort exit · 75+ (mortality)",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.075,
+    "tags": [],
+    "source": "CDC life tables",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "exit60": {
+    "id": "exit60",
+    "label": "Yearly cohort exit · 60–74",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.07,
+    "tags": [],
+    "source": "Life tables + ageing out",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "exit50": {
+    "id": "exit50",
+    "label": "Yearly cohort exit · 50–59",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.1,
+    "tags": [],
+    "source": "Ageing out",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "entry75": {
+    "id": "entry75",
+    "label": "Yearly ageing-in · 75+",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.115,
+    "tags": [],
+    "source": "Census single-year age",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "entry60": {
+    "id": "entry60",
+    "label": "Yearly ageing-in · 60–74",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.07,
+    "tags": [],
+    "source": "Census single-year age",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "entry50": {
+    "id": "entry50",
+    "label": "Yearly ageing-in · 50–59",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.1,
+    "tags": [],
+    "source": "Census single-year age",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "priorCov": {
+    "id": "priorCov",
+    "label": "Entrants already vaccinated",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.25,
+    "tags": [],
+    "source": "Coverage in feeder cohort",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "scdm": {
+    "id": "scdm",
+    "label": "Uptake under shared decision-making",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.7,
+    "tags": [],
+    "source": "Season 1 vs universal recommendation analog",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "capture1": {
+    "id": "capture1",
+    "label": "Launch-season capture of eligible gap",
+    "group": "Share & uptake",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.6,
+    "tags": [],
+    "source": "Calibrated to 2023–24 season",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "capture": {
+    "id": "capture",
+    "label": "Steady-state seasonal capture",
+    "group": "Share & uptake",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.3,
+    "tags": [
+     "capture"
+    ],
+    "source": "Agent calibration to 2024–25 and 2025–26 seasons",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "draft"
+   },
+   "share": {
+    "id": "share",
+    "label": "Brand share of doses",
+    "group": "Share & uptake",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.34
+    },
+    "tags": [
+     "share"
+    ],
+    "source": "Dose share from pharmacy claims",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "t2p": {
+    "id": "t2p",
+    "label": "Time to launch share (years)",
+    "group": "Share & uptake",
+    "unit": "years",
+    "kind": "value",
+    "value": 0.25,
+    "tags": [
+     "t2p"
+    ],
+    "source": "Vaccine launch analog",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "access": {
+    "id": "access",
+    "label": "Coverage (Part D $0 copay, commercial)",
+    "group": "Access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.98
+    },
+    "tags": [
+     "access"
+    ],
+    "source": "IRA Part D vaccine provision",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "accessStart": {
+    "id": "accessStart",
+    "label": "Coverage (Part D $0 copay, commercial) · at launch",
+    "group": "Access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.9
+    },
+    "status": "confirmed",
+    "source": "IRA Part D vaccine provision"
+   },
+   "accessMonths": {
+    "id": "accessMonths",
+    "label": "Coverage (Part D $0 copay, commercial) · months to mature",
+    "group": "Access",
+    "unit": "months",
+    "kind": "value",
+    "value": {
+     "US": 4
+    },
+    "status": "confirmed",
+    "source": "IRA Part D vaccine provision"
+   },
+   "price": {
+    "id": "price",
+    "label": "WAC per dose",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 295
+    },
+    "tags": [
+     "price"
+    ],
+    "source": "WAC list",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "priceInc": {
+    "id": "priceInc",
+    "label": "Annual price change",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "value",
+    "value": {
+     "US": 0.035
+    },
+    "tags": [],
+    "source": "Finance pricing policy",
+    "confidence": "medium",
+    "owner": "Forecast lead",
+    "status": "confirmed"
+   },
+   "gtn": {
+    "id": "gtn",
+    "label": "Gross-to-net",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.24
+    },
+    "path": {
+     "method": "target",
+     "to": {
+      "US": 0.3
+     },
+     "from": "2025-01",
+     "months": 36,
+     "curve": "linear"
+    },
+    "tags": [
+     "gtn"
+    ],
+    "source": "Finance GTN instance (governed)",
+    "confidence": "medium",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "anchorTau": {
+    "id": "anchorTau",
+    "label": "Re-anchor decay τ (months)",
+    "group": "Actuals & calibration",
+    "unit": "number",
+    "kind": "value",
+    "value": 12,
+    "tags": [],
+    "source": "Model standard",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "launch_V": {
+    "id": "launch_V",
+    "label": "Launch · Older adults",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": {
+     "US": "2023-09"
+    },
+    "tags": [
+     "launch"
+    ],
+    "status": "locked"
+   },
+   "recStart_c75": {
+    "id": "recStart_c75",
+    "label": "Recommendation starts · Adults 75+",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": "2023-06",
+    "status": "locked"
+   },
+   "recFull_c75": {
+    "id": "recFull_c75",
+    "label": "Full recommendation · Adults 75+",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": "2024-06",
+    "status": "locked"
+   },
+   "recStart_c60": {
+    "id": "recStart_c60",
+    "label": "Recommendation starts · 60–74 at increased risk",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": "2023-06",
+    "status": "locked"
+   },
+   "recFull_c60": {
+    "id": "recFull_c60",
+    "label": "Full recommendation · 60–74 at increased risk",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": "2024-06",
+    "status": "locked"
+   },
+   "recStart_c50": {
+    "id": "recStart_c50",
+    "label": "Recommendation starts · 50–59 at increased risk",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": "2025-06",
+    "status": "locked"
+   },
+   "recFull_c50": {
+    "id": "recFull_c50",
+    "label": "Full recommendation · 50–59 at increased risk",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": "2025-06",
+    "status": "locked"
+   }
+  },
+  "flow": {
+   "roots": [
+    {
+     "id": "c75_pop",
+     "type": "population",
+     "label": "Adults 75+",
+     "driver": "pop75",
+     "scale": 1000000,
+     "mode": "level",
+     "children": [
+      {
+       "id": "c75_gap",
+       "type": "coverageGap",
+       "label": "Vaccinated this month (class)",
+       "launch": "launch_V",
+       "ceiling": [
+        {
+         "driver": "ceil75"
+        }
+       ],
+       "exitRate": "exit75",
+       "entryRate": "entry75",
+       "entryFactors": [
+        {
+         "driver": "priorCov"
+        }
+       ],
+       "seasonStartMonth": 8,
+       "phase": [
+        0.031914893617021274,
+        0.010638297872340427,
+        0.010638297872340427,
+        0.0053191489361702135,
+        0.0053191489361702135,
+        0.010638297872340427,
+        0.021276595744680854,
+        0.10638297872340427,
+        0.2872340425531915,
+        0.3297872340425532,
+        0.18085106382978725,
+        0.06914893617021277
+       ],
+       "capture": "capture",
+       "firstSeasonCapture": "capture1",
+       "recommendation": {
+        "start": "recStart_c75",
+        "full": "recFull_c75",
+        "partial": "scdm"
+       },
+       "children": [
+        {
+         "id": "c75_share",
+         "type": "multiply",
+         "label": "Brand share",
+         "factors": [
+          {
+           "driver": "share",
+           "uptake": {
+            "launch": "launch_V",
+            "t2p": "t2p",
+            "curve": "fast"
+           },
+           "max": 0.95
+          }
+         ],
+         "children": [
+          {
+           "id": "c75_doses",
+           "type": "multiply",
+           "label": "Brand doses administered",
+           "factors": [
+            {
+             "driver": "access",
+             "ramp": {
+              "launch": "launch_V",
+              "from": "accessStart",
+              "months": "accessMonths"
+             }
+            }
+           ],
+           "tags": [
+            "patients"
+           ],
+           "revenue": {
+            "price": "price",
+            "gtn": "gtn",
+            "escalation": "priceInc",
+            "escalationLaunch": "launch_V"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c60_pop",
+     "type": "population",
+     "label": "60–74 at increased risk",
+     "driver": "pop60",
+     "scale": 1000000,
+     "mode": "level",
+     "children": [
+      {
+       "id": "c60_risk",
+       "type": "multiply",
+       "label": "At increased risk · 60–74",
+       "factors": [
+        {
+         "driver": "risk60"
+        }
+       ],
+       "children": [
+        {
+         "id": "c60_gap",
+         "type": "coverageGap",
+         "label": "Vaccinated this month (class)",
+         "launch": "launch_V",
+         "ceiling": [
+          {
+           "driver": "ceil60"
+          }
+         ],
+         "exitRate": "exit60",
+         "entryRate": "entry60",
+         "entryFactors": [
+          {
+           "driver": "priorCov"
+          }
+         ],
+         "seasonStartMonth": 8,
+         "phase": [
+          0.031914893617021274,
+          0.010638297872340427,
+          0.010638297872340427,
+          0.0053191489361702135,
+          0.0053191489361702135,
+          0.010638297872340427,
+          0.021276595744680854,
+          0.10638297872340427,
+          0.2872340425531915,
+          0.3297872340425532,
+          0.18085106382978725,
+          0.06914893617021277
+         ],
+         "capture": "capture",
+         "firstSeasonCapture": "capture1",
+         "recommendation": {
+          "start": "recStart_c60",
+          "full": "recFull_c60",
+          "partial": "scdm"
+         },
+         "children": [
+          {
+           "id": "c60_share",
+           "type": "multiply",
+           "label": "Brand share",
+           "factors": [
+            {
+             "driver": "share",
+             "uptake": {
+              "launch": "launch_V",
+              "t2p": "t2p",
+              "curve": "fast"
+             },
+             "max": 0.95
+            }
+           ],
+           "children": [
+            {
+             "id": "c60_doses",
+             "type": "multiply",
+             "label": "Brand doses administered",
+             "factors": [
+              {
+               "driver": "access",
+               "ramp": {
+                "launch": "launch_V",
+                "from": "accessStart",
+                "months": "accessMonths"
+               }
+              }
+             ],
+             "tags": [
+              "patients"
+             ],
+             "revenue": {
+              "price": "price",
+              "gtn": "gtn",
+              "escalation": "priceInc",
+              "escalationLaunch": "launch_V"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "c50_pop",
+     "type": "population",
+     "label": "50–59 at increased risk",
+     "driver": "pop50",
+     "scale": 1000000,
+     "mode": "level",
+     "children": [
+      {
+       "id": "c50_risk",
+       "type": "multiply",
+       "label": "At increased risk · 50–59",
+       "factors": [
+        {
+         "driver": "risk50"
+        }
+       ],
+       "children": [
+        {
+         "id": "c50_gap",
+         "type": "coverageGap",
+         "label": "Vaccinated this month (class)",
+         "launch": "launch_V",
+         "ceiling": [
+          {
+           "driver": "ceil50"
+          }
+         ],
+         "exitRate": "exit50",
+         "entryRate": "entry50",
+         "entryFactors": [
+          {
+           "driver": "priorCov"
+          }
+         ],
+         "seasonStartMonth": 8,
+         "phase": [
+          0.031914893617021274,
+          0.010638297872340427,
+          0.010638297872340427,
+          0.0053191489361702135,
+          0.0053191489361702135,
+          0.010638297872340427,
+          0.021276595744680854,
+          0.10638297872340427,
+          0.2872340425531915,
+          0.3297872340425532,
+          0.18085106382978725,
+          0.06914893617021277
+         ],
+         "capture": "capture",
+         "firstSeasonCapture": "capture1",
+         "recommendation": {
+          "start": "recStart_c50",
+          "full": "recFull_c50",
+          "partial": "scdm"
+         },
+         "children": [
+          {
+           "id": "c50_share",
+           "type": "multiply",
+           "label": "Brand share",
+           "factors": [
+            {
+             "driver": "share",
+             "uptake": {
+              "launch": "launch_V",
+              "t2p": "t2p",
+              "curve": "fast"
+             },
+             "max": 0.95
+            }
+           ],
+           "children": [
+            {
+             "id": "c50_doses",
+             "type": "multiply",
+             "label": "Brand doses administered",
+             "factors": [
+              {
+               "driver": "access",
+               "ramp": {
+                "launch": "launch_V",
+                "from": "accessStart",
+                "months": "accessMonths"
+               }
+              }
+             ],
+             "tags": [
+              "patients"
+             ],
+             "revenue": {
+              "price": "price",
+              "gtn": "gtn",
+              "escalation": "priceInc",
+              "escalationLaunch": "launch_V"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "events": [
+   {
+    "id": "v1",
+    "name": "mRNA RSV vaccine launches (competitor)",
+    "type": "Competitor launch",
+    "date": "2024-06",
+    "magnitude": -0.12,
+    "enabled": true,
+    "source": "Observed",
+    "confidence": "high",
+    "target": {
+     "tag": "share"
+    },
+    "effect": "multiply",
+    "shape": "ramp",
+    "rampMonths": 6
+   },
+   {
+    "id": "v2",
+    "name": "Retail pharmacy contracting win",
+    "type": "Contracting",
+    "date": "2025-08",
+    "magnitude": 0.07,
+    "enabled": true,
+    "source": "Signed contract",
+    "confidence": "high",
+    "target": {
+     "tag": "share"
+    },
+    "effect": "multiply",
+    "shape": "step"
+   },
+   {
+    "id": "v3",
+    "name": "ACIP revaccination recommendation (75+)",
+    "type": "Recommendation",
+    "date": "2028-06",
+    "magnitude": 0.35,
+    "scenarios": [
+     "up"
+    ],
+    "enabled": true,
+    "source": "Waning data; upside only",
+    "confidence": "low",
+    "target": {},
+    "effect": "stockShock",
+    "shape": "step",
+    "nodes": [
+     "c75_gap"
+    ]
+   },
+   {
+    "id": "v4",
+    "name": "Combination RSV + influenza vaccine (competitor)",
+    "type": "Competitor launch",
+    "date": "2029-08",
+    "magnitude": -0.15,
+    "enabled": true,
+    "source": "Competitor Ph3 timeline",
+    "confidence": "medium",
+    "target": {
+     "tag": "share"
+    },
+    "effect": "multiply",
+    "shape": "ramp",
+    "rampMonths": 12
+   }
+  ],
+  "scenarios": [
+   {
+    "id": "base",
+    "name": "Base",
+    "kind": "base",
+    "probability": 0.5,
+    "narrative": "No revaccination recommendation within the horizon; seasons run on ageing-in and the 50–59 expansion; a combination vaccine arrives in 2029.",
+    "multipliers": {},
+    "t2pShiftYears": 0,
+    "launchShiftMonths": 0,
+    "events": {}
+   },
+   {
+    "id": "up",
+    "name": "Upside",
+    "kind": "upside",
+    "probability": 0.25,
+    "narrative": "ACIP recommends revaccination of adults 75+ three years after the first dose from mid-2028, and pharmacists capture more of the gap.",
+    "multipliers": {
+     "capture": 1.15,
+     "share": 1.05
+    },
+    "t2pShiftYears": 0,
+    "launchShiftMonths": 0,
+    "events": {}
+   },
+   {
+    "id": "down",
+    "name": "Downside",
+    "kind": "downside",
+    "probability": 0.25,
+    "narrative": "Vaccine hesitancy holds 75+ coverage below 55% and the combination vaccine takes share faster.",
+    "multipliers": {
+     "capture": 0.85,
+     "share": 0.9,
+     "ceil75": 0.92
+    },
+    "t2pShiftYears": 0,
+    "launchShiftMonths": 0,
+    "events": {}
+   }
+  ],
+  "valuation": {
+   "margin": 0.65,
+   "wacc": 0.09,
+   "baseYear": 2026,
+   "windowStart": 2026,
+   "windowEnd": 2035
+  },
+  "uncertain": [
+   "ceil75",
+   "ceil60",
+   "ceil50",
+   "risk60",
+   "capture",
+   "share",
+   "priorCov",
+   "entry75",
+   "price",
+   "gtn",
+   "scdm"
+  ],
+  "groups": [
+   "Epidemiology & funnel",
+   "Share & uptake",
+   "Access",
+   "Persistence & dosing",
+   "Price & GTN",
+   "Launch & timing",
+   "Actuals & calibration"
+  ],
+  "actuals": {
+   "boundary": "2026-09",
+   "anchorWindow": 3,
+   "decayMonths": 12,
+   "nodes": {
+    "c75_doses": {
+     "US": {
+      "2023-09": 256338.45,
+      "2023-10": 470166.46,
+      "2023-11": 302280.49,
+      "2023-12": 120097.18,
+      "2024-01": 54436.62,
+      "2024-02": 18177.61,
+      "2024-03": 19097.83,
+      "2024-04": 9650.46,
+      "2024-05": 9724.06,
+      "2024-06": 19397.02,
+      "2024-07": 36766.21,
+      "2024-08": 163495.85,
+      "2024-09": 207882.38,
+      "2024-10": 233043.89,
+      "2024-11": 124804.52,
+      "2024-12": 46873.62,
+      "2025-01": 21286.04,
+      "2025-02": 7164.12,
+      "2025-03": 7249.56,
+      "2025-04": 3504.78,
+      "2025-05": 3557.66,
+      "2025-06": 7437.74,
+      "2025-07": 14680.99,
+      "2025-08": 55160.83,
+      "2025-09": 148297.81,
+      "2025-10": 169372.16,
+      "2025-11": 93657.44,
+      "2025-12": 34808.07,
+      "2026-01": 16038.58,
+      "2026-02": 5280.69,
+      "2026-03": 5227.45,
+      "2026-04": 2572.93,
+      "2026-05": 2631.17,
+      "2026-06": 5289.55,
+      "2026-07": 10489.05,
+      "2026-08": 41510.23,
+      "2026-09": 112509.3
+     }
+    },
+    "c60_doses": {
+     "US": {
+      "2023-09": 218714.76,
+      "2023-10": 409256.77,
+      "2023-11": 260923.68,
+      "2023-12": 98506.72,
+      "2024-01": 46202.65,
+      "2024-02": 16025.03,
+      "2024-03": 16173.73,
+      "2024-04": 8043.04,
+      "2024-05": 8121.92,
+      "2024-06": 16563.23,
+      "2024-07": 32006.64,
+      "2024-08": 130084.6,
+      "2024-09": 172583.81,
+      "2024-10": 191918.01,
+      "2024-11": 103895.96,
+      "2024-12": 37610.05,
+      "2025-01": 17823.58,
+      "2025-02": 5801.62,
+      "2025-03": 5757.2,
+      "2025-04": 2929.66,
+      "2025-05": 2906.69,
+      "2025-06": 6115.51,
+      "2025-07": 11910.97,
+      "2025-08": 42594.85,
+      "2025-09": 119097.78,
+      "2025-10": 136227.55,
+      "2025-11": 74039.96,
+      "2025-12": 27975.2,
+      "2026-01": 12587.62,
+      "2026-02": 4106.57,
+      "2026-03": 4168.74,
+      "2026-04": 2072.52,
+      "2026-05": 2113.11,
+      "2026-06": 4200.27,
+      "2026-07": 8257.3,
+      "2026-08": 30774.64,
+      "2026-09": 85055.54
+     }
+    },
+    "c50_doses": {
+     "US": {
+      "2025-06": 3589.45,
+      "2025-07": 7528,
+      "2025-08": 38238.12,
+      "2025-09": 107457.64,
+      "2025-10": 118860.96,
+      "2025-11": 67341.48,
+      "2025-12": 24430.59,
+      "2026-01": 11238.07,
+      "2026-02": 3837.25,
+      "2026-03": 3649.2,
+      "2026-04": 1836.66,
+      "2026-05": 1815.09,
+      "2026-06": 3689.08,
+      "2026-07": 7401.49,
+      "2026-08": 23946.06,
+      "2026-09": 63416.98
+     }
+    }
+   }
+  }
+ },
+ "seedVersions": [
+  {
+   "label": "OP27 · v1.0",
+   "note": "Submitted for the OP27 cycle",
+   "status": "published",
+   "at": "2026-06-15T10:00:00Z",
+   "model": {
+    "id": "vac",
+    "name": "Respivia",
+    "meta": {
+     "brand": "Respivia",
+     "generic": "RSV prefusion F vaccine",
+     "code": "FRX-112",
+     "therapyArea": "Vaccines",
+     "indication": "Prevention of RSV lower respiratory tract disease in older adults",
+     "moa": "Bivalent RSV prefusion F protein subunit vaccine",
+     "lifecycle": "Mature",
+     "lifecycleNote": "Launched Sep 2023 · 3 competitors in market",
+     "archetype": "Market Stock-Flow · cohort depletion",
+     "description": "Recommended age and risk cohorts carry an unvaccinated gap; each season captures part of it, while ageing-in, mortality and possible revaccination refill or drain the pool.",
+     "question": "With the 2023 backlog depleted, what is the steady-state season for Respivia, and how much would an ACIP revaccination recommendation add?",
+     "tpp": [
+      [
+       "Route & schedule",
+       "Single 0.5 mL IM dose; revaccination interval not yet recommended"
+      ],
+      [
+       "Efficacy",
+       "VE 82% vs RSV-LRTD in season 1; 74% across two seasons"
+      ],
+      [
+       "Recommendation",
+       "ACIP: all adults 75+; 60–74 and 50–59 at increased risk"
+      ],
+      [
+       "Channel",
+       "Retail pharmacy ~78%, physician office and LTC ~22%"
+      ],
+      [
+       "Competitive set",
+       "Adjuvanted protein vaccine, mRNA vaccine"
+      ]
+     ],
+     "analogs": [
+      {
+       "name": "Recombinant zoster vaccine, 50+",
+       "curve": [
+        0,
+        1,
+        0.95,
+        0.8,
+        0.72,
+        0.7
+       ]
+      },
+      {
+       "name": "PCV20, adults",
+       "curve": [
+        0,
+        1,
+        0.78,
+        0.66,
+        0.62,
+        0.6
+       ]
+      },
+      {
+       "name": "RSV class (observed)",
+       "curve": [
+        0,
+        1,
+        0.48,
+        0.5,
+        0.46,
+        0.45
+       ]
+      }
+     ],
+     "sources": [
+      [
+       "Pharmacy & medical claims",
+       "Doses by brand, channel, age",
+       "Snowflake · auto",
+       "Sep 2026",
+       "measured"
+      ],
+      [
+       "CDC RSVVaxView",
+       "Coverage by age group",
+       "Public registry",
+       "Jun 2026",
+       "measured"
+      ],
+      [
+       "Finance net sales",
+       "Net revenue by month",
+       "Snowflake · auto",
+       "Sep 2026",
+       "measured"
+      ],
+      [
+       "US Census projections",
+       "Cohort populations",
+       "Public registry",
+       "Jan 2026",
+       "measured"
+      ],
+      [
+       "ACIP meeting minutes",
+       "Recommendation timing",
+       "Manual upload",
+       "Jun 2026",
+       "assumed"
+      ],
+      [
+       "Finance GTN instance",
+       "GTN by channel",
+       "Model link · pinned",
+       "Sep 2026",
+       "assumed"
+      ]
+     ]
+    },
+    "timeline": {
+     "start": "2023-01",
+     "end": "2037-12",
+     "yearStartMonth": 1
+    },
+    "currency": "USD",
+    "volumeUnit": "doses",
+    "markets": [
+     {
+      "id": "US",
+      "name": "United States"
+     }
+    ],
+    "channels": [],
+    "drivers": {
+     "pop75": {
+      "id": "pop75",
+      "label": "Adults 75+",
+      "group": "Epidemiology & funnel",
+      "unit": "millions",
+      "kind": "value",
+      "value": {
+       "US": 23.6
+      },
+      "path": {
+       "method": "growth",
+       "growth": {
+        "US": 0.033
+       },
+       "from": "2023-01",
+       "step": "annual"
+      },
+      "tags": [],
+      "source": "US Census projections",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "pop60": {
+      "id": "pop60",
+      "label": "Adults 60–74",
+      "group": "Epidemiology & funnel",
+      "unit": "millions",
+      "kind": "value",
+      "value": {
+       "US": 57.9
+      },
+      "path": {
+       "method": "growth",
+       "growth": {
+        "US": 0.008
+       },
+       "from": "2023-01",
+       "step": "annual"
+      },
+      "tags": [],
+      "source": "US Census projections",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "pop50": {
+      "id": "pop50",
+      "label": "Adults 50–59",
+      "group": "Epidemiology & funnel",
+      "unit": "millions",
+      "kind": "value",
+      "value": {
+       "US": 42.6
+      },
+      "path": {
+       "method": "growth",
+       "growth": {
+        "US": 0.002
+       },
+       "from": "2023-01",
+       "step": "annual"
+      },
+      "tags": [],
+      "source": "US Census projections",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "risk60": {
+      "id": "risk60",
+      "label": "At increased risk · 60–74",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.48,
+      "tags": [],
+      "source": "NHIS chronic condition prevalence",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "risk50": {
+      "id": "risk50",
+      "label": "At increased risk · 50–59",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.32,
+      "tags": [],
+      "source": "NHIS chronic condition prevalence",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "ceil75": {
+      "id": "ceil75",
+      "label": "Coverage ceiling · 75+",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.58,
+      "tags": [],
+      "source": "Shingrix 2-dose completion + flu 75+ coverage analog",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "ceil60": {
+      "id": "ceil60",
+      "label": "Coverage ceiling · 60–74 at risk",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.42,
+      "tags": [],
+      "source": "Pneumococcal adult coverage analog",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "ceil50": {
+      "id": "ceil50",
+      "label": "Coverage ceiling · 50–59 at risk",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.3,
+      "tags": [],
+      "source": "Agent estimate from 50–64 pneumococcal coverage",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "draft"
+     },
+     "exit75": {
+      "id": "exit75",
+      "label": "Yearly cohort exit · 75+ (mortality)",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.075,
+      "tags": [],
+      "source": "CDC life tables",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "exit60": {
+      "id": "exit60",
+      "label": "Yearly cohort exit · 60–74",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.07,
+      "tags": [],
+      "source": "Life tables + ageing out",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "exit50": {
+      "id": "exit50",
+      "label": "Yearly cohort exit · 50–59",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.1,
+      "tags": [],
+      "source": "Ageing out",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "entry75": {
+      "id": "entry75",
+      "label": "Yearly ageing-in · 75+",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.115,
+      "tags": [],
+      "source": "Census single-year age",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "entry60": {
+      "id": "entry60",
+      "label": "Yearly ageing-in · 60–74",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.07,
+      "tags": [],
+      "source": "Census single-year age",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "entry50": {
+      "id": "entry50",
+      "label": "Yearly ageing-in · 50–59",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.1,
+      "tags": [],
+      "source": "Census single-year age",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "priorCov": {
+      "id": "priorCov",
+      "label": "Entrants already vaccinated",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.25,
+      "tags": [],
+      "source": "Coverage in feeder cohort",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "scdm": {
+      "id": "scdm",
+      "label": "Uptake under shared decision-making",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.7,
+      "tags": [],
+      "source": "Season 1 vs universal recommendation analog",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "capture1": {
+      "id": "capture1",
+      "label": "Launch-season capture of eligible gap",
+      "group": "Share & uptake",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.6,
+      "tags": [],
+      "source": "Calibrated to 2023–24 season",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "capture": {
+      "id": "capture",
+      "label": "Steady-state seasonal capture",
+      "group": "Share & uptake",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.28,
+      "tags": [
+       "capture"
+      ],
+      "source": "Agent calibration to 2024–25 and 2025–26 seasons",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "draft"
+     },
+     "share": {
+      "id": "share",
+      "label": "Brand share of doses",
+      "group": "Share & uptake",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.33
+      },
+      "tags": [
+       "share"
+      ],
+      "source": "Dose share from pharmacy claims",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "t2p": {
+      "id": "t2p",
+      "label": "Time to launch share (years)",
+      "group": "Share & uptake",
+      "unit": "years",
+      "kind": "value",
+      "value": 0.25,
+      "tags": [
+       "t2p"
+      ],
+      "source": "Vaccine launch analog",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "access": {
+      "id": "access",
+      "label": "Coverage (Part D $0 copay, commercial)",
+      "group": "Access",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.98
+      },
+      "tags": [
+       "access"
+      ],
+      "source": "IRA Part D vaccine provision",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "accessStart": {
+      "id": "accessStart",
+      "label": "Coverage (Part D $0 copay, commercial) · at launch",
+      "group": "Access",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.9
+      },
+      "status": "confirmed",
+      "source": "IRA Part D vaccine provision"
+     },
+     "accessMonths": {
+      "id": "accessMonths",
+      "label": "Coverage (Part D $0 copay, commercial) · months to mature",
+      "group": "Access",
+      "unit": "months",
+      "kind": "value",
+      "value": {
+       "US": 4
+      },
+      "status": "confirmed",
+      "source": "IRA Part D vaccine provision"
+     },
+     "price": {
+      "id": "price",
+      "label": "WAC per dose",
+      "group": "Price & GTN",
+      "unit": "currency",
+      "kind": "value",
+      "value": {
+       "US": 295
+      },
+      "tags": [
+       "price"
+      ],
+      "source": "WAC list",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "priceInc": {
+      "id": "priceInc",
+      "label": "Annual price change",
+      "group": "Price & GTN",
+      "unit": "pct",
+      "kind": "value",
+      "value": {
+       "US": 0.035
+      },
+      "tags": [],
+      "source": "Finance pricing policy",
+      "confidence": "medium",
+      "owner": "Forecast lead",
+      "status": "confirmed"
+     },
+     "gtn": {
+      "id": "gtn",
+      "label": "Gross-to-net",
+      "group": "Price & GTN",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.24
+      },
+      "path": {
+       "method": "target",
+       "to": {
+        "US": 0.28
+       },
+       "from": "2025-01",
+       "months": 36,
+       "curve": "linear"
+      },
+      "tags": [
+       "gtn"
+      ],
+      "source": "Finance GTN instance (governed)",
+      "confidence": "medium",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "anchorTau": {
+      "id": "anchorTau",
+      "label": "Re-anchor decay τ (months)",
+      "group": "Actuals & calibration",
+      "unit": "number",
+      "kind": "value",
+      "value": 12,
+      "tags": [],
+      "source": "Model standard",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "launch_V": {
+      "id": "launch_V",
+      "label": "Launch · Older adults",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": {
+       "US": "2023-09"
+      },
+      "tags": [
+       "launch"
+      ],
+      "status": "locked"
+     },
+     "recStart_c75": {
+      "id": "recStart_c75",
+      "label": "Recommendation starts · Adults 75+",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": "2023-06",
+      "status": "locked"
+     },
+     "recFull_c75": {
+      "id": "recFull_c75",
+      "label": "Full recommendation · Adults 75+",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": "2024-06",
+      "status": "locked"
+     },
+     "recStart_c60": {
+      "id": "recStart_c60",
+      "label": "Recommendation starts · 60–74 at increased risk",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": "2023-06",
+      "status": "locked"
+     },
+     "recFull_c60": {
+      "id": "recFull_c60",
+      "label": "Full recommendation · 60–74 at increased risk",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": "2024-06",
+      "status": "locked"
+     },
+     "recStart_c50": {
+      "id": "recStart_c50",
+      "label": "Recommendation starts · 50–59 at increased risk",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": "2025-06",
+      "status": "locked"
+     },
+     "recFull_c50": {
+      "id": "recFull_c50",
+      "label": "Full recommendation · 50–59 at increased risk",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": "2025-06",
+      "status": "locked"
+     }
+    },
+    "flow": {
+     "roots": [
+      {
+       "id": "c75_pop",
+       "type": "population",
+       "label": "Adults 75+",
+       "driver": "pop75",
+       "scale": 1000000,
+       "mode": "level",
+       "children": [
+        {
+         "id": "c75_gap",
+         "type": "coverageGap",
+         "label": "Vaccinated this month (class)",
+         "launch": "launch_V",
+         "ceiling": [
+          {
+           "driver": "ceil75"
+          }
+         ],
+         "exitRate": "exit75",
+         "entryRate": "entry75",
+         "entryFactors": [
+          {
+           "driver": "priorCov"
+          }
+         ],
+         "seasonStartMonth": 8,
+         "phase": [
+          0.031914893617021274,
+          0.010638297872340427,
+          0.010638297872340427,
+          0.0053191489361702135,
+          0.0053191489361702135,
+          0.010638297872340427,
+          0.021276595744680854,
+          0.10638297872340427,
+          0.2872340425531915,
+          0.3297872340425532,
+          0.18085106382978725,
+          0.06914893617021277
+         ],
+         "capture": "capture",
+         "firstSeasonCapture": "capture1",
+         "recommendation": {
+          "start": "recStart_c75",
+          "full": "recFull_c75",
+          "partial": "scdm"
+         },
+         "children": [
+          {
+           "id": "c75_share",
+           "type": "multiply",
+           "label": "Brand share",
+           "factors": [
+            {
+             "driver": "share",
+             "uptake": {
+              "launch": "launch_V",
+              "t2p": "t2p",
+              "curve": "fast"
+             },
+             "max": 0.95
+            }
+           ],
+           "children": [
+            {
+             "id": "c75_doses",
+             "type": "multiply",
+             "label": "Brand doses administered",
+             "factors": [
+              {
+               "driver": "access",
+               "ramp": {
+                "launch": "launch_V",
+                "from": "accessStart",
+                "months": "accessMonths"
+               }
+              }
+             ],
+             "tags": [
+              "patients"
+             ],
+             "revenue": {
+              "price": "price",
+              "gtn": "gtn",
+              "escalation": "priceInc",
+              "escalationLaunch": "launch_V"
+             }
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c60_pop",
+       "type": "population",
+       "label": "60–74 at increased risk",
+       "driver": "pop60",
+       "scale": 1000000,
+       "mode": "level",
+       "children": [
+        {
+         "id": "c60_risk",
+         "type": "multiply",
+         "label": "At increased risk · 60–74",
+         "factors": [
+          {
+           "driver": "risk60"
+          }
+         ],
+         "children": [
+          {
+           "id": "c60_gap",
+           "type": "coverageGap",
+           "label": "Vaccinated this month (class)",
+           "launch": "launch_V",
+           "ceiling": [
+            {
+             "driver": "ceil60"
+            }
+           ],
+           "exitRate": "exit60",
+           "entryRate": "entry60",
+           "entryFactors": [
+            {
+             "driver": "priorCov"
+            }
+           ],
+           "seasonStartMonth": 8,
+           "phase": [
+            0.031914893617021274,
+            0.010638297872340427,
+            0.010638297872340427,
+            0.0053191489361702135,
+            0.0053191489361702135,
+            0.010638297872340427,
+            0.021276595744680854,
+            0.10638297872340427,
+            0.2872340425531915,
+            0.3297872340425532,
+            0.18085106382978725,
+            0.06914893617021277
+           ],
+           "capture": "capture",
+           "firstSeasonCapture": "capture1",
+           "recommendation": {
+            "start": "recStart_c60",
+            "full": "recFull_c60",
+            "partial": "scdm"
+           },
+           "children": [
+            {
+             "id": "c60_share",
+             "type": "multiply",
+             "label": "Brand share",
+             "factors": [
+              {
+               "driver": "share",
+               "uptake": {
+                "launch": "launch_V",
+                "t2p": "t2p",
+                "curve": "fast"
+               },
+               "max": 0.95
+              }
+             ],
+             "children": [
+              {
+               "id": "c60_doses",
+               "type": "multiply",
+               "label": "Brand doses administered",
+               "factors": [
+                {
+                 "driver": "access",
+                 "ramp": {
+                  "launch": "launch_V",
+                  "from": "accessStart",
+                  "months": "accessMonths"
+                 }
+                }
+               ],
+               "tags": [
+                "patients"
+               ],
+               "revenue": {
+                "price": "price",
+                "gtn": "gtn",
+                "escalation": "priceInc",
+                "escalationLaunch": "launch_V"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "c50_pop",
+       "type": "population",
+       "label": "50–59 at increased risk",
+       "driver": "pop50",
+       "scale": 1000000,
+       "mode": "level",
+       "children": [
+        {
+         "id": "c50_risk",
+         "type": "multiply",
+         "label": "At increased risk · 50–59",
+         "factors": [
+          {
+           "driver": "risk50"
+          }
+         ],
+         "children": [
+          {
+           "id": "c50_gap",
+           "type": "coverageGap",
+           "label": "Vaccinated this month (class)",
+           "launch": "launch_V",
+           "ceiling": [
+            {
+             "driver": "ceil50"
+            }
+           ],
+           "exitRate": "exit50",
+           "entryRate": "entry50",
+           "entryFactors": [
+            {
+             "driver": "priorCov"
+            }
+           ],
+           "seasonStartMonth": 8,
+           "phase": [
+            0.031914893617021274,
+            0.010638297872340427,
+            0.010638297872340427,
+            0.0053191489361702135,
+            0.0053191489361702135,
+            0.010638297872340427,
+            0.021276595744680854,
+            0.10638297872340427,
+            0.2872340425531915,
+            0.3297872340425532,
+            0.18085106382978725,
+            0.06914893617021277
+           ],
+           "capture": "capture",
+           "firstSeasonCapture": "capture1",
+           "recommendation": {
+            "start": "recStart_c50",
+            "full": "recFull_c50",
+            "partial": "scdm"
+           },
+           "children": [
+            {
+             "id": "c50_share",
+             "type": "multiply",
+             "label": "Brand share",
+             "factors": [
+              {
+               "driver": "share",
+               "uptake": {
+                "launch": "launch_V",
+                "t2p": "t2p",
+                "curve": "fast"
+               },
+               "max": 0.95
+              }
+             ],
+             "children": [
+              {
+               "id": "c50_doses",
+               "type": "multiply",
+               "label": "Brand doses administered",
+               "factors": [
+                {
+                 "driver": "access",
+                 "ramp": {
+                  "launch": "launch_V",
+                  "from": "accessStart",
+                  "months": "accessMonths"
+                 }
+                }
+               ],
+               "tags": [
+                "patients"
+               ],
+               "revenue": {
+                "price": "price",
+                "gtn": "gtn",
+                "escalation": "priceInc",
+                "escalationLaunch": "launch_V"
+               }
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "events": [
+     {
+      "id": "v1",
+      "name": "mRNA RSV vaccine launches (competitor)",
+      "type": "Competitor launch",
+      "date": "2024-06",
+      "magnitude": -0.12,
+      "enabled": true,
+      "source": "Observed",
+      "confidence": "high",
+      "target": {
+       "tag": "share"
+      },
+      "effect": "multiply",
+      "shape": "ramp",
+      "rampMonths": 6
+     },
+     {
+      "id": "v2",
+      "name": "Retail pharmacy contracting win",
+      "type": "Contracting",
+      "date": "2025-08",
+      "magnitude": 0.07,
+      "enabled": false,
+      "source": "Signed contract",
+      "confidence": "high",
+      "target": {
+       "tag": "share"
+      },
+      "effect": "multiply",
+      "shape": "step"
+     },
+     {
+      "id": "v3",
+      "name": "ACIP revaccination recommendation (75+)",
+      "type": "Recommendation",
+      "date": "2028-06",
+      "magnitude": 0.35,
+      "scenarios": [
+       "up"
+      ],
+      "enabled": true,
+      "source": "Waning data; upside only",
+      "confidence": "low",
+      "target": {},
+      "effect": "stockShock",
+      "shape": "step",
+      "nodes": [
+       "c75_gap"
+      ]
+     },
+     {
+      "id": "v4",
+      "name": "Combination RSV + influenza vaccine (competitor)",
+      "type": "Competitor launch",
+      "date": "2029-08",
+      "magnitude": -0.15,
+      "enabled": true,
+      "source": "Competitor Ph3 timeline",
+      "confidence": "medium",
+      "target": {
+       "tag": "share"
+      },
+      "effect": "multiply",
+      "shape": "ramp",
+      "rampMonths": 12
+     }
+    ],
+    "scenarios": [
+     {
+      "id": "base",
+      "name": "Base",
+      "kind": "base",
+      "probability": 0.5,
+      "narrative": "No revaccination recommendation within the horizon; seasons run on ageing-in and the 50–59 expansion; a combination vaccine arrives in 2029.",
+      "multipliers": {},
+      "t2pShiftYears": 0,
+      "launchShiftMonths": 0,
+      "events": {}
+     },
+     {
+      "id": "up",
+      "name": "Upside",
+      "kind": "upside",
+      "probability": 0.25,
+      "narrative": "ACIP recommends revaccination of adults 75+ three years after the first dose from mid-2028, and pharmacists capture more of the gap.",
+      "multipliers": {
+       "capture": 1.15,
+       "share": 1.05
+      },
+      "t2pShiftYears": 0,
+      "launchShiftMonths": 0,
+      "events": {}
+     },
+     {
+      "id": "down",
+      "name": "Downside",
+      "kind": "downside",
+      "probability": 0.25,
+      "narrative": "Vaccine hesitancy holds 75+ coverage below 55% and the combination vaccine takes share faster.",
+      "multipliers": {
+       "capture": 0.85,
+       "share": 0.9,
+       "ceil75": 0.92
+      },
+      "t2pShiftYears": 0,
+      "launchShiftMonths": 0,
+      "events": {}
+     }
+    ],
+    "valuation": {
+     "margin": 0.65,
+     "wacc": 0.09,
+     "baseYear": 2026,
+     "windowStart": 2026,
+     "windowEnd": 2035
+    },
+    "uncertain": [
+     "ceil75",
+     "ceil60",
+     "ceil50",
+     "risk60",
+     "capture",
+     "share",
+     "priorCov",
+     "entry75",
+     "price",
+     "gtn",
+     "scdm"
+    ],
+    "groups": [
+     "Epidemiology & funnel",
+     "Share & uptake",
+     "Access",
+     "Persistence & dosing",
+     "Price & GTN",
+     "Launch & timing",
+     "Actuals & calibration"
+    ]
+   }
+  }
+ ]
+}

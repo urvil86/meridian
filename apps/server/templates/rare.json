@@ -1,0 +1,1531 @@
+{
+ "template": {
+  "id": "rare",
+  "name": "Hemavia · Rare disease",
+  "family": "Backlog depletion · one-time therapy",
+  "therapyArea": "Rare disease",
+  "description": "A prevalent pool of eligible, willing patients is treated once. Treatment-centre capacity caps throughput, and the backlog depletes towards an incident run-rate.",
+  "kind": "drug"
+ },
+ "model": {
+  "id": "rare",
+  "name": "Hemavia",
+  "meta": {
+   "brand": "Hemavia",
+   "generic": "velparvogene ripavec",
+   "code": "FRX-731",
+   "therapyArea": "Rare disease",
+   "indication": "Adults with severe or moderately severe hemophilia B",
+   "moa": "AAV5 gene therapy delivering Factor IX-Padua",
+   "lifecycle": "Launch",
+   "lifecycleNote": "FDA approved Jan 2026 · EMA opinion expected Q4 2026",
+   "archetype": "Backlog depletion · one-time therapy",
+   "description": "A prevalent pool of eligible, willing patients is treated once. Treatment-centre capacity caps throughput, and the backlog depletes towards an incident run-rate.",
+   "question": "How large is the treatable backlog, how quickly can qualified centres work through it, and what does the revenue curve look like once the bolus is spent?",
+   "tpp": [
+    [
+     "Route & schedule",
+     "Single IV infusion, 2×10¹³ gc/kg"
+    ],
+    [
+     "Pivotal data",
+     "Mean FIX activity 36% at 3 yrs; ABR reduced 64% vs prophylaxis"
+    ],
+    [
+     "Eligibility",
+     "No FIX inhibitors; AAV5 NAb titre below threshold; no advanced liver disease"
+    ],
+    [
+     "Contracting",
+     "Outcomes-based warranty: partial refund if FIX < 5% at 3 yrs"
+    ],
+    [
+     "Delivery",
+     "Infusion at qualified hemophilia treatment centres only"
+    ]
+   ],
+   "analogs": [
+    {
+     "name": "AAV FIX gene therapy, 1st to market",
+     "curve": [
+      0,
+      0.25,
+      0.55,
+      0.85,
+      1,
+      0.92
+     ]
+    },
+    {
+     "name": "SMA gene therapy (paediatric)",
+     "curve": [
+      0,
+      0.7,
+      1,
+      0.92,
+      0.8,
+      0.72
+     ]
+    },
+    {
+     "name": "Retinal gene therapy (RPE65)",
+     "curve": [
+      0,
+      0.6,
+      1,
+      0.85,
+      0.7,
+      0.62
+     ]
+    }
+   ],
+   "sources": [
+    [
+     "CDC Community Counts (HTC surveillance)",
+     "Prevalence, severity, age",
+     "Public registry",
+     "Mar 2026",
+     "measured"
+    ],
+    [
+     "WFH Annual Global Survey",
+     "EU5 prevalence",
+     "Public registry",
+     "Nov 2025",
+     "measured"
+    ],
+    [
+     "Hub & specialty distributor",
+     "Infusions by month, centre",
+     "Snowflake · auto",
+     "Sep 2026",
+     "measured"
+    ],
+    [
+     "Site activation tracker",
+     "Qualified centres, slots",
+     "Manual upload",
+     "Sep 2026",
+     "measured"
+    ],
+    [
+     "Patient survey (n=210)",
+     "Willingness to consider",
+     "Manual upload",
+     "Apr 2026",
+     "proxied"
+    ],
+    [
+     "Finance GTN instance",
+     "GTN incl. warranty accrual",
+     "Model link · pinned",
+     "Sep 2026",
+     "assumed"
+    ]
+   ],
+   "status": "In progress"
+  },
+  "timeline": {
+   "start": "2023-01",
+   "end": "2037-12",
+   "yearStartMonth": 1
+  },
+  "currency": "USD",
+  "volumeUnit": "vial kits",
+  "markets": [
+   {
+    "id": "US",
+    "name": "United States"
+   },
+   {
+    "id": "EU5",
+    "name": "EU5",
+    "note": "DE, FR, IT, ES, UK"
+   }
+  ],
+  "channels": [],
+  "drivers": {
+   "pop": {
+    "id": "pop",
+    "label": "Male population",
+    "group": "Epidemiology & funnel",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "US": 167.5,
+     "EU5": 158.8
+    },
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.005,
+      "EU5": 0.001
+     },
+     "from": "2023-01",
+     "step": "annual"
+    },
+    "tags": [],
+    "source": "US Census; Eurostat",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "prev": {
+    "id": "prev",
+    "label": "Hemophilia B prevalence per 100k males",
+    "group": "Epidemiology & funnel",
+    "unit": "per100k",
+    "kind": "value",
+    "value": {
+     "US": 3.6,
+     "EU5": 3.2
+    },
+    "tags": [],
+    "source": "CDC Community Counts; WFH Annual Global Survey",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "confirmed"
+   },
+   "sev": {
+    "id": "sev",
+    "label": "Severe or moderately severe (FIX ≤ 2%)",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.55,
+    "tags": [],
+    "source": "Registry severity split",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "adult": {
+    "id": "adult",
+    "label": "Adults (18+)",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.78,
+    "tags": [],
+    "source": "Registry age distribution",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "elig": {
+    "id": "elig",
+    "label": "Clinically eligible (no inhibitor, NAb−, liver OK)",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.72,
+     "EU5": 0.7
+    },
+    "tags": [],
+    "source": "Pivotal screening yield + NAb seroprevalence",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "willing": {
+    "id": "willing",
+    "label": "Willing to consider gene therapy",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.42,
+     "EU5": 0.38
+    },
+    "path": {
+     "method": "target",
+     "to": {
+      "US": 0.55,
+      "EU5": 0.5
+     },
+     "from": {
+      "US": "2026-02",
+      "EU5": "2027-03"
+     },
+     "months": 48,
+     "curve": "linear"
+    },
+    "tags": [
+     "willing"
+    ],
+    "source": "Agent estimate from patient survey (n=210) and HTC interviews",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "draft"
+   },
+   "incRate": {
+    "id": "incRate",
+    "label": "Yearly new eligible patients (% of base)",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.022,
+    "tags": [],
+    "source": "Age-in + new diagnoses",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "hazard": {
+    "id": "hazard",
+    "label": "Monthly treatment rate among willing",
+    "group": "Share & uptake",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.018,
+     "EU5": 0.014
+    },
+    "tags": [
+     "hazard"
+    ],
+    "source": "Agent estimate, calibrated to first 8 months of US actuals",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "draft"
+   },
+   "shareGT": {
+    "id": "shareGT",
+    "label": "Share of gene-therapy decisions",
+    "group": "Share & uptake",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.62,
+     "EU5": 0.55
+    },
+    "tags": [
+     "share"
+    ],
+    "source": "HTC physician survey; 1 competitor on market",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "t2pGT": {
+    "id": "t2pGT",
+    "label": "Years to peak share",
+    "group": "Share & uptake",
+    "unit": "years",
+    "kind": "value",
+    "value": 2,
+    "tags": [
+     "t2p"
+    ],
+    "source": "Gene-therapy analogs",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "access": {
+    "id": "access",
+    "label": "Payer approval rate",
+    "group": "Access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.9,
+     "EU5": 0.8
+    },
+    "tags": [
+     "access"
+    ],
+    "source": "Payer policy tracking; outcomes-based contracts signed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "accessStart": {
+    "id": "accessStart",
+    "label": "Payer approval rate · at launch",
+    "group": "Access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.55,
+     "EU5": 0.3
+    },
+    "status": "confirmed",
+    "source": "Payer policy tracking; outcomes-based contracts signed"
+   },
+   "accessMonths": {
+    "id": "accessMonths",
+    "label": "Payer approval rate · months to mature",
+    "group": "Access",
+    "unit": "months",
+    "kind": "value",
+    "value": {
+     "US": 12,
+     "EU5": 24
+    },
+    "status": "confirmed",
+    "source": "Payer policy tracking; outcomes-based contracts signed"
+   },
+   "centers": {
+    "id": "centers",
+    "label": "Qualified treatment centres (mature)",
+    "group": "Access",
+    "unit": "number",
+    "kind": "value",
+    "value": {
+     "US": 32,
+     "EU5": 24
+    },
+    "tags": [],
+    "source": "Site activation plan",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "centersMonths": {
+    "id": "centersMonths",
+    "label": "Qualified treatment centres (mature) · months to mature",
+    "group": "Access",
+    "unit": "months",
+    "kind": "value",
+    "value": {
+     "US": 30,
+     "EU5": 36
+    },
+    "status": "confirmed",
+    "source": "Site activation plan"
+   },
+   "slots": {
+    "id": "slots",
+    "label": "Infusion slots per centre per month",
+    "group": "Access",
+    "unit": "number",
+    "kind": "value",
+    "value": {
+     "US": 0.3,
+     "EU5": 0.28
+    },
+    "tags": [],
+    "source": "Site capacity survey",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "kits": {
+    "id": "kits",
+    "label": "Vial kits per patient (weight-based)",
+    "group": "Persistence & dosing",
+    "unit": "number",
+    "kind": "value",
+    "value": 9.2,
+    "tags": [],
+    "source": "Weight distribution × kit configuration",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "price": {
+    "id": "price",
+    "label": "One-time price per patient",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 3400000,
+     "EU5": 2800000
+    },
+    "tags": [
+     "price"
+    ],
+    "source": "Launch WAC; EU5 expected net list",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "priceInc": {
+    "id": "priceInc",
+    "label": "Annual price change",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "value",
+    "value": 0,
+    "tags": [],
+    "source": "Finance pricing policy",
+    "confidence": "medium",
+    "owner": "Forecast lead",
+    "status": "confirmed"
+   },
+   "gtn": {
+    "id": "gtn",
+    "label": "Gross-to-net (incl. warranty accrual)",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.16,
+     "EU5": 0.2
+    },
+    "tags": [
+     "gtn"
+    ],
+    "source": "Finance GTN instance: 12% base + 4% warranty accrual",
+    "confidence": "medium",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "launch_HB": {
+    "id": "launch_HB",
+    "label": "Launch · Hemophilia B",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": {
+     "US": "2026-02",
+     "EU5": "2027-03"
+    },
+    "tags": [
+     "launch"
+    ],
+    "status": "locked"
+   }
+  },
+  "flow": {
+   "roots": [
+    {
+     "id": "HB_pop",
+     "type": "population",
+     "label": "Male population",
+     "driver": "pop",
+     "scale": 1000000,
+     "mode": "level",
+     "notes": "Adult hemophilia B",
+     "children": [
+      {
+       "id": "HB_prev",
+       "type": "multiply",
+       "label": "Hemophilia B",
+       "factors": [
+        {
+         "driver": "prev"
+        }
+       ],
+       "scale": 0.00001,
+       "children": [
+        {
+         "id": "HB_sev",
+         "type": "multiply",
+         "label": "Severe / mod-severe",
+         "factors": [
+          {
+           "driver": "sev"
+          }
+         ],
+         "children": [
+          {
+           "id": "HB_adult",
+           "type": "multiply",
+           "label": "Adults",
+           "factors": [
+            {
+             "driver": "adult"
+            }
+           ],
+           "children": [
+            {
+             "id": "HB_elig",
+             "type": "multiply",
+             "label": "Clinically eligible",
+             "factors": [
+              {
+               "driver": "elig"
+              }
+             ],
+             "children": [
+              {
+               "id": "HB_willing",
+               "type": "multiply",
+               "label": "Willing to consider",
+               "factors": [
+                {
+                 "driver": "willing"
+                }
+               ],
+               "children": [
+                {
+                 "id": "HB_treated",
+                 "type": "depletion",
+                 "label": "Patients treated with the brand",
+                 "launch": "launch_HB",
+                 "inflowRate": "incRate",
+                 "tags": [
+                  "patients"
+                 ],
+                 "hazard": [
+                  {
+                   "driver": "hazard"
+                  },
+                  {
+                   "driver": "access",
+                   "ramp": {
+                    "launch": "launch_HB",
+                    "from": "accessStart",
+                    "months": "accessMonths"
+                   }
+                  }
+                 ],
+                 "share": [
+                  {
+                   "driver": "shareGT",
+                   "uptake": {
+                    "launch": "launch_HB",
+                    "t2p": "t2pGT",
+                    "curve": "fast"
+                   },
+                   "max": 0.95
+                  }
+                 ],
+                 "capacity": [
+                  {
+                   "driver": "centers",
+                   "ramp": {
+                    "launch": "launch_HB",
+                    "months": "centersMonths",
+                    "offset": 1
+                   }
+                  },
+                  {
+                   "driver": "slots"
+                  }
+                 ],
+                 "revenue": {
+                  "price": "price",
+                  "gtn": "gtn",
+                  "escalation": "priceInc",
+                  "escalationLaunch": "launch_HB"
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "events": [
+   {
+    "id": "r1",
+    "name": "CMS Cell & Gene Therapy Access Model",
+    "type": "Market access",
+    "date": "2026-07",
+    "magnitude": 0.08,
+    "markets": [
+     "US"
+    ],
+    "enabled": true,
+    "source": "CMMI model participation",
+    "confidence": "high",
+    "target": {
+     "tag": "access"
+    },
+    "effect": "multiply",
+    "shape": "step"
+   },
+   {
+    "id": "r2",
+    "name": "5-year durability data presented (ASH 2027)",
+    "type": "Clinical readout",
+    "date": "2027-12",
+    "magnitude": 0.12,
+    "enabled": true,
+    "source": "Long-term follow-up study",
+    "confidence": "medium",
+    "target": {
+     "tag": "willing"
+    },
+    "effect": "multiply",
+    "shape": "ramp",
+    "rampMonths": 12
+   },
+   {
+    "id": "r3",
+    "name": "Next-generation competitor gene therapy approved",
+    "type": "Competitor launch",
+    "date": "2028-09",
+    "magnitude": -0.18,
+    "enabled": true,
+    "source": "Competitor BLA timeline",
+    "confidence": "medium",
+    "target": {
+     "tag": "share"
+    },
+    "effect": "multiply",
+    "shape": "ramp",
+    "rampMonths": 12
+   },
+   {
+    "id": "r4",
+    "name": "Liver-safety label update pauses new infusions",
+    "type": "Safety",
+    "date": "2029-03",
+    "magnitude": -0.4,
+    "scenarios": [
+     "down"
+    ],
+    "enabled": true,
+    "source": "Downside narrative only",
+    "confidence": "low",
+    "target": {
+     "tag": "hazard"
+    },
+    "effect": "multiply",
+    "shape": "pulse",
+    "pulseMonths": 9
+   }
+  ],
+  "scenarios": [
+   {
+    "id": "base",
+    "name": "Base",
+    "kind": "base",
+    "probability": 0.5,
+    "narrative": "Steady centre activation to 32 US sites; durability data lifts willingness; a next-gen competitor arrives in late 2028.",
+    "multipliers": {},
+    "t2pShiftYears": 0,
+    "launchShiftMonths": 0,
+    "events": {}
+   },
+   {
+    "id": "up",
+    "name": "Upside",
+    "kind": "upside",
+    "probability": 0.25,
+    "narrative": "Outcomes-based contracts unlock faster payer approval and centres add infusion capacity; more patients move to treatment each month.",
+    "multipliers": {
+     "willing": 1.15,
+     "hazard": 1.2,
+     "slots": 1.2
+    },
+    "t2pShiftYears": 0,
+    "launchShiftMonths": 0,
+    "events": {}
+   },
+   {
+    "id": "down",
+    "name": "Downside",
+    "kind": "downside",
+    "probability": 0.25,
+    "narrative": "A liver-safety label update pauses infusions for nine months and patients wait for next-generation options.",
+    "multipliers": {
+     "willing": 0.85,
+     "hazard": 0.75,
+     "shareGT": 0.85
+    },
+    "t2pShiftYears": 0,
+    "launchShiftMonths": 0,
+    "events": {}
+   }
+  ],
+  "valuation": {
+   "margin": 0.68,
+   "wacc": 0.09,
+   "baseYear": 2026,
+   "windowStart": 2026,
+   "windowEnd": 2035
+  },
+  "uncertain": [
+   "prev",
+   "sev",
+   "elig",
+   "willing",
+   "hazard",
+   "shareGT",
+   "access",
+   "centers",
+   "slots",
+   "price",
+   "gtn",
+   "incRate"
+  ],
+  "groups": [
+   "Epidemiology & funnel",
+   "Share & uptake",
+   "Access",
+   "Persistence & dosing",
+   "Price & GTN",
+   "Launch & timing",
+   "Actuals & calibration"
+  ]
+ },
+ "seedVersions": [
+  {
+   "label": "Launch plan · v1.0",
+   "note": "Submitted for the OP27 cycle",
+   "status": "published",
+   "at": "2026-06-15T10:00:00Z",
+   "model": {
+    "id": "rare",
+    "name": "Hemavia",
+    "meta": {
+     "brand": "Hemavia",
+     "generic": "velparvogene ripavec",
+     "code": "FRX-731",
+     "therapyArea": "Rare disease",
+     "indication": "Adults with severe or moderately severe hemophilia B",
+     "moa": "AAV5 gene therapy delivering Factor IX-Padua",
+     "lifecycle": "Launch",
+     "lifecycleNote": "FDA approved Jan 2026 · EMA opinion expected Q4 2026",
+     "archetype": "Backlog depletion · one-time therapy",
+     "description": "A prevalent pool of eligible, willing patients is treated once. Treatment-centre capacity caps throughput, and the backlog depletes towards an incident run-rate.",
+     "question": "How large is the treatable backlog, how quickly can qualified centres work through it, and what does the revenue curve look like once the bolus is spent?",
+     "tpp": [
+      [
+       "Route & schedule",
+       "Single IV infusion, 2×10¹³ gc/kg"
+      ],
+      [
+       "Pivotal data",
+       "Mean FIX activity 36% at 3 yrs; ABR reduced 64% vs prophylaxis"
+      ],
+      [
+       "Eligibility",
+       "No FIX inhibitors; AAV5 NAb titre below threshold; no advanced liver disease"
+      ],
+      [
+       "Contracting",
+       "Outcomes-based warranty: partial refund if FIX < 5% at 3 yrs"
+      ],
+      [
+       "Delivery",
+       "Infusion at qualified hemophilia treatment centres only"
+      ]
+     ],
+     "analogs": [
+      {
+       "name": "AAV FIX gene therapy, 1st to market",
+       "curve": [
+        0,
+        0.25,
+        0.55,
+        0.85,
+        1,
+        0.92
+       ]
+      },
+      {
+       "name": "SMA gene therapy (paediatric)",
+       "curve": [
+        0,
+        0.7,
+        1,
+        0.92,
+        0.8,
+        0.72
+       ]
+      },
+      {
+       "name": "Retinal gene therapy (RPE65)",
+       "curve": [
+        0,
+        0.6,
+        1,
+        0.85,
+        0.7,
+        0.62
+       ]
+      }
+     ],
+     "sources": [
+      [
+       "CDC Community Counts (HTC surveillance)",
+       "Prevalence, severity, age",
+       "Public registry",
+       "Mar 2026",
+       "measured"
+      ],
+      [
+       "WFH Annual Global Survey",
+       "EU5 prevalence",
+       "Public registry",
+       "Nov 2025",
+       "measured"
+      ],
+      [
+       "Hub & specialty distributor",
+       "Infusions by month, centre",
+       "Snowflake · auto",
+       "Sep 2026",
+       "measured"
+      ],
+      [
+       "Site activation tracker",
+       "Qualified centres, slots",
+       "Manual upload",
+       "Sep 2026",
+       "measured"
+      ],
+      [
+       "Patient survey (n=210)",
+       "Willingness to consider",
+       "Manual upload",
+       "Apr 2026",
+       "proxied"
+      ],
+      [
+       "Finance GTN instance",
+       "GTN incl. warranty accrual",
+       "Model link · pinned",
+       "Sep 2026",
+       "assumed"
+      ]
+     ]
+    },
+    "timeline": {
+     "start": "2023-01",
+     "end": "2037-12",
+     "yearStartMonth": 1
+    },
+    "currency": "USD",
+    "volumeUnit": "vial kits",
+    "markets": [
+     {
+      "id": "US",
+      "name": "United States"
+     },
+     {
+      "id": "EU5",
+      "name": "EU5",
+      "note": "DE, FR, IT, ES, UK"
+     }
+    ],
+    "channels": [],
+    "drivers": {
+     "pop": {
+      "id": "pop",
+      "label": "Male population",
+      "group": "Epidemiology & funnel",
+      "unit": "millions",
+      "kind": "value",
+      "value": {
+       "US": 167.5,
+       "EU5": 158.8
+      },
+      "path": {
+       "method": "growth",
+       "growth": {
+        "US": 0.005,
+        "EU5": 0.001
+       },
+       "from": "2023-01",
+       "step": "annual"
+      },
+      "tags": [],
+      "source": "US Census; Eurostat",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "prev": {
+      "id": "prev",
+      "label": "Hemophilia B prevalence per 100k males",
+      "group": "Epidemiology & funnel",
+      "unit": "per100k",
+      "kind": "value",
+      "value": {
+       "US": 3.6,
+       "EU5": 3.2
+      },
+      "tags": [],
+      "source": "CDC Community Counts; WFH Annual Global Survey",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "confirmed"
+     },
+     "sev": {
+      "id": "sev",
+      "label": "Severe or moderately severe (FIX ≤ 2%)",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.55,
+      "tags": [],
+      "source": "Registry severity split",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "adult": {
+      "id": "adult",
+      "label": "Adults (18+)",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.78,
+      "tags": [],
+      "source": "Registry age distribution",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "elig": {
+      "id": "elig",
+      "label": "Clinically eligible (no inhibitor, NAb−, liver OK)",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.72,
+       "EU5": 0.7
+      },
+      "tags": [],
+      "source": "Pivotal screening yield + NAb seroprevalence",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "willing": {
+      "id": "willing",
+      "label": "Willing to consider gene therapy",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.42,
+       "EU5": 0.38
+      },
+      "path": {
+       "method": "target",
+       "to": {
+        "US": 0.5,
+        "EU5": 0.46
+       },
+       "from": {
+        "US": "2026-02",
+        "EU5": "2027-03"
+       },
+       "months": 48,
+       "curve": "linear"
+      },
+      "tags": [
+       "willing"
+      ],
+      "source": "Agent estimate from patient survey (n=210) and HTC interviews",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "draft"
+     },
+     "incRate": {
+      "id": "incRate",
+      "label": "Yearly new eligible patients (% of base)",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.022,
+      "tags": [],
+      "source": "Age-in + new diagnoses",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "hazard": {
+      "id": "hazard",
+      "label": "Monthly treatment rate among willing",
+      "group": "Share & uptake",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.022,
+       "EU5": 0.016
+      },
+      "tags": [
+       "hazard"
+      ],
+      "source": "Agent estimate, calibrated to first 8 months of US actuals",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "draft"
+     },
+     "shareGT": {
+      "id": "shareGT",
+      "label": "Share of gene-therapy decisions",
+      "group": "Share & uptake",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.62,
+       "EU5": 0.55
+      },
+      "tags": [
+       "share"
+      ],
+      "source": "HTC physician survey; 1 competitor on market",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "t2pGT": {
+      "id": "t2pGT",
+      "label": "Years to peak share",
+      "group": "Share & uptake",
+      "unit": "years",
+      "kind": "value",
+      "value": 2,
+      "tags": [
+       "t2p"
+      ],
+      "source": "Gene-therapy analogs",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "access": {
+      "id": "access",
+      "label": "Payer approval rate",
+      "group": "Access",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.9,
+       "EU5": 0.8
+      },
+      "tags": [
+       "access"
+      ],
+      "source": "Payer policy tracking; outcomes-based contracts signed",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "accessStart": {
+      "id": "accessStart",
+      "label": "Payer approval rate · at launch",
+      "group": "Access",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.55,
+       "EU5": 0.3
+      },
+      "status": "confirmed",
+      "source": "Payer policy tracking; outcomes-based contracts signed"
+     },
+     "accessMonths": {
+      "id": "accessMonths",
+      "label": "Payer approval rate · months to mature",
+      "group": "Access",
+      "unit": "months",
+      "kind": "value",
+      "value": {
+       "US": 12,
+       "EU5": 24
+      },
+      "status": "confirmed",
+      "source": "Payer policy tracking; outcomes-based contracts signed"
+     },
+     "centers": {
+      "id": "centers",
+      "label": "Qualified treatment centres (mature)",
+      "group": "Access",
+      "unit": "number",
+      "kind": "value",
+      "value": {
+       "US": 28,
+       "EU5": 24
+      },
+      "tags": [],
+      "source": "Site activation plan",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "centersMonths": {
+      "id": "centersMonths",
+      "label": "Qualified treatment centres (mature) · months to mature",
+      "group": "Access",
+      "unit": "months",
+      "kind": "value",
+      "value": {
+       "US": 30,
+       "EU5": 36
+      },
+      "status": "confirmed",
+      "source": "Site activation plan"
+     },
+     "slots": {
+      "id": "slots",
+      "label": "Infusion slots per centre per month",
+      "group": "Access",
+      "unit": "number",
+      "kind": "value",
+      "value": {
+       "US": 0.3,
+       "EU5": 0.28
+      },
+      "tags": [],
+      "source": "Site capacity survey",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "kits": {
+      "id": "kits",
+      "label": "Vial kits per patient (weight-based)",
+      "group": "Persistence & dosing",
+      "unit": "number",
+      "kind": "value",
+      "value": 9.2,
+      "tags": [],
+      "source": "Weight distribution × kit configuration",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "price": {
+      "id": "price",
+      "label": "One-time price per patient",
+      "group": "Price & GTN",
+      "unit": "currency",
+      "kind": "value",
+      "value": {
+       "US": 3400000,
+       "EU5": 2800000
+      },
+      "tags": [
+       "price"
+      ],
+      "source": "Launch WAC; EU5 expected net list",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "priceInc": {
+      "id": "priceInc",
+      "label": "Annual price change",
+      "group": "Price & GTN",
+      "unit": "pct",
+      "kind": "value",
+      "value": 0,
+      "tags": [],
+      "source": "Finance pricing policy",
+      "confidence": "medium",
+      "owner": "Forecast lead",
+      "status": "confirmed"
+     },
+     "gtn": {
+      "id": "gtn",
+      "label": "Gross-to-net (incl. warranty accrual)",
+      "group": "Price & GTN",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.16,
+       "EU5": 0.2
+      },
+      "tags": [
+       "gtn"
+      ],
+      "source": "Finance GTN instance: 12% base + 4% warranty accrual",
+      "confidence": "medium",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "launch_HB": {
+      "id": "launch_HB",
+      "label": "Launch · Hemophilia B",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": {
+       "US": "2026-02",
+       "EU5": "2027-03"
+      },
+      "tags": [
+       "launch"
+      ],
+      "status": "locked"
+     }
+    },
+    "flow": {
+     "roots": [
+      {
+       "id": "HB_pop",
+       "type": "population",
+       "label": "Male population",
+       "driver": "pop",
+       "scale": 1000000,
+       "mode": "level",
+       "notes": "Adult hemophilia B",
+       "children": [
+        {
+         "id": "HB_prev",
+         "type": "multiply",
+         "label": "Hemophilia B",
+         "factors": [
+          {
+           "driver": "prev"
+          }
+         ],
+         "scale": 0.00001,
+         "children": [
+          {
+           "id": "HB_sev",
+           "type": "multiply",
+           "label": "Severe / mod-severe",
+           "factors": [
+            {
+             "driver": "sev"
+            }
+           ],
+           "children": [
+            {
+             "id": "HB_adult",
+             "type": "multiply",
+             "label": "Adults",
+             "factors": [
+              {
+               "driver": "adult"
+              }
+             ],
+             "children": [
+              {
+               "id": "HB_elig",
+               "type": "multiply",
+               "label": "Clinically eligible",
+               "factors": [
+                {
+                 "driver": "elig"
+                }
+               ],
+               "children": [
+                {
+                 "id": "HB_willing",
+                 "type": "multiply",
+                 "label": "Willing to consider",
+                 "factors": [
+                  {
+                   "driver": "willing"
+                  }
+                 ],
+                 "children": [
+                  {
+                   "id": "HB_treated",
+                   "type": "depletion",
+                   "label": "Patients treated with the brand",
+                   "launch": "launch_HB",
+                   "inflowRate": "incRate",
+                   "tags": [
+                    "patients"
+                   ],
+                   "hazard": [
+                    {
+                     "driver": "hazard"
+                    },
+                    {
+                     "driver": "access",
+                     "ramp": {
+                      "launch": "launch_HB",
+                      "from": "accessStart",
+                      "months": "accessMonths"
+                     }
+                    }
+                   ],
+                   "share": [
+                    {
+                     "driver": "shareGT",
+                     "uptake": {
+                      "launch": "launch_HB",
+                      "t2p": "t2pGT",
+                      "curve": "fast"
+                     },
+                     "max": 0.95
+                    }
+                   ],
+                   "capacity": [
+                    {
+                     "driver": "centers",
+                     "ramp": {
+                      "launch": "launch_HB",
+                      "months": "centersMonths",
+                      "offset": 1
+                     }
+                    },
+                    {
+                     "driver": "slots"
+                    }
+                   ],
+                   "revenue": {
+                    "price": "price",
+                    "gtn": "gtn",
+                    "escalation": "priceInc",
+                    "escalationLaunch": "launch_HB"
+                   }
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "events": [
+     {
+      "id": "r1",
+      "name": "CMS Cell & Gene Therapy Access Model",
+      "type": "Market access",
+      "date": "2026-07",
+      "magnitude": 0.08,
+      "markets": [
+       "US"
+      ],
+      "enabled": false,
+      "source": "CMMI model participation",
+      "confidence": "high",
+      "target": {
+       "tag": "access"
+      },
+      "effect": "multiply",
+      "shape": "step"
+     },
+     {
+      "id": "r2",
+      "name": "5-year durability data presented (ASH 2027)",
+      "type": "Clinical readout",
+      "date": "2027-12",
+      "magnitude": 0.12,
+      "enabled": true,
+      "source": "Long-term follow-up study",
+      "confidence": "medium",
+      "target": {
+       "tag": "willing"
+      },
+      "effect": "multiply",
+      "shape": "ramp",
+      "rampMonths": 12
+     },
+     {
+      "id": "r3",
+      "name": "Next-generation competitor gene therapy approved",
+      "type": "Competitor launch",
+      "date": "2028-09",
+      "magnitude": -0.18,
+      "enabled": true,
+      "source": "Competitor BLA timeline",
+      "confidence": "medium",
+      "target": {
+       "tag": "share"
+      },
+      "effect": "multiply",
+      "shape": "ramp",
+      "rampMonths": 12
+     },
+     {
+      "id": "r4",
+      "name": "Liver-safety label update pauses new infusions",
+      "type": "Safety",
+      "date": "2029-03",
+      "magnitude": -0.4,
+      "scenarios": [
+       "down"
+      ],
+      "enabled": true,
+      "source": "Downside narrative only",
+      "confidence": "low",
+      "target": {
+       "tag": "hazard"
+      },
+      "effect": "multiply",
+      "shape": "pulse",
+      "pulseMonths": 9
+     }
+    ],
+    "scenarios": [
+     {
+      "id": "base",
+      "name": "Base",
+      "kind": "base",
+      "probability": 0.5,
+      "narrative": "Steady centre activation to 32 US sites; durability data lifts willingness; a next-gen competitor arrives in late 2028.",
+      "multipliers": {},
+      "t2pShiftYears": 0,
+      "launchShiftMonths": 0,
+      "events": {}
+     },
+     {
+      "id": "up",
+      "name": "Upside",
+      "kind": "upside",
+      "probability": 0.25,
+      "narrative": "Outcomes-based contracts unlock faster payer approval and centres add infusion capacity; more patients move to treatment each month.",
+      "multipliers": {
+       "willing": 1.15,
+       "hazard": 1.2,
+       "slots": 1.2
+      },
+      "t2pShiftYears": 0,
+      "launchShiftMonths": 0,
+      "events": {}
+     },
+     {
+      "id": "down",
+      "name": "Downside",
+      "kind": "downside",
+      "probability": 0.25,
+      "narrative": "A liver-safety label update pauses infusions for nine months and patients wait for next-generation options.",
+      "multipliers": {
+       "willing": 0.85,
+       "hazard": 0.75,
+       "shareGT": 0.85
+      },
+      "t2pShiftYears": 0,
+      "launchShiftMonths": 0,
+      "events": {}
+     }
+    ],
+    "valuation": {
+     "margin": 0.68,
+     "wacc": 0.09,
+     "baseYear": 2026,
+     "windowStart": 2026,
+     "windowEnd": 2035
+    },
+    "uncertain": [
+     "prev",
+     "sev",
+     "elig",
+     "willing",
+     "hazard",
+     "shareGT",
+     "access",
+     "centers",
+     "slots",
+     "price",
+     "gtn",
+     "incRate"
+    ],
+    "groups": [
+     "Epidemiology & funnel",
+     "Share & uptake",
+     "Access",
+     "Persistence & dosing",
+     "Price & GTN",
+     "Launch & timing",
+     "Actuals & calibration"
+    ]
+   }
+  }
+ ]
+}

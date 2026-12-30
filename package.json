@@ -1,0 +1,21 @@
+{
+  "name": "meridian",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Meridian — deterministic, flow-based pharma forecasting platform",
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w @meridian/server & npm run dev -w @meridian/web",
+    "build": "npm run build -w @meridian/web",
+    "start": "npm run start -w @meridian/server",
+    "test": "npm test -w @meridian/engine && npm test -w @meridian/server",
+    "typecheck": "tsc -p packages/engine && tsc -p apps/server && tsc -p apps/web",
+    "claude:token": "env -i HOME=\"$HOME\" PATH=/usr/bin:/bin TERM=\"$TERM\" ./node_modules/@anthropic-ai/claude-agent-sdk-darwin-arm64/claude setup-token"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "tsx": "^4.21.0",
+    "@types/node": "^22.19.0"
+  }
+}

@@ -1,0 +1,2479 @@
+{
+ "template": {
+  "id": "onc",
+  "name": "Orvanza · Oncology",
+  "family": "Patient-Flow · incidence-led",
+  "therapyArea": "Oncology",
+  "description": "Incident patients flow through line of therapy and a biomarker gate; new-start cohorts decay with duration of therapy.",
+  "kind": "drug"
+ },
+ "model": {
+  "id": "onc",
+  "name": "Orvanza",
+  "meta": {
+   "brand": "Orvanza",
+   "generic": "oravatamab deruxtecan",
+   "code": "FRX-217",
+   "therapyArea": "Oncology",
+   "indication": "2L+ metastatic NSCLC, c-Met protein high",
+   "moa": "c-Met–directed antibody–drug conjugate (topo-I payload)",
+   "lifecycle": "Pre-launch",
+   "lifecycleNote": "BLA under priority review · PDUFA Jun 2027",
+   "archetype": "Patient-Flow · incidence-led",
+   "description": "Incident patients flow through line of therapy and a biomarker gate; new-start cohorts decay with duration of therapy.",
+   "question": "What is the global net revenue potential of Orvanza in 2L+ c-Met high NSCLC, and how much does the EGFR-mutant expansion add?",
+   "tpp": [
+    [
+     "Route & schedule",
+     "IV infusion, 2.4 mg/kg every 3 weeks"
+    ],
+    [
+     "Presentation",
+     "100 mg lyophilised vial"
+    ],
+    [
+     "Pivotal data",
+     "Ph2 ORR 34% in c-Met high (n=172); confirmatory Ph3 vs docetaxel ongoing"
+    ],
+    [
+     "Differentiation",
+     "First ADC with a c-Met high companion IHC assay"
+    ],
+    [
+     "Companion diagnostic",
+     "c-Met IHC (≥50% tumour cells 3+)"
+    ]
+   ],
+   "analogs": [
+    {
+     "name": "HER2 ADC, HER2-low mBC (2L+)",
+     "curve": [
+      0,
+      0.38,
+      0.74,
+      0.93,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "TROP2 ADC, 2L mTNBC",
+     "curve": [
+      0,
+      0.3,
+      0.62,
+      0.86,
+      0.97,
+      1
+     ]
+    },
+    {
+     "name": "3rd-gen EGFR TKI, T790M 2L",
+     "curve": [
+      0,
+      0.45,
+      0.83,
+      1,
+      1,
+      0.98
+     ]
+    }
+   ],
+   "sources": [
+    [
+     "SEER*Explorer 2024",
+     "Incidence, histology, stage",
+     "Public registry",
+     "Apr 2026",
+     "measured"
+    ],
+    [
+     "GLOBOCAN 2022",
+     "EU5, Japan incidence",
+     "Public registry",
+     "Feb 2024",
+     "measured"
+    ],
+    [
+     "Oncology EHR cohort (RWD)",
+     "Line-of-therapy attrition, DoT",
+     "Snowflake · auto",
+     "Sep 2026",
+     "measured"
+    ],
+    [
+     "Conjoint study (n=150)",
+     "Peak share, order of entry",
+     "Manual upload",
+     "Jul 2026",
+     "proxied"
+    ],
+    [
+     "Payer research (n=39)",
+     "Access timing by market",
+     "Manual upload",
+     "Aug 2026",
+     "proxied"
+    ],
+    [
+     "Finance GTN instance",
+     "Gross-to-net by market",
+     "Model link · pinned",
+     "Sep 2026",
+     "assumed"
+    ]
+   ],
+   "status": "In progress"
+  },
+  "timeline": {
+   "start": "2023-01",
+   "end": "2037-12",
+   "yearStartMonth": 1
+  },
+  "currency": "USD",
+  "volumeUnit": "vials",
+  "markets": [
+   {
+    "id": "US",
+    "name": "United States"
+   },
+   {
+    "id": "EU5",
+    "name": "EU5",
+    "note": "DE, FR, IT, ES, UK"
+   },
+   {
+    "id": "JP",
+    "name": "Japan"
+   }
+  ],
+  "channels": [],
+  "drivers": {
+   "pop": {
+    "id": "pop",
+    "label": "Total population",
+    "group": "Epidemiology & funnel",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "US": 336.8,
+     "EU5": 325.5,
+     "JP": 124.4
+    },
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.005,
+      "EU5": 0.001,
+      "JP": -0.005
+     },
+     "from": "2023-01",
+     "step": "annual"
+    },
+    "tags": [],
+    "source": "UN WPP 2024; US Census Bureau",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "inc": {
+    "id": "inc",
+    "label": "Lung cancer incidence per 100k",
+    "group": "Epidemiology & funnel",
+    "unit": "per100k",
+    "kind": "value",
+    "value": {
+     "US": 66,
+     "EU5": 72,
+     "JP": 103
+    },
+    "tags": [],
+    "source": "SEER 2024; GLOBOCAN 2022",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "nsclc": {
+    "id": "nsclc",
+    "label": "NSCLC histology",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.85,
+    "tags": [],
+    "source": "SEER histology split",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "nonsq": {
+    "id": "nonsq",
+    "label": "Non-squamous histology",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.7,
+     "EU5": 0.7,
+     "JP": 0.72
+    },
+    "tags": [],
+    "source": "SEER; JLCS registry",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "egfrwt": {
+    "id": "egfrwt",
+    "label": "EGFR wild-type",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.85,
+     "EU5": 0.87,
+     "JP": 0.56
+    },
+    "tags": [],
+    "source": "Published EGFR mutation prevalence (Western ~15%, Japan ~44%)",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "egfrmut": {
+    "id": "egfrmut",
+    "label": "EGFR-mutant",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.15,
+     "EU5": 0.13,
+     "JP": 0.44
+    },
+    "tags": [],
+    "source": "Published EGFR mutation prevalence",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "adv": {
+    "id": "adv",
+    "label": "Advanced / metastatic (at dx or relapse)",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.65,
+    "tags": [],
+    "source": "SEER stage distribution + relapse rates",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "tx1l": {
+    "id": "tx1l",
+    "label": "Receive 1L systemic therapy",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.78,
+     "EU5": 0.72,
+     "JP": 0.8
+    },
+    "tags": [],
+    "source": "RWD oncology EHR cohort; oncologist survey (n=120)",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "reach2l": {
+    "id": "reach2l",
+    "label": "Progress and fit for 2L",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.55,
+     "EU5": 0.5,
+     "JP": 0.58
+    },
+    "tags": [],
+    "source": "RWD line-of-therapy attrition",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "reach2lB": {
+    "id": "reach2lB",
+    "label": "Progress on osimertinib, fit for next line",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.6,
+    "tags": [],
+    "source": "RWD line-of-therapy attrition",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "tested": {
+    "id": "tested",
+    "label": "c-Met IHC tested",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.55,
+     "EU5": 0.4,
+     "JP": 0.5
+    },
+    "path": {
+     "method": "target",
+     "to": {
+      "US": 0.85,
+      "EU5": 0.72,
+      "JP": 0.8
+     },
+     "from": {
+      "US": "2027-07",
+      "EU5": "2028-04",
+      "JP": "2028-01"
+     },
+     "months": 48,
+     "curve": "linear"
+    },
+    "tags": [
+     "testing"
+    ],
+    "source": "Agent draft from PD-L1 testing analog (adoption 4 yrs to plateau)",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "draft"
+   },
+   "testedB": {
+    "id": "testedB",
+    "label": "c-Met IHC tested (post-TKI)",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.7,
+    "tags": [
+     "testing"
+    ],
+    "source": "Assumes re-biopsy practice post-osimertinib",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "draft"
+   },
+   "cmet": {
+    "id": "cmet",
+    "label": "c-Met protein high (≥50% 3+)",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.16,
+    "tags": [],
+    "source": "Ph2 screening data: 16% of EGFR-wt non-sq",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "cmetB": {
+    "id": "cmetB",
+    "label": "c-Met high, post-TKI",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.2,
+    "tags": [],
+    "source": "MET amplification/overexpression as TKI resistance",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "shareA": {
+    "id": "shareA",
+    "label": "Peak share · 2L+ EGFR-wt",
+    "group": "Share & uptake",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.38,
+     "EU5": 0.3,
+     "JP": 0.33
+    },
+    "tags": [
+     "share"
+    ],
+    "source": "Conjoint (n=150 oncologists) + order-of-entry adjustment (1st of 2)",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "t2pA": {
+    "id": "t2pA",
+    "label": "Years to peak · 2L+ EGFR-wt",
+    "group": "Share & uptake",
+    "unit": "years",
+    "kind": "value",
+    "value": 3.5,
+    "tags": [
+     "t2p"
+    ],
+    "source": "ADC launch analogs (median 3.5 yrs)",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "shareB": {
+    "id": "shareB",
+    "label": "Peak share · EGFR-mut post-TKI",
+    "group": "Share & uptake",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.25,
+     "EU5": 0.2,
+     "JP": 0.24
+    },
+    "tags": [
+     "share"
+    ],
+    "source": "Conjoint; competitive set incl. amivantamab-chemo",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "t2pB": {
+    "id": "t2pB",
+    "label": "Years to peak · EGFR-mut",
+    "group": "Share & uptake",
+    "unit": "years",
+    "kind": "value",
+    "value": 3,
+    "tags": [
+     "t2p"
+    ],
+    "source": "ADC analog set",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "access": {
+    "id": "access",
+    "label": "Payer access at maturity",
+    "group": "Access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.92,
+     "EU5": 0.8,
+     "JP": 0.95
+    },
+    "tags": [
+     "access"
+    ],
+    "source": "Payer research (n=24 US, 15 EU)",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "accessStart": {
+    "id": "accessStart",
+    "label": "Payer access at maturity · at launch",
+    "group": "Access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.6,
+     "EU5": 0.25,
+     "JP": 0.85
+    },
+    "status": "confirmed",
+    "source": "Payer research (n=24 US, 15 EU)"
+   },
+   "accessMonths": {
+    "id": "accessMonths",
+    "label": "Payer access at maturity · months to mature",
+    "group": "Access",
+    "unit": "months",
+    "kind": "value",
+    "value": {
+     "US": 12,
+     "EU5": 24,
+     "JP": 6
+    },
+    "status": "confirmed",
+    "source": "Payer research (n=24 US, 15 EU)"
+   },
+   "dotA": {
+    "id": "dotA",
+    "label": "Median duration of therapy · 2L+",
+    "group": "Persistence & dosing",
+    "unit": "months",
+    "kind": "value",
+    "value": 5.6,
+    "tags": [],
+    "source": "Ph2 median PFS 5.4 mo; KM fitted",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "dotB": {
+    "id": "dotB",
+    "label": "Median duration of therapy · post-TKI",
+    "group": "Persistence & dosing",
+    "unit": "months",
+    "kind": "value",
+    "value": 6.4,
+    "tags": [],
+    "source": "Ph1b expansion cohort",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "admPerMonth": {
+    "id": "admPerMonth",
+    "label": "Administrations per month (q3w)",
+    "group": "Persistence & dosing",
+    "unit": "number",
+    "kind": "value",
+    "value": 1.45,
+    "tags": [],
+    "source": "Label: 30.4 / 21 days",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "vialsPerAdmin": {
+    "id": "vialsPerAdmin",
+    "label": "Vials per administration (weight-band mix)",
+    "group": "Persistence & dosing",
+    "unit": "number",
+    "kind": "value",
+    "value": {
+     "US": 2.3,
+     "EU5": 2.1,
+     "JP": 1.8
+    },
+    "tags": [],
+    "source": "Weight bands × ceil(dose/100 mg)",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "compliance": {
+    "id": "compliance",
+    "label": "Relative dose intensity",
+    "group": "Persistence & dosing",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.88,
+    "tags": [],
+    "source": "Ph2 RDI 0.88",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "price": {
+    "id": "price",
+    "label": "Price per 100 mg vial",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 11400,
+     "EU5": 6800,
+     "JP": 7300
+    },
+    "tags": [
+     "price"
+    ],
+    "source": "Pricing research; ADC benchmark set",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "priceInc": {
+    "id": "priceInc",
+    "label": "Annual price change",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "value",
+    "value": {
+     "US": 0.03,
+     "EU5": 0,
+     "JP": -0.01
+    },
+    "tags": [],
+    "source": "Finance pricing policy",
+    "confidence": "medium",
+    "owner": "Forecast lead",
+    "status": "confirmed"
+   },
+   "gtn": {
+    "id": "gtn",
+    "label": "Gross-to-net",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.22,
+     "EU5": 0.18,
+     "JP": 0.04
+    },
+    "path": {
+     "method": "target",
+     "to": {
+      "US": 0.28,
+      "EU5": 0.24,
+      "JP": 0.06
+     },
+     "from": "2028-01",
+     "months": 48,
+     "curve": "linear"
+    },
+    "tags": [
+     "gtn"
+    ],
+    "source": "Finance GTN instance (governed)",
+    "confidence": "medium",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "launch_A": {
+    "id": "launch_A",
+    "label": "Launch · 2L+ EGFR-wt",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": {
+     "US": "2027-07",
+     "EU5": "2028-04",
+     "JP": "2028-01"
+    },
+    "tags": [
+     "launch"
+    ],
+    "status": "locked"
+   },
+   "launch_B": {
+    "id": "launch_B",
+    "label": "Launch · EGFR-mut post-TKI",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": {
+     "US": "2029-10",
+     "EU5": "2030-07",
+     "JP": "2030-04"
+    },
+    "tags": [
+     "launch"
+    ],
+    "status": "locked"
+   }
+  },
+  "flow": {
+   "roots": [
+    {
+     "id": "A_pop",
+     "type": "population",
+     "label": "Total population",
+     "driver": "pop",
+     "scale": 1000000,
+     "mode": "level",
+     "ptrs": 1,
+     "notes": "2L+ EGFR wild-type · c-Met high",
+     "children": [
+      {
+       "id": "A_inc",
+       "type": "multiply",
+       "label": "Lung cancer incidence",
+       "factors": [
+        {
+         "driver": "inc"
+        }
+       ],
+       "scale": 8.333333333333334e-7,
+       "measure": "flow",
+       "children": [
+        {
+         "id": "A_nsclc",
+         "type": "multiply",
+         "label": "Non-small cell lung cancer",
+         "factors": [
+          {
+           "driver": "nsclc"
+          }
+         ],
+         "children": [
+          {
+           "id": "A_nonsq",
+           "type": "multiply",
+           "label": "Non-squamous",
+           "factors": [
+            {
+             "driver": "nonsq"
+            }
+           ],
+           "children": [
+            {
+             "id": "A_egfrwt",
+             "type": "multiply",
+             "label": "EGFR wild-type",
+             "factors": [
+              {
+               "driver": "egfrwt"
+              }
+             ],
+             "children": [
+              {
+               "id": "A_adv",
+               "type": "multiply",
+               "label": "Advanced or metastatic",
+               "factors": [
+                {
+                 "driver": "adv"
+                }
+               ],
+               "children": [
+                {
+                 "id": "A_tx1l",
+                 "type": "multiply",
+                 "label": "Treated in 1L",
+                 "factors": [
+                  {
+                   "driver": "tx1l"
+                  }
+                 ],
+                 "children": [
+                  {
+                   "id": "A_reach2l",
+                   "type": "multiply",
+                   "label": "Reach 2L and fit",
+                   "factors": [
+                    {
+                     "driver": "reach2l"
+                    }
+                   ],
+                   "children": [
+                    {
+                     "id": "A_tested",
+                     "type": "multiply",
+                     "label": "c-Met IHC tested",
+                     "factors": [
+                      {
+                       "driver": "tested"
+                      }
+                     ],
+                     "children": [
+                      {
+                       "id": "A_cmet",
+                       "type": "multiply",
+                       "label": "c-Met high",
+                       "factors": [
+                        {
+                         "driver": "cmet"
+                        }
+                       ],
+                       "children": [
+                        {
+                         "id": "A_share",
+                         "type": "multiply",
+                         "label": "Brand share of eligible patients",
+                         "factors": [
+                          {
+                           "driver": "shareA",
+                           "uptake": {
+                            "launch": "launch_A",
+                            "t2p": "t2pA",
+                            "curve": "s"
+                           },
+                           "max": 0.95
+                          }
+                         ],
+                         "children": [
+                          {
+                           "id": "A_access",
+                           "type": "multiply",
+                           "label": "With payer access",
+                           "factors": [
+                            {
+                             "driver": "access",
+                             "ramp": {
+                              "launch": "launch_A",
+                              "from": "accessStart",
+                              "months": "accessMonths"
+                             }
+                            }
+                           ],
+                           "tags": [
+                            "starts"
+                           ],
+                           "children": [
+                            {
+                             "id": "A_ot",
+                             "type": "persistence",
+                             "label": "Patients on therapy",
+                             "duration": "dotA",
+                             "tags": [
+                              "patients"
+                             ],
+                             "children": [
+                              {
+                               "id": "A_units",
+                               "type": "multiply",
+                               "label": "vials dispensed",
+                               "measure": "flow",
+                               "factors": [
+                                {
+                                 "driver": "admPerMonth"
+                                },
+                                {
+                                 "driver": "vialsPerAdmin"
+                                },
+                                {
+                                 "driver": "compliance"
+                                }
+                               ],
+                               "revenue": {
+                                "price": "price",
+                                "gtn": "gtn",
+                                "escalation": "priceInc",
+                                "escalationLaunch": "launch_A"
+                               }
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "B_pop",
+     "type": "population",
+     "label": "Total population",
+     "driver": "pop",
+     "scale": 1000000,
+     "mode": "level",
+     "ptrs": 1,
+     "notes": "EGFR-mutant post-osimertinib · c-Met high",
+     "children": [
+      {
+       "id": "B_inc",
+       "type": "multiply",
+       "label": "Lung cancer incidence",
+       "factors": [
+        {
+         "driver": "inc"
+        }
+       ],
+       "scale": 8.333333333333334e-7,
+       "measure": "flow",
+       "children": [
+        {
+         "id": "B_nsclc",
+         "type": "multiply",
+         "label": "Non-small cell lung cancer",
+         "factors": [
+          {
+           "driver": "nsclc"
+          }
+         ],
+         "children": [
+          {
+           "id": "B_nonsq",
+           "type": "multiply",
+           "label": "Non-squamous",
+           "factors": [
+            {
+             "driver": "nonsq"
+            }
+           ],
+           "children": [
+            {
+             "id": "B_egfrmut",
+             "type": "multiply",
+             "label": "EGFR-mutant",
+             "factors": [
+              {
+               "driver": "egfrmut"
+              }
+             ],
+             "children": [
+              {
+               "id": "B_adv",
+               "type": "multiply",
+               "label": "Advanced or metastatic",
+               "factors": [
+                {
+                 "driver": "adv"
+                }
+               ],
+               "children": [
+                {
+                 "id": "B_tx1l",
+                 "type": "multiply",
+                 "label": "Treated in 1L",
+                 "factors": [
+                  {
+                   "driver": "tx1l"
+                  }
+                 ],
+                 "children": [
+                  {
+                   "id": "B_reach2lB",
+                   "type": "multiply",
+                   "label": "Post-TKI, fit for next line",
+                   "factors": [
+                    {
+                     "driver": "reach2lB"
+                    }
+                   ],
+                   "children": [
+                    {
+                     "id": "B_testedB",
+                     "type": "multiply",
+                     "label": "c-Met IHC tested",
+                     "factors": [
+                      {
+                       "driver": "testedB"
+                      }
+                     ],
+                     "children": [
+                      {
+                       "id": "B_cmetB",
+                       "type": "multiply",
+                       "label": "c-Met high",
+                       "factors": [
+                        {
+                         "driver": "cmetB"
+                        }
+                       ],
+                       "children": [
+                        {
+                         "id": "B_share",
+                         "type": "multiply",
+                         "label": "Brand share of eligible patients",
+                         "factors": [
+                          {
+                           "driver": "shareB",
+                           "uptake": {
+                            "launch": "launch_B",
+                            "t2p": "t2pB",
+                            "curve": "s"
+                           },
+                           "max": 0.95
+                          }
+                         ],
+                         "children": [
+                          {
+                           "id": "B_access",
+                           "type": "multiply",
+                           "label": "With payer access",
+                           "factors": [
+                            {
+                             "driver": "access",
+                             "ramp": {
+                              "launch": "launch_B",
+                              "from": "accessStart",
+                              "months": "accessMonths"
+                             }
+                            }
+                           ],
+                           "tags": [
+                            "starts"
+                           ],
+                           "children": [
+                            {
+                             "id": "B_ot",
+                             "type": "persistence",
+                             "label": "Patients on therapy",
+                             "duration": "dotB",
+                             "tags": [
+                              "patients"
+                             ],
+                             "children": [
+                              {
+                               "id": "B_units",
+                               "type": "multiply",
+                               "label": "vials dispensed",
+                               "measure": "flow",
+                               "factors": [
+                                {
+                                 "driver": "admPerMonth"
+                                },
+                                {
+                                 "driver": "vialsPerAdmin"
+                                },
+                                {
+                                 "driver": "compliance"
+                                }
+                               ],
+                               "revenue": {
+                                "price": "price",
+                                "gtn": "gtn",
+                                "escalation": "priceInc",
+                                "escalationLaunch": "launch_B"
+                               }
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "events": [
+   {
+    "id": "o1",
+    "name": "NCCN Category 1 preferred listing",
+    "type": "Guideline",
+    "date": "2028-03",
+    "magnitude": 0.1,
+    "markets": [
+     "US"
+    ],
+    "enabled": true,
+    "source": "Expected after Ph3 PFS",
+    "confidence": "medium",
+    "target": {
+     "tag": "share"
+    },
+    "effect": "multiply",
+    "shape": "ramp",
+    "rampMonths": 12
+   },
+   {
+    "id": "o2",
+    "name": "Competitor c-Met ADC expands into 2L EGFR-wt",
+    "type": "Competitor launch",
+    "date": "2028-09",
+    "magnitude": -0.12,
+    "enabled": true,
+    "source": "ClinicalTrials.gov Ph3 timing",
+    "confidence": "medium",
+    "target": {
+     "tag": "share"
+    },
+    "effect": "multiply",
+    "shape": "ramp",
+    "rampMonths": 12
+   },
+   {
+    "id": "o3",
+    "name": "AMNOG benefit assessment, negotiated price",
+    "type": "Pricing",
+    "date": "2029-04",
+    "magnitude": -0.15,
+    "markets": [
+     "EU5"
+    ],
+    "enabled": true,
+    "source": "Germany reference pricing cascade",
+    "confidence": "medium",
+    "target": {
+     "tag": "price"
+    },
+    "effect": "multiply",
+    "shape": "step"
+   },
+   {
+    "id": "o4",
+    "name": "Reflex c-Met IHC added to testing guidelines",
+    "type": "Diagnostics",
+    "date": "2030-01",
+    "magnitude": 0.08,
+    "markets": [
+     "US",
+     "EU5"
+    ],
+    "enabled": true,
+    "source": "CAP/IASLC guidance cycle",
+    "confidence": "low",
+    "target": {
+     "tag": "testing"
+    },
+    "effect": "multiply",
+    "shape": "step"
+   },
+   {
+    "id": "o5",
+    "name": "Overall-survival benefit in confirmatory Ph3",
+    "type": "Clinical readout",
+    "date": "2029-06",
+    "magnitude": 0.08,
+    "scenarios": [
+     "up"
+    ],
+    "enabled": true,
+    "source": "Upside narrative only",
+    "confidence": "low",
+    "target": {
+     "tag": "share"
+    },
+    "effect": "multiply",
+    "shape": "ramp",
+    "rampMonths": 6
+   }
+  ],
+  "scenarios": [
+   {
+    "id": "base",
+    "name": "Base",
+    "kind": "base",
+    "probability": 0.5,
+    "narrative": "Approval Jun 2027 on Ph2 data; NCCN preferred by 2028; competitor ADC reaches 2L in late 2028; testing climbs to ~85% in the US.",
+    "multipliers": {},
+    "t2pShiftYears": 0,
+    "launchShiftMonths": 0,
+    "events": {}
+   },
+   {
+    "id": "up",
+    "name": "Upside",
+    "kind": "upside",
+    "probability": 0.25,
+    "narrative": "Confirmatory Ph3 shows an OS benefit and the brand becomes standard of care in c-Met high 2L; reflex testing arrives faster; longer time on therapy.",
+    "multipliers": {
+     "shareA": 1.2,
+     "shareB": 1.2,
+     "tested": 1.1,
+     "dotA": 1.1
+    },
+    "t2pShiftYears": -0.5,
+    "launchShiftMonths": 0,
+    "events": {}
+   },
+   {
+    "id": "down",
+    "name": "Downside",
+    "kind": "downside",
+    "probability": 0.25,
+    "narrative": "Competitor ADC wins early prescribers; c-Met testing stalls below 70%; EU access is staggered and narrower.",
+    "multipliers": {
+     "shareA": 0.75,
+     "shareB": 0.7,
+     "tested": 0.85,
+     "access": 0.9
+    },
+    "t2pShiftYears": 0.75,
+    "launchShiftMonths": 0,
+    "events": {}
+   }
+  ],
+  "valuation": {
+   "margin": 0.72,
+   "wacc": 0.09,
+   "baseYear": 2026,
+   "windowStart": 2026,
+   "windowEnd": 2035
+  },
+  "uncertain": [
+   "inc",
+   "adv",
+   "tx1l",
+   "reach2l",
+   "tested",
+   "cmet",
+   "shareA",
+   "shareB",
+   "t2pA",
+   "dotA",
+   "access",
+   "price",
+   "gtn",
+   "compliance"
+  ],
+  "groups": [
+   "Epidemiology & funnel",
+   "Share & uptake",
+   "Access",
+   "Persistence & dosing",
+   "Price & GTN",
+   "Launch & timing",
+   "Actuals & calibration"
+  ]
+ },
+ "seedVersions": [
+  {
+   "label": "OP27 · v1.0",
+   "note": "Submitted for the OP27 cycle",
+   "status": "published",
+   "at": "2026-06-15T10:00:00Z",
+   "model": {
+    "id": "onc",
+    "name": "Orvanza",
+    "meta": {
+     "brand": "Orvanza",
+     "generic": "oravatamab deruxtecan",
+     "code": "FRX-217",
+     "therapyArea": "Oncology",
+     "indication": "2L+ metastatic NSCLC, c-Met protein high",
+     "moa": "c-Met–directed antibody–drug conjugate (topo-I payload)",
+     "lifecycle": "Pre-launch",
+     "lifecycleNote": "BLA under priority review · PDUFA Jun 2027",
+     "archetype": "Patient-Flow · incidence-led",
+     "description": "Incident patients flow through line of therapy and a biomarker gate; new-start cohorts decay with duration of therapy.",
+     "question": "What is the global net revenue potential of Orvanza in 2L+ c-Met high NSCLC, and how much does the EGFR-mutant expansion add?",
+     "tpp": [
+      [
+       "Route & schedule",
+       "IV infusion, 2.4 mg/kg every 3 weeks"
+      ],
+      [
+       "Presentation",
+       "100 mg lyophilised vial"
+      ],
+      [
+       "Pivotal data",
+       "Ph2 ORR 34% in c-Met high (n=172); confirmatory Ph3 vs docetaxel ongoing"
+      ],
+      [
+       "Differentiation",
+       "First ADC with a c-Met high companion IHC assay"
+      ],
+      [
+       "Companion diagnostic",
+       "c-Met IHC (≥50% tumour cells 3+)"
+      ]
+     ],
+     "analogs": [
+      {
+       "name": "HER2 ADC, HER2-low mBC (2L+)",
+       "curve": [
+        0,
+        0.38,
+        0.74,
+        0.93,
+        1,
+        1
+       ]
+      },
+      {
+       "name": "TROP2 ADC, 2L mTNBC",
+       "curve": [
+        0,
+        0.3,
+        0.62,
+        0.86,
+        0.97,
+        1
+       ]
+      },
+      {
+       "name": "3rd-gen EGFR TKI, T790M 2L",
+       "curve": [
+        0,
+        0.45,
+        0.83,
+        1,
+        1,
+        0.98
+       ]
+      }
+     ],
+     "sources": [
+      [
+       "SEER*Explorer 2024",
+       "Incidence, histology, stage",
+       "Public registry",
+       "Apr 2026",
+       "measured"
+      ],
+      [
+       "GLOBOCAN 2022",
+       "EU5, Japan incidence",
+       "Public registry",
+       "Feb 2024",
+       "measured"
+      ],
+      [
+       "Oncology EHR cohort (RWD)",
+       "Line-of-therapy attrition, DoT",
+       "Snowflake · auto",
+       "Sep 2026",
+       "measured"
+      ],
+      [
+       "Conjoint study (n=150)",
+       "Peak share, order of entry",
+       "Manual upload",
+       "Jul 2026",
+       "proxied"
+      ],
+      [
+       "Payer research (n=39)",
+       "Access timing by market",
+       "Manual upload",
+       "Aug 2026",
+       "proxied"
+      ],
+      [
+       "Finance GTN instance",
+       "Gross-to-net by market",
+       "Model link · pinned",
+       "Sep 2026",
+       "assumed"
+      ]
+     ]
+    },
+    "timeline": {
+     "start": "2023-01",
+     "end": "2037-12",
+     "yearStartMonth": 1
+    },
+    "currency": "USD",
+    "volumeUnit": "vials",
+    "markets": [
+     {
+      "id": "US",
+      "name": "United States"
+     },
+     {
+      "id": "EU5",
+      "name": "EU5",
+      "note": "DE, FR, IT, ES, UK"
+     },
+     {
+      "id": "JP",
+      "name": "Japan"
+     }
+    ],
+    "channels": [],
+    "drivers": {
+     "pop": {
+      "id": "pop",
+      "label": "Total population",
+      "group": "Epidemiology & funnel",
+      "unit": "millions",
+      "kind": "value",
+      "value": {
+       "US": 336.8,
+       "EU5": 325.5,
+       "JP": 124.4
+      },
+      "path": {
+       "method": "growth",
+       "growth": {
+        "US": 0.005,
+        "EU5": 0.001,
+        "JP": -0.005
+       },
+       "from": "2023-01",
+       "step": "annual"
+      },
+      "tags": [],
+      "source": "UN WPP 2024; US Census Bureau",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "inc": {
+      "id": "inc",
+      "label": "Lung cancer incidence per 100k",
+      "group": "Epidemiology & funnel",
+      "unit": "per100k",
+      "kind": "value",
+      "value": {
+       "US": 66,
+       "EU5": 72,
+       "JP": 103
+      },
+      "tags": [],
+      "source": "SEER 2024; GLOBOCAN 2022",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "nsclc": {
+      "id": "nsclc",
+      "label": "NSCLC histology",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.85,
+      "tags": [],
+      "source": "SEER histology split",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "nonsq": {
+      "id": "nonsq",
+      "label": "Non-squamous histology",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.7,
+       "EU5": 0.7,
+       "JP": 0.72
+      },
+      "tags": [],
+      "source": "SEER; JLCS registry",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "egfrwt": {
+      "id": "egfrwt",
+      "label": "EGFR wild-type",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.85,
+       "EU5": 0.87,
+       "JP": 0.56
+      },
+      "tags": [],
+      "source": "Published EGFR mutation prevalence (Western ~15%, Japan ~44%)",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "egfrmut": {
+      "id": "egfrmut",
+      "label": "EGFR-mutant",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.15,
+       "EU5": 0.13,
+       "JP": 0.44
+      },
+      "tags": [],
+      "source": "Published EGFR mutation prevalence",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "adv": {
+      "id": "adv",
+      "label": "Advanced / metastatic (at dx or relapse)",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.65,
+      "tags": [],
+      "source": "SEER stage distribution + relapse rates",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "tx1l": {
+      "id": "tx1l",
+      "label": "Receive 1L systemic therapy",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.78,
+       "EU5": 0.72,
+       "JP": 0.8
+      },
+      "tags": [],
+      "source": "RWD oncology EHR cohort; oncologist survey (n=120)",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "reach2l": {
+      "id": "reach2l",
+      "label": "Progress and fit for 2L",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.55,
+       "EU5": 0.5,
+       "JP": 0.58
+      },
+      "tags": [],
+      "source": "RWD line-of-therapy attrition",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "reach2lB": {
+      "id": "reach2lB",
+      "label": "Progress on osimertinib, fit for next line",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.6,
+      "tags": [],
+      "source": "RWD line-of-therapy attrition",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "tested": {
+      "id": "tested",
+      "label": "c-Met IHC tested",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.55,
+       "EU5": 0.4,
+       "JP": 0.5
+      },
+      "path": {
+       "method": "target",
+       "to": {
+        "US": 0.85,
+        "EU5": 0.72,
+        "JP": 0.8
+       },
+       "from": {
+        "US": "2027-07",
+        "EU5": "2028-04",
+        "JP": "2028-01"
+       },
+       "months": 48,
+       "curve": "linear"
+      },
+      "tags": [
+       "testing"
+      ],
+      "source": "Agent draft from PD-L1 testing analog (adoption 4 yrs to plateau)",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "draft"
+     },
+     "testedB": {
+      "id": "testedB",
+      "label": "c-Met IHC tested (post-TKI)",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.7,
+      "tags": [
+       "testing"
+      ],
+      "source": "Assumes re-biopsy practice post-osimertinib",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "draft"
+     },
+     "cmet": {
+      "id": "cmet",
+      "label": "c-Met protein high (≥50% 3+)",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.15,
+      "tags": [],
+      "source": "Ph2 screening data: 16% of EGFR-wt non-sq",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "cmetB": {
+      "id": "cmetB",
+      "label": "c-Met high, post-TKI",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.2,
+      "tags": [],
+      "source": "MET amplification/overexpression as TKI resistance",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "shareA": {
+      "id": "shareA",
+      "label": "Peak share · 2L+ EGFR-wt",
+      "group": "Share & uptake",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.34,
+       "EU5": 0.28,
+       "JP": 0.3
+      },
+      "tags": [
+       "share"
+      ],
+      "source": "Conjoint (n=150 oncologists) + order-of-entry adjustment (1st of 2)",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "t2pA": {
+      "id": "t2pA",
+      "label": "Years to peak · 2L+ EGFR-wt",
+      "group": "Share & uptake",
+      "unit": "years",
+      "kind": "value",
+      "value": 3.5,
+      "tags": [
+       "t2p"
+      ],
+      "source": "ADC launch analogs (median 3.5 yrs)",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "shareB": {
+      "id": "shareB",
+      "label": "Peak share · EGFR-mut post-TKI",
+      "group": "Share & uptake",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.25,
+       "EU5": 0.2,
+       "JP": 0.24
+      },
+      "tags": [
+       "share"
+      ],
+      "source": "Conjoint; competitive set incl. amivantamab-chemo",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "t2pB": {
+      "id": "t2pB",
+      "label": "Years to peak · EGFR-mut",
+      "group": "Share & uptake",
+      "unit": "years",
+      "kind": "value",
+      "value": 3,
+      "tags": [
+       "t2p"
+      ],
+      "source": "ADC analog set",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "access": {
+      "id": "access",
+      "label": "Payer access at maturity",
+      "group": "Access",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.92,
+       "EU5": 0.8,
+       "JP": 0.95
+      },
+      "tags": [
+       "access"
+      ],
+      "source": "Payer research (n=24 US, 15 EU)",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "accessStart": {
+      "id": "accessStart",
+      "label": "Payer access at maturity · at launch",
+      "group": "Access",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.6,
+       "EU5": 0.25,
+       "JP": 0.85
+      },
+      "status": "confirmed",
+      "source": "Payer research (n=24 US, 15 EU)"
+     },
+     "accessMonths": {
+      "id": "accessMonths",
+      "label": "Payer access at maturity · months to mature",
+      "group": "Access",
+      "unit": "months",
+      "kind": "value",
+      "value": {
+       "US": 12,
+       "EU5": 24,
+       "JP": 6
+      },
+      "status": "confirmed",
+      "source": "Payer research (n=24 US, 15 EU)"
+     },
+     "dotA": {
+      "id": "dotA",
+      "label": "Median duration of therapy · 2L+",
+      "group": "Persistence & dosing",
+      "unit": "months",
+      "kind": "value",
+      "value": 5.2,
+      "tags": [],
+      "source": "Ph2 median PFS 5.4 mo; KM fitted",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "dotB": {
+      "id": "dotB",
+      "label": "Median duration of therapy · post-TKI",
+      "group": "Persistence & dosing",
+      "unit": "months",
+      "kind": "value",
+      "value": 6.4,
+      "tags": [],
+      "source": "Ph1b expansion cohort",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "admPerMonth": {
+      "id": "admPerMonth",
+      "label": "Administrations per month (q3w)",
+      "group": "Persistence & dosing",
+      "unit": "number",
+      "kind": "value",
+      "value": 1.45,
+      "tags": [],
+      "source": "Label: 30.4 / 21 days",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "vialsPerAdmin": {
+      "id": "vialsPerAdmin",
+      "label": "Vials per administration (weight-band mix)",
+      "group": "Persistence & dosing",
+      "unit": "number",
+      "kind": "value",
+      "value": {
+       "US": 2.3,
+       "EU5": 2.1,
+       "JP": 1.8
+      },
+      "tags": [],
+      "source": "Weight bands × ceil(dose/100 mg)",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "compliance": {
+      "id": "compliance",
+      "label": "Relative dose intensity",
+      "group": "Persistence & dosing",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.88,
+      "tags": [],
+      "source": "Ph2 RDI 0.88",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "price": {
+      "id": "price",
+      "label": "Price per 100 mg vial",
+      "group": "Price & GTN",
+      "unit": "currency",
+      "kind": "value",
+      "value": {
+       "US": 10900,
+       "EU5": 6800,
+       "JP": 7300
+      },
+      "tags": [
+       "price"
+      ],
+      "source": "Pricing research; ADC benchmark set",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "priceInc": {
+      "id": "priceInc",
+      "label": "Annual price change",
+      "group": "Price & GTN",
+      "unit": "pct",
+      "kind": "value",
+      "value": {
+       "US": 0.03,
+       "EU5": 0,
+       "JP": -0.01
+      },
+      "tags": [],
+      "source": "Finance pricing policy",
+      "confidence": "medium",
+      "owner": "Forecast lead",
+      "status": "confirmed"
+     },
+     "gtn": {
+      "id": "gtn",
+      "label": "Gross-to-net",
+      "group": "Price & GTN",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.22,
+       "EU5": 0.18,
+       "JP": 0.04
+      },
+      "path": {
+       "method": "target",
+       "to": {
+        "US": 0.28,
+        "EU5": 0.24,
+        "JP": 0.06
+       },
+       "from": "2028-01",
+       "months": 48,
+       "curve": "linear"
+      },
+      "tags": [
+       "gtn"
+      ],
+      "source": "Finance GTN instance (governed)",
+      "confidence": "medium",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "launch_A": {
+      "id": "launch_A",
+      "label": "Launch · 2L+ EGFR-wt",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": {
+       "US": "2027-07",
+       "EU5": "2028-04",
+       "JP": "2028-01"
+      },
+      "tags": [
+       "launch"
+      ],
+      "status": "locked"
+     },
+     "launch_B": {
+      "id": "launch_B",
+      "label": "Launch · EGFR-mut post-TKI",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": {
+       "US": "2029-10",
+       "EU5": "2030-07",
+       "JP": "2030-04"
+      },
+      "tags": [
+       "launch"
+      ],
+      "status": "locked"
+     }
+    },
+    "flow": {
+     "roots": [
+      {
+       "id": "A_pop",
+       "type": "population",
+       "label": "Total population",
+       "driver": "pop",
+       "scale": 1000000,
+       "mode": "level",
+       "ptrs": 1,
+       "notes": "2L+ EGFR wild-type · c-Met high",
+       "children": [
+        {
+         "id": "A_inc",
+         "type": "multiply",
+         "label": "Lung cancer incidence",
+         "factors": [
+          {
+           "driver": "inc"
+          }
+         ],
+         "scale": 8.333333333333334e-7,
+         "measure": "flow",
+         "children": [
+          {
+           "id": "A_nsclc",
+           "type": "multiply",
+           "label": "Non-small cell lung cancer",
+           "factors": [
+            {
+             "driver": "nsclc"
+            }
+           ],
+           "children": [
+            {
+             "id": "A_nonsq",
+             "type": "multiply",
+             "label": "Non-squamous",
+             "factors": [
+              {
+               "driver": "nonsq"
+              }
+             ],
+             "children": [
+              {
+               "id": "A_egfrwt",
+               "type": "multiply",
+               "label": "EGFR wild-type",
+               "factors": [
+                {
+                 "driver": "egfrwt"
+                }
+               ],
+               "children": [
+                {
+                 "id": "A_adv",
+                 "type": "multiply",
+                 "label": "Advanced or metastatic",
+                 "factors": [
+                  {
+                   "driver": "adv"
+                  }
+                 ],
+                 "children": [
+                  {
+                   "id": "A_tx1l",
+                   "type": "multiply",
+                   "label": "Treated in 1L",
+                   "factors": [
+                    {
+                     "driver": "tx1l"
+                    }
+                   ],
+                   "children": [
+                    {
+                     "id": "A_reach2l",
+                     "type": "multiply",
+                     "label": "Reach 2L and fit",
+                     "factors": [
+                      {
+                       "driver": "reach2l"
+                      }
+                     ],
+                     "children": [
+                      {
+                       "id": "A_tested",
+                       "type": "multiply",
+                       "label": "c-Met IHC tested",
+                       "factors": [
+                        {
+                         "driver": "tested"
+                        }
+                       ],
+                       "children": [
+                        {
+                         "id": "A_cmet",
+                         "type": "multiply",
+                         "label": "c-Met high",
+                         "factors": [
+                          {
+                           "driver": "cmet"
+                          }
+                         ],
+                         "children": [
+                          {
+                           "id": "A_share",
+                           "type": "multiply",
+                           "label": "Brand share of eligible patients",
+                           "factors": [
+                            {
+                             "driver": "shareA",
+                             "uptake": {
+                              "launch": "launch_A",
+                              "t2p": "t2pA",
+                              "curve": "s"
+                             },
+                             "max": 0.95
+                            }
+                           ],
+                           "children": [
+                            {
+                             "id": "A_access",
+                             "type": "multiply",
+                             "label": "With payer access",
+                             "factors": [
+                              {
+                               "driver": "access",
+                               "ramp": {
+                                "launch": "launch_A",
+                                "from": "accessStart",
+                                "months": "accessMonths"
+                               }
+                              }
+                             ],
+                             "tags": [
+                              "starts"
+                             ],
+                             "children": [
+                              {
+                               "id": "A_ot",
+                               "type": "persistence",
+                               "label": "Patients on therapy",
+                               "duration": "dotA",
+                               "tags": [
+                                "patients"
+                               ],
+                               "children": [
+                                {
+                                 "id": "A_units",
+                                 "type": "multiply",
+                                 "label": "vials dispensed",
+                                 "measure": "flow",
+                                 "factors": [
+                                  {
+                                   "driver": "admPerMonth"
+                                  },
+                                  {
+                                   "driver": "vialsPerAdmin"
+                                  },
+                                  {
+                                   "driver": "compliance"
+                                  }
+                                 ],
+                                 "revenue": {
+                                  "price": "price",
+                                  "gtn": "gtn",
+                                  "escalation": "priceInc",
+                                  "escalationLaunch": "launch_A"
+                                 }
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "B_pop",
+       "type": "population",
+       "label": "Total population",
+       "driver": "pop",
+       "scale": 1000000,
+       "mode": "level",
+       "ptrs": 1,
+       "notes": "EGFR-mutant post-osimertinib · c-Met high",
+       "children": [
+        {
+         "id": "B_inc",
+         "type": "multiply",
+         "label": "Lung cancer incidence",
+         "factors": [
+          {
+           "driver": "inc"
+          }
+         ],
+         "scale": 8.333333333333334e-7,
+         "measure": "flow",
+         "children": [
+          {
+           "id": "B_nsclc",
+           "type": "multiply",
+           "label": "Non-small cell lung cancer",
+           "factors": [
+            {
+             "driver": "nsclc"
+            }
+           ],
+           "children": [
+            {
+             "id": "B_nonsq",
+             "type": "multiply",
+             "label": "Non-squamous",
+             "factors": [
+              {
+               "driver": "nonsq"
+              }
+             ],
+             "children": [
+              {
+               "id": "B_egfrmut",
+               "type": "multiply",
+               "label": "EGFR-mutant",
+               "factors": [
+                {
+                 "driver": "egfrmut"
+                }
+               ],
+               "children": [
+                {
+                 "id": "B_adv",
+                 "type": "multiply",
+                 "label": "Advanced or metastatic",
+                 "factors": [
+                  {
+                   "driver": "adv"
+                  }
+                 ],
+                 "children": [
+                  {
+                   "id": "B_tx1l",
+                   "type": "multiply",
+                   "label": "Treated in 1L",
+                   "factors": [
+                    {
+                     "driver": "tx1l"
+                    }
+                   ],
+                   "children": [
+                    {
+                     "id": "B_reach2lB",
+                     "type": "multiply",
+                     "label": "Post-TKI, fit for next line",
+                     "factors": [
+                      {
+                       "driver": "reach2lB"
+                      }
+                     ],
+                     "children": [
+                      {
+                       "id": "B_testedB",
+                       "type": "multiply",
+                       "label": "c-Met IHC tested",
+                       "factors": [
+                        {
+                         "driver": "testedB"
+                        }
+                       ],
+                       "children": [
+                        {
+                         "id": "B_cmetB",
+                         "type": "multiply",
+                         "label": "c-Met high",
+                         "factors": [
+                          {
+                           "driver": "cmetB"
+                          }
+                         ],
+                         "children": [
+                          {
+                           "id": "B_share",
+                           "type": "multiply",
+                           "label": "Brand share of eligible patients",
+                           "factors": [
+                            {
+                             "driver": "shareB",
+                             "uptake": {
+                              "launch": "launch_B",
+                              "t2p": "t2pB",
+                              "curve": "s"
+                             },
+                             "max": 0.95
+                            }
+                           ],
+                           "children": [
+                            {
+                             "id": "B_access",
+                             "type": "multiply",
+                             "label": "With payer access",
+                             "factors": [
+                              {
+                               "driver": "access",
+                               "ramp": {
+                                "launch": "launch_B",
+                                "from": "accessStart",
+                                "months": "accessMonths"
+                               }
+                              }
+                             ],
+                             "tags": [
+                              "starts"
+                             ],
+                             "children": [
+                              {
+                               "id": "B_ot",
+                               "type": "persistence",
+                               "label": "Patients on therapy",
+                               "duration": "dotB",
+                               "tags": [
+                                "patients"
+                               ],
+                               "children": [
+                                {
+                                 "id": "B_units",
+                                 "type": "multiply",
+                                 "label": "vials dispensed",
+                                 "measure": "flow",
+                                 "factors": [
+                                  {
+                                   "driver": "admPerMonth"
+                                  },
+                                  {
+                                   "driver": "vialsPerAdmin"
+                                  },
+                                  {
+                                   "driver": "compliance"
+                                  }
+                                 ],
+                                 "revenue": {
+                                  "price": "price",
+                                  "gtn": "gtn",
+                                  "escalation": "priceInc",
+                                  "escalationLaunch": "launch_B"
+                                 }
+                                }
+                               ]
+                              }
+                             ]
+                            }
+                           ]
+                          }
+                         ]
+                        }
+                       ]
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "events": [
+     {
+      "id": "o1",
+      "name": "NCCN Category 1 preferred listing",
+      "type": "Guideline",
+      "date": "2028-03",
+      "magnitude": 0.1,
+      "markets": [
+       "US"
+      ],
+      "enabled": false,
+      "source": "Expected after Ph3 PFS",
+      "confidence": "medium",
+      "target": {
+       "tag": "share"
+      },
+      "effect": "multiply",
+      "shape": "ramp",
+      "rampMonths": 12
+     },
+     {
+      "id": "o2",
+      "name": "Competitor c-Met ADC expands into 2L EGFR-wt",
+      "type": "Competitor launch",
+      "date": "2028-09",
+      "magnitude": -0.12,
+      "enabled": true,
+      "source": "ClinicalTrials.gov Ph3 timing",
+      "confidence": "medium",
+      "target": {
+       "tag": "share"
+      },
+      "effect": "multiply",
+      "shape": "ramp",
+      "rampMonths": 12
+     },
+     {
+      "id": "o3",
+      "name": "AMNOG benefit assessment, negotiated price",
+      "type": "Pricing",
+      "date": "2029-04",
+      "magnitude": -0.15,
+      "markets": [
+       "EU5"
+      ],
+      "enabled": true,
+      "source": "Germany reference pricing cascade",
+      "confidence": "medium",
+      "target": {
+       "tag": "price"
+      },
+      "effect": "multiply",
+      "shape": "step"
+     },
+     {
+      "id": "o4",
+      "name": "Reflex c-Met IHC added to testing guidelines",
+      "type": "Diagnostics",
+      "date": "2030-01",
+      "magnitude": 0.08,
+      "markets": [
+       "US",
+       "EU5"
+      ],
+      "enabled": false,
+      "source": "CAP/IASLC guidance cycle",
+      "confidence": "low",
+      "target": {
+       "tag": "testing"
+      },
+      "effect": "multiply",
+      "shape": "step"
+     },
+     {
+      "id": "o5",
+      "name": "Overall-survival benefit in confirmatory Ph3",
+      "type": "Clinical readout",
+      "date": "2029-06",
+      "magnitude": 0.08,
+      "scenarios": [
+       "up"
+      ],
+      "enabled": true,
+      "source": "Upside narrative only",
+      "confidence": "low",
+      "target": {
+       "tag": "share"
+      },
+      "effect": "multiply",
+      "shape": "ramp",
+      "rampMonths": 6
+     }
+    ],
+    "scenarios": [
+     {
+      "id": "base",
+      "name": "Base",
+      "kind": "base",
+      "probability": 0.5,
+      "narrative": "Approval Jun 2027 on Ph2 data; NCCN preferred by 2028; competitor ADC reaches 2L in late 2028; testing climbs to ~85% in the US.",
+      "multipliers": {},
+      "t2pShiftYears": 0,
+      "launchShiftMonths": 0,
+      "events": {}
+     },
+     {
+      "id": "up",
+      "name": "Upside",
+      "kind": "upside",
+      "probability": 0.25,
+      "narrative": "Confirmatory Ph3 shows an OS benefit and the brand becomes standard of care in c-Met high 2L; reflex testing arrives faster; longer time on therapy.",
+      "multipliers": {
+       "shareA": 1.2,
+       "shareB": 1.2,
+       "tested": 1.1,
+       "dotA": 1.1
+      },
+      "t2pShiftYears": -0.5,
+      "launchShiftMonths": 0,
+      "events": {}
+     },
+     {
+      "id": "down",
+      "name": "Downside",
+      "kind": "downside",
+      "probability": 0.25,
+      "narrative": "Competitor ADC wins early prescribers; c-Met testing stalls below 70%; EU access is staggered and narrower.",
+      "multipliers": {
+       "shareA": 0.75,
+       "shareB": 0.7,
+       "tested": 0.85,
+       "access": 0.9
+      },
+      "t2pShiftYears": 0.75,
+      "launchShiftMonths": 0,
+      "events": {}
+     }
+    ],
+    "valuation": {
+     "margin": 0.72,
+     "wacc": 0.09,
+     "baseYear": 2026,
+     "windowStart": 2026,
+     "windowEnd": 2035
+    },
+    "uncertain": [
+     "inc",
+     "adv",
+     "tx1l",
+     "reach2l",
+     "tested",
+     "cmet",
+     "shareA",
+     "shareB",
+     "t2pA",
+     "dotA",
+     "access",
+     "price",
+     "gtn",
+     "compliance"
+    ],
+    "groups": [
+     "Epidemiology & funnel",
+     "Share & uptake",
+     "Access",
+     "Persistence & dosing",
+     "Price & GTN",
+     "Launch & timing",
+     "Actuals & calibration"
+    ]
+   }
+  }
+ ]
+}

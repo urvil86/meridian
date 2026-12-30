@@ -1,0 +1,2378 @@
+{
+ "template": {
+  "id": "imm",
+  "name": "Lumevra · Immunology",
+  "family": "Prevalent-Share · new-to-brand",
+  "therapyArea": "Immunology",
+  "description": "A prevalent advanced-therapy pool generates new-to-brand starts each month; the brand captures a share and patients persist on a cohort curve.",
+  "kind": "drug"
+ },
+ "model": {
+  "id": "imm",
+  "name": "Lumevra",
+  "meta": {
+   "brand": "Lumevra",
+   "generic": "zarvekimab",
+   "code": "FRX-404",
+   "therapyArea": "Immunology",
+   "indication": "Moderate-to-severe ulcerative colitis and Crohn’s disease",
+   "moa": "Anti-IL-23 p19 monoclonal antibody",
+   "lifecycle": "Growth",
+   "lifecycleNote": "Launched Sep 2024 (UC) · Crohn’s label Mar 2026",
+   "archetype": "Prevalent-Share · new-to-brand",
+   "description": "A prevalent advanced-therapy pool generates new-to-brand starts each month; the brand captures a share and patients persist on a cohort curve.",
+   "question": "How fast is Lumevra growing against plan, and where does the Crohn’s launch and the 2027 oral IL-23R entrant take the long-range forecast?",
+   "tpp": [
+    [
+     "Route & schedule",
+     "IV induction (3 doses, weeks 0/4/8), then SC every 8 weeks"
+    ],
+    [
+     "Presentation",
+     "300 mg IV vial; 200 mg SC autoinjector"
+    ],
+    [
+     "Pivotal data",
+     "UC: clinical remission 26% vs 9% at wk 52; CD: endoscopic response 41% vs 17%"
+    ],
+    [
+     "Differentiation",
+     "q8w maintenance; no boxed warning"
+    ],
+    [
+     "Competitive set",
+     "TNFs (biosimilars), vedolizumab, IL-23s, JAKs, S1P modulators"
+    ]
+   ],
+   "analogs": [
+    {
+     "name": "Anti-integrin, UC (2014 launch)",
+     "curve": [
+      0,
+      0.22,
+      0.48,
+      0.7,
+      0.86,
+      0.95,
+      1
+     ]
+    },
+    {
+     "name": "IL-23 p19, CD (2022 launch)",
+     "curve": [
+      0,
+      0.3,
+      0.6,
+      0.82,
+      0.94,
+      1,
+      1
+     ]
+    },
+    {
+     "name": "S1P modulator, UC (2021 launch)",
+     "curve": [
+      0,
+      0.18,
+      0.35,
+      0.52,
+      0.66,
+      0.78,
+      0.85
+     ]
+    }
+   ],
+   "sources": [
+    [
+     "Patient-level claims (LAAD-type)",
+     "Patients on brand, NBRx, advanced pool",
+     "Snowflake · auto",
+     "Sep 2026",
+     "measured"
+    ],
+    [
+     "National prescription audit",
+     "TRx, NBRx",
+     "Snowflake · auto",
+     "Sep 2026",
+     "measured"
+    ],
+    [
+     "Finance net sales",
+     "Net revenue by month",
+     "Snowflake · auto",
+     "Sep 2026",
+     "measured"
+    ],
+    [
+     "Formulary tracker",
+     "Covered lives, PA criteria",
+     "Snowflake · auto",
+     "Aug 2026",
+     "measured"
+    ],
+    [
+     "EU5 country sales (in-market)",
+     "Units, net by country",
+     "Manual upload",
+     "Aug 2026",
+     "measured"
+    ],
+    [
+     "Persistence study",
+     "KM curves by line",
+     "Model link · pinned",
+     "May 2026",
+     "proxied"
+    ]
+   ],
+   "status": "In progress"
+  },
+  "timeline": {
+   "start": "2023-01",
+   "end": "2037-12",
+   "yearStartMonth": 1
+  },
+  "currency": "USD",
+  "volumeUnit": "doses",
+  "markets": [
+   {
+    "id": "US",
+    "name": "United States"
+   },
+   {
+    "id": "EU5",
+    "name": "EU5",
+    "note": "DE, FR, IT, ES, UK"
+   }
+  ],
+  "channels": [],
+  "drivers": {
+   "pop": {
+    "id": "pop",
+    "label": "Adult population (18+)",
+    "group": "Epidemiology & funnel",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "US": 262.1,
+     "EU5": 266
+    },
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.006,
+      "EU5": 0.001
+     },
+     "from": "2023-01",
+     "step": "annual"
+    },
+    "tags": [],
+    "source": "US Census; Eurostat",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "prevUC": {
+    "id": "prevUC",
+    "label": "UC prevalence (diagnosed)",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.0032,
+     "EU5": 0.0029
+    },
+    "path": {
+     "method": "target",
+     "to": {
+      "US": 0.0036,
+      "EU5": 0.0032
+     },
+     "from": "2023-01",
+     "months": 156,
+     "curve": "linear"
+    },
+    "tags": [],
+    "source": "Claims prevalence (Lewis 2023; GBD 2021)",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "confirmed"
+   },
+   "msUC": {
+    "id": "msUC",
+    "label": "Moderate-to-severe UC",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.45,
+     "EU5": 0.42
+    },
+    "tags": [],
+    "source": "Claims severity algorithm",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "txUC": {
+    "id": "txUC",
+    "label": "Under active treatment",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.85,
+     "EU5": 0.82
+    },
+    "tags": [],
+    "source": "Claims (12-month treatment window)",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "advUC": {
+    "id": "advUC",
+    "label": "On advanced therapy",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.36,
+     "EU5": 0.25
+    },
+    "path": {
+     "method": "target",
+     "to": {
+      "US": 0.46,
+      "EU5": 0.36
+     },
+     "from": "2023-01",
+     "months": 132,
+     "curve": "linear"
+    },
+    "tags": [],
+    "source": "Patient-level claims (LAAD-type), 2023–25 trend",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "dynUC": {
+    "id": "dynUC",
+    "label": "Yearly new-to-advanced-therapy rate · UC",
+    "group": "Share & uptake",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.3,
+     "EU5": 0.26
+    },
+    "tags": [
+     "dyn"
+    ],
+    "source": "Agent estimate from switch + naïve start rates in claims",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "draft"
+   },
+   "shareUC": {
+    "id": "shareUC",
+    "label": "Peak share of new-to-brand starts · UC",
+    "group": "Share & uptake",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.15,
+     "EU5": 0.11
+    },
+    "tags": [
+     "share"
+    ],
+    "source": "NBRx trend + IL-23 class analogs",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "t2pUC": {
+    "id": "t2pUC",
+    "label": "Years to peak · UC",
+    "group": "Share & uptake",
+    "unit": "years",
+    "kind": "value",
+    "value": 4,
+    "tags": [
+     "t2p"
+    ],
+    "source": "IBD biologic analogs",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "dotUC": {
+    "id": "dotUC",
+    "label": "Median duration of therapy · UC",
+    "group": "Persistence & dosing",
+    "unit": "months",
+    "kind": "value",
+    "value": 22,
+    "tags": [],
+    "source": "Claims persistence (KM median)",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "prevCD": {
+    "id": "prevCD",
+    "label": "Crohn’s prevalence (diagnosed)",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.003,
+     "EU5": 0.0027
+    },
+    "path": {
+     "method": "target",
+     "to": {
+      "US": 0.0033,
+      "EU5": 0.003
+     },
+     "from": "2023-01",
+     "months": 156,
+     "curve": "linear"
+    },
+    "tags": [],
+    "source": "Claims prevalence; GBD 2021",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "confirmed"
+   },
+   "msCD": {
+    "id": "msCD",
+    "label": "Moderate-to-severe CD",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.55,
+     "EU5": 0.52
+    },
+    "tags": [],
+    "source": "Claims severity algorithm",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "txCD": {
+    "id": "txCD",
+    "label": "Under active treatment · CD",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.88,
+     "EU5": 0.85
+    },
+    "tags": [],
+    "source": "Claims",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "advCD": {
+    "id": "advCD",
+    "label": "On advanced therapy · CD",
+    "group": "Epidemiology & funnel",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.5,
+     "EU5": 0.38
+    },
+    "path": {
+     "method": "target",
+     "to": {
+      "US": 0.58,
+      "EU5": 0.47
+     },
+     "from": "2023-01",
+     "months": 132,
+     "curve": "linear"
+    },
+    "tags": [],
+    "source": "Patient-level claims trend",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "dynCD": {
+    "id": "dynCD",
+    "label": "Yearly new-to-advanced-therapy rate · CD",
+    "group": "Share & uptake",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.28,
+     "EU5": 0.24
+    },
+    "tags": [
+     "dyn"
+    ],
+    "source": "Switch + naïve start rates in claims",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "shareCD": {
+    "id": "shareCD",
+    "label": "Peak share of new-to-brand starts · CD",
+    "group": "Share & uptake",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.12,
+     "EU5": 0.09
+    },
+    "tags": [
+     "share"
+    ],
+    "source": "Analog: risankizumab CD early NBRx",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "t2pCD": {
+    "id": "t2pCD",
+    "label": "Years to peak · CD",
+    "group": "Share & uptake",
+    "unit": "years",
+    "kind": "value",
+    "value": 4,
+    "tags": [
+     "t2p"
+    ],
+    "source": "IBD biologic analogs",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "dotCD": {
+    "id": "dotCD",
+    "label": "Median duration of therapy · CD",
+    "group": "Persistence & dosing",
+    "unit": "months",
+    "kind": "value",
+    "value": 26,
+    "tags": [],
+    "source": "Claims persistence (IL-23 class)",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "access": {
+    "id": "access",
+    "label": "Effective access × fulfilment",
+    "group": "Access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.78,
+     "EU5": 0.86
+    },
+    "tags": [
+     "access"
+    ],
+    "source": "Formulary tracking + hub fulfilment data",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "accessStart": {
+    "id": "accessStart",
+    "label": "Effective access × fulfilment · at launch",
+    "group": "Access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.52,
+     "EU5": 0.7
+    },
+    "status": "confirmed",
+    "source": "Formulary tracking + hub fulfilment data"
+   },
+   "accessMonths": {
+    "id": "accessMonths",
+    "label": "Effective access × fulfilment · months to mature",
+    "group": "Access",
+    "unit": "months",
+    "kind": "value",
+    "value": {
+     "US": 24,
+     "EU5": 18
+    },
+    "status": "confirmed",
+    "source": "Formulary tracking + hub fulfilment data"
+   },
+   "compliance": {
+    "id": "compliance",
+    "label": "Compliance (dose-weighted)",
+    "group": "Persistence & dosing",
+    "unit": "pct",
+    "kind": "rate",
+    "value": 0.9,
+    "tags": [],
+    "source": "Specialty pharmacy dispense data",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "dosesPerYear": {
+    "id": "dosesPerYear",
+    "label": "Maintenance SC doses per year (q8w)",
+    "group": "Persistence & dosing",
+    "unit": "number",
+    "kind": "value",
+    "value": 6.5,
+    "tags": [],
+    "source": "Label",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "inductionDoses": {
+    "id": "inductionDoses",
+    "label": "IV induction vials per new start",
+    "group": "Persistence & dosing",
+    "unit": "number",
+    "kind": "value",
+    "value": 3,
+    "tags": [],
+    "source": "Label",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "price": {
+    "id": "price",
+    "label": "Maintenance price per patient-year (WAC)",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 96000,
+     "EU5": 31000
+    },
+    "tags": [
+     "price"
+    ],
+    "source": "WAC list; EU5 weighted net list",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "inductionPrice": {
+    "id": "inductionPrice",
+    "label": "Induction regimen price per start",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 21600,
+     "EU5": 7000
+    },
+    "tags": [],
+    "source": "WAC list",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "status": "confirmed"
+   },
+   "priceInc": {
+    "id": "priceInc",
+    "label": "Annual price change",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "value",
+    "value": {
+     "US": 0.03,
+     "EU5": -0.01
+    },
+    "tags": [],
+    "source": "Finance pricing policy",
+    "confidence": "medium",
+    "owner": "Forecast lead",
+    "status": "confirmed"
+   },
+   "gtn": {
+    "id": "gtn",
+    "label": "Gross-to-net",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.46,
+     "EU5": 0.28
+    },
+    "path": {
+     "method": "target",
+     "to": {
+      "US": 0.62,
+      "EU5": 0.34
+     },
+     "from": "2025-01",
+     "months": 96,
+     "curve": "linear"
+    },
+    "tags": [
+     "gtn"
+    ],
+    "source": "Finance GTN instance (governed)",
+    "confidence": "medium",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "anchorTau": {
+    "id": "anchorTau",
+    "label": "Re-anchor decay τ (months)",
+    "group": "Actuals & calibration",
+    "unit": "number",
+    "kind": "value",
+    "value": 9,
+    "tags": [],
+    "source": "Model standard",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "status": "locked"
+   },
+   "launch_UC": {
+    "id": "launch_UC",
+    "label": "Launch · UC",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": {
+     "US": "2024-09",
+     "EU5": "2025-06"
+    },
+    "tags": [
+     "launch"
+    ],
+    "status": "locked"
+   },
+   "launch_CD": {
+    "id": "launch_CD",
+    "label": "Launch · CD",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": {
+     "US": "2026-03",
+     "EU5": "2026-11"
+    },
+    "tags": [
+     "launch"
+    ],
+    "status": "locked"
+   }
+  },
+  "flow": {
+   "roots": [
+    {
+     "id": "UC_pop",
+     "type": "population",
+     "label": "Adult population (18+)",
+     "driver": "pop",
+     "scale": 1000000,
+     "mode": "level",
+     "notes": "Ulcerative colitis",
+     "children": [
+      {
+       "id": "UC_prevUC",
+       "type": "multiply",
+       "label": "Ulcerative colitis",
+       "factors": [
+        {
+         "driver": "prevUC"
+        }
+       ],
+       "children": [
+        {
+         "id": "UC_msUC",
+         "type": "multiply",
+         "label": "Moderate-to-severe",
+         "factors": [
+          {
+           "driver": "msUC"
+          }
+         ],
+         "children": [
+          {
+           "id": "UC_txUC",
+           "type": "multiply",
+           "label": "Actively treated",
+           "factors": [
+            {
+             "driver": "txUC"
+            }
+           ],
+           "children": [
+            {
+             "id": "UC_advUC",
+             "type": "multiply",
+             "label": "On advanced therapy",
+             "factors": [
+              {
+               "driver": "advUC"
+              }
+             ],
+             "children": [
+              {
+               "id": "UC_ntb",
+               "type": "multiply",
+               "label": "New to advanced therapy (monthly)",
+               "factors": [
+                {
+                 "driver": "dynUC"
+                }
+               ],
+               "scale": 0.08333333333333333,
+               "measure": "flow",
+               "children": [
+                {
+                 "id": "UC_share",
+                 "type": "multiply",
+                 "label": "Brand share of new starts",
+                 "factors": [
+                  {
+                   "driver": "shareUC",
+                   "uptake": {
+                    "launch": "launch_UC",
+                    "t2p": "t2pUC",
+                    "curve": "fast"
+                   },
+                   "max": 0.95
+                  }
+                 ],
+                 "children": [
+                  {
+                   "id": "UC_access",
+                   "type": "multiply",
+                   "label": "New-to-brand starts with access",
+                   "factors": [
+                    {
+                     "driver": "access",
+                     "ramp": {
+                      "launch": "launch_UC",
+                      "from": "accessStart",
+                      "months": "accessMonths"
+                     }
+                    }
+                   ],
+                   "tags": [
+                    "starts"
+                   ],
+                   "children": [
+                    {
+                     "id": "UC_ot",
+                     "type": "persistence",
+                     "label": "Patients on therapy",
+                     "duration": "dotUC",
+                     "tags": [
+                      "patients"
+                     ],
+                     "children": [
+                      {
+                       "id": "UC_maint",
+                       "type": "multiply",
+                       "label": "Maintenance patient-years",
+                       "measure": "flow",
+                       "factors": [
+                        {
+                         "driver": "compliance"
+                        }
+                       ],
+                       "scale": 0.08333333333333333,
+                       "revenue": {
+                        "price": "price",
+                        "gtn": "gtn",
+                        "escalation": "priceInc",
+                        "escalationLaunch": "launch_UC"
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "id": "UC_ind",
+                     "type": "multiply",
+                     "label": "Induction regimens",
+                     "factors": [],
+                     "revenue": {
+                      "price": "inductionPrice",
+                      "gtn": "gtn",
+                      "escalation": "priceInc",
+                      "escalationLaunch": "launch_UC"
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "CD_pop",
+     "type": "population",
+     "label": "Adult population (18+)",
+     "driver": "pop",
+     "scale": 1000000,
+     "mode": "level",
+     "notes": "Crohn’s disease",
+     "children": [
+      {
+       "id": "CD_prevCD",
+       "type": "multiply",
+       "label": "Crohn’s disease",
+       "factors": [
+        {
+         "driver": "prevCD"
+        }
+       ],
+       "children": [
+        {
+         "id": "CD_msCD",
+         "type": "multiply",
+         "label": "Moderate-to-severe",
+         "factors": [
+          {
+           "driver": "msCD"
+          }
+         ],
+         "children": [
+          {
+           "id": "CD_txCD",
+           "type": "multiply",
+           "label": "Actively treated",
+           "factors": [
+            {
+             "driver": "txCD"
+            }
+           ],
+           "children": [
+            {
+             "id": "CD_advCD",
+             "type": "multiply",
+             "label": "On advanced therapy",
+             "factors": [
+              {
+               "driver": "advCD"
+              }
+             ],
+             "children": [
+              {
+               "id": "CD_ntb",
+               "type": "multiply",
+               "label": "New to advanced therapy (monthly)",
+               "factors": [
+                {
+                 "driver": "dynCD"
+                }
+               ],
+               "scale": 0.08333333333333333,
+               "measure": "flow",
+               "children": [
+                {
+                 "id": "CD_share",
+                 "type": "multiply",
+                 "label": "Brand share of new starts",
+                 "factors": [
+                  {
+                   "driver": "shareCD",
+                   "uptake": {
+                    "launch": "launch_CD",
+                    "t2p": "t2pCD",
+                    "curve": "fast"
+                   },
+                   "max": 0.95
+                  }
+                 ],
+                 "children": [
+                  {
+                   "id": "CD_access",
+                   "type": "multiply",
+                   "label": "New-to-brand starts with access",
+                   "factors": [
+                    {
+                     "driver": "access",
+                     "ramp": {
+                      "launch": "launch_CD",
+                      "from": "accessStart",
+                      "months": "accessMonths"
+                     }
+                    }
+                   ],
+                   "tags": [
+                    "starts"
+                   ],
+                   "children": [
+                    {
+                     "id": "CD_ot",
+                     "type": "persistence",
+                     "label": "Patients on therapy",
+                     "duration": "dotCD",
+                     "tags": [
+                      "patients"
+                     ],
+                     "children": [
+                      {
+                       "id": "CD_maint",
+                       "type": "multiply",
+                       "label": "Maintenance patient-years",
+                       "measure": "flow",
+                       "factors": [
+                        {
+                         "driver": "compliance"
+                        }
+                       ],
+                       "scale": 0.08333333333333333,
+                       "revenue": {
+                        "price": "price",
+                        "gtn": "gtn",
+                        "escalation": "priceInc",
+                        "escalationLaunch": "launch_CD"
+                       }
+                      }
+                     ]
+                    },
+                    {
+                     "id": "CD_ind",
+                     "type": "multiply",
+                     "label": "Induction regimens",
+                     "factors": [],
+                     "revenue": {
+                      "price": "inductionPrice",
+                      "gtn": "gtn",
+                      "escalation": "priceInc",
+                      "escalationLaunch": "launch_CD"
+                     }
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "events": [
+   {
+    "id": "i1",
+    "name": "Ustekinumab biosimilars tighten step-edits",
+    "type": "Market access",
+    "date": "2025-03",
+    "magnitude": -0.06,
+    "markets": [
+     "US"
+    ],
+    "enabled": true,
+    "source": "Formulary tracking",
+    "confidence": "high",
+    "target": {
+     "tag": "access"
+    },
+    "effect": "multiply",
+    "shape": "step"
+   },
+   {
+    "id": "i2",
+    "name": "National PBM formulary win",
+    "type": "Market access",
+    "date": "2026-01",
+    "magnitude": 0.06,
+    "markets": [
+     "US"
+    ],
+    "enabled": true,
+    "source": "Signed contract",
+    "confidence": "high",
+    "target": {
+     "tag": "access"
+    },
+    "effect": "multiply",
+    "shape": "step"
+   },
+   {
+    "id": "i3",
+    "name": "AGA guideline places IL-23s ahead of TNF",
+    "type": "Guideline",
+    "date": "2027-01",
+    "magnitude": 0.08,
+    "markets": [
+     "US"
+    ],
+    "enabled": true,
+    "source": "Draft guideline, public comment",
+    "confidence": "medium",
+    "target": {
+     "tag": "share"
+    },
+    "effect": "multiply",
+    "shape": "ramp",
+    "rampMonths": 12
+   },
+   {
+    "id": "i4",
+    "name": "Oral IL-23R antagonist launches (competitor)",
+    "type": "Competitor launch",
+    "date": "2027-06",
+    "magnitude": -0.14,
+    "enabled": true,
+    "source": "Competitor filing timeline",
+    "confidence": "medium",
+    "target": {
+     "tag": "share"
+    },
+    "effect": "multiply",
+    "shape": "ramp",
+    "rampMonths": 18
+   },
+   {
+    "id": "i5",
+    "name": "IRA price negotiation applies",
+    "type": "Policy",
+    "date": "2036-01",
+    "magnitude": -0.25,
+    "markets": [
+     "US"
+    ],
+    "scenarios": [
+     "down"
+    ],
+    "enabled": true,
+    "source": "Downside narrative only",
+    "confidence": "low",
+    "target": {
+     "tag": "price"
+    },
+    "effect": "multiply",
+    "shape": "step"
+   }
+  ],
+  "scenarios": [
+   {
+    "id": "base",
+    "name": "Base",
+    "kind": "base",
+    "probability": 0.5,
+    "narrative": "Momentum continues after the PBM win; Crohn’s ramps on the UC curve; the oral IL-23R entrant takes about a seventh of new-to-brand share from mid-2027.",
+    "multipliers": {},
+    "t2pShiftYears": 0,
+    "launchShiftMonths": 0,
+    "events": {}
+   },
+   {
+    "id": "up",
+    "name": "Upside",
+    "kind": "upside",
+    "probability": 0.25,
+    "narrative": "Guideline repositioning lands early, the CD label outperforms on endoscopic data and access widens to Medicare Part D preferred tier.",
+    "multipliers": {
+     "shareUC": 1.15,
+     "shareCD": 1.2,
+     "access": 1.05
+    },
+    "t2pShiftYears": -0.5,
+    "launchShiftMonths": 0,
+    "events": {}
+   },
+   {
+    "id": "down",
+    "name": "Downside",
+    "kind": "downside",
+    "probability": 0.25,
+    "narrative": "The oral entrant reframes 1st advanced line, payers push deeper rebates, and the IRA negotiates the price in 2036.",
+    "multipliers": {
+     "shareUC": 0.82,
+     "shareCD": 0.78,
+     "dynUC": 0.9,
+     "dynCD": 0.9,
+     "gtn": 1.06
+    },
+    "t2pShiftYears": 0.5,
+    "launchShiftMonths": 0,
+    "events": {}
+   }
+  ],
+  "valuation": {
+   "margin": 0.78,
+   "wacc": 0.09,
+   "baseYear": 2026,
+   "windowStart": 2026,
+   "windowEnd": 2035
+  },
+  "uncertain": [
+   "prevUC",
+   "msUC",
+   "advUC",
+   "dynUC",
+   "shareUC",
+   "dotUC",
+   "prevCD",
+   "advCD",
+   "dynCD",
+   "shareCD",
+   "dotCD",
+   "access",
+   "price",
+   "gtn",
+   "compliance"
+  ],
+  "groups": [
+   "Epidemiology & funnel",
+   "Share & uptake",
+   "Access",
+   "Persistence & dosing",
+   "Price & GTN",
+   "Launch & timing",
+   "Actuals & calibration"
+  ],
+  "actuals": {
+   "boundary": "2026-09",
+   "anchorWindow": 3,
+   "decayMonths": 9,
+   "nodes": {
+    "UC_access": {
+     "US": {
+      "2024-09": 9.6,
+      "2024-10": 19.24,
+      "2024-11": 28.94,
+      "2024-12": 38.51,
+      "2025-01": 49.19,
+      "2025-02": 58.4,
+      "2025-03": 65.87,
+      "2025-04": 78.24,
+      "2025-05": 89.98,
+      "2025-06": 101.11,
+      "2025-07": 113.51,
+      "2025-08": 128.14,
+      "2025-09": 137.32,
+      "2025-10": 150.5,
+      "2025-11": 161.16,
+      "2025-12": 166.3,
+      "2026-01": 184.03,
+      "2026-02": 194.25,
+      "2026-03": 205.02,
+      "2026-04": 215.02,
+      "2026-05": 228.92,
+      "2026-06": 235.9,
+      "2026-07": 256.32,
+      "2026-08": 271.42,
+      "2026-09": 284.96
+     },
+     "EU5": {
+      "2025-06": 5.42,
+      "2025-07": 11,
+      "2025-08": 16.72,
+      "2025-09": 22.06,
+      "2025-10": 28.11,
+      "2025-11": 33.13,
+      "2025-12": 38.1,
+      "2026-01": 44.68,
+      "2026-02": 50.41,
+      "2026-03": 53.82,
+      "2026-04": 58.56,
+      "2026-05": 65.91,
+      "2026-06": 70.5,
+      "2026-07": 77.57,
+      "2026-08": 84.36,
+      "2026-09": 92.43
+     }
+    },
+    "CD_access": {
+     "US": {
+      "2026-03": 11.35,
+      "2026-04": 23.68,
+      "2026-05": 35.81,
+      "2026-06": 47.34,
+      "2026-07": 59.19,
+      "2026-08": 72.87,
+      "2026-09": 90.53
+     }
+    }
+   }
+  }
+ },
+ "seedVersions": [
+  {
+   "label": "OP27 · v1.0",
+   "note": "Submitted for the OP27 cycle",
+   "status": "published",
+   "at": "2026-06-15T10:00:00Z",
+   "model": {
+    "id": "imm",
+    "name": "Lumevra",
+    "meta": {
+     "brand": "Lumevra",
+     "generic": "zarvekimab",
+     "code": "FRX-404",
+     "therapyArea": "Immunology",
+     "indication": "Moderate-to-severe ulcerative colitis and Crohn’s disease",
+     "moa": "Anti-IL-23 p19 monoclonal antibody",
+     "lifecycle": "Growth",
+     "lifecycleNote": "Launched Sep 2024 (UC) · Crohn’s label Mar 2026",
+     "archetype": "Prevalent-Share · new-to-brand",
+     "description": "A prevalent advanced-therapy pool generates new-to-brand starts each month; the brand captures a share and patients persist on a cohort curve.",
+     "question": "How fast is Lumevra growing against plan, and where does the Crohn’s launch and the 2027 oral IL-23R entrant take the long-range forecast?",
+     "tpp": [
+      [
+       "Route & schedule",
+       "IV induction (3 doses, weeks 0/4/8), then SC every 8 weeks"
+      ],
+      [
+       "Presentation",
+       "300 mg IV vial; 200 mg SC autoinjector"
+      ],
+      [
+       "Pivotal data",
+       "UC: clinical remission 26% vs 9% at wk 52; CD: endoscopic response 41% vs 17%"
+      ],
+      [
+       "Differentiation",
+       "q8w maintenance; no boxed warning"
+      ],
+      [
+       "Competitive set",
+       "TNFs (biosimilars), vedolizumab, IL-23s, JAKs, S1P modulators"
+      ]
+     ],
+     "analogs": [
+      {
+       "name": "Anti-integrin, UC (2014 launch)",
+       "curve": [
+        0,
+        0.22,
+        0.48,
+        0.7,
+        0.86,
+        0.95,
+        1
+       ]
+      },
+      {
+       "name": "IL-23 p19, CD (2022 launch)",
+       "curve": [
+        0,
+        0.3,
+        0.6,
+        0.82,
+        0.94,
+        1,
+        1
+       ]
+      },
+      {
+       "name": "S1P modulator, UC (2021 launch)",
+       "curve": [
+        0,
+        0.18,
+        0.35,
+        0.52,
+        0.66,
+        0.78,
+        0.85
+       ]
+      }
+     ],
+     "sources": [
+      [
+       "Patient-level claims (LAAD-type)",
+       "Patients on brand, NBRx, advanced pool",
+       "Snowflake · auto",
+       "Sep 2026",
+       "measured"
+      ],
+      [
+       "National prescription audit",
+       "TRx, NBRx",
+       "Snowflake · auto",
+       "Sep 2026",
+       "measured"
+      ],
+      [
+       "Finance net sales",
+       "Net revenue by month",
+       "Snowflake · auto",
+       "Sep 2026",
+       "measured"
+      ],
+      [
+       "Formulary tracker",
+       "Covered lives, PA criteria",
+       "Snowflake · auto",
+       "Aug 2026",
+       "measured"
+      ],
+      [
+       "EU5 country sales (in-market)",
+       "Units, net by country",
+       "Manual upload",
+       "Aug 2026",
+       "measured"
+      ],
+      [
+       "Persistence study",
+       "KM curves by line",
+       "Model link · pinned",
+       "May 2026",
+       "proxied"
+      ]
+     ]
+    },
+    "timeline": {
+     "start": "2023-01",
+     "end": "2037-12",
+     "yearStartMonth": 1
+    },
+    "currency": "USD",
+    "volumeUnit": "doses",
+    "markets": [
+     {
+      "id": "US",
+      "name": "United States"
+     },
+     {
+      "id": "EU5",
+      "name": "EU5",
+      "note": "DE, FR, IT, ES, UK"
+     }
+    ],
+    "channels": [],
+    "drivers": {
+     "pop": {
+      "id": "pop",
+      "label": "Adult population (18+)",
+      "group": "Epidemiology & funnel",
+      "unit": "millions",
+      "kind": "value",
+      "value": {
+       "US": 262.1,
+       "EU5": 266
+      },
+      "path": {
+       "method": "growth",
+       "growth": {
+        "US": 0.006,
+        "EU5": 0.001
+       },
+       "from": "2023-01",
+       "step": "annual"
+      },
+      "tags": [],
+      "source": "US Census; Eurostat",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "prevUC": {
+      "id": "prevUC",
+      "label": "UC prevalence (diagnosed)",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.0032,
+       "EU5": 0.0029
+      },
+      "path": {
+       "method": "target",
+       "to": {
+        "US": 0.0036,
+        "EU5": 0.0032
+       },
+       "from": "2023-01",
+       "months": 156,
+       "curve": "linear"
+      },
+      "tags": [],
+      "source": "Claims prevalence (Lewis 2023; GBD 2021)",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "confirmed"
+     },
+     "msUC": {
+      "id": "msUC",
+      "label": "Moderate-to-severe UC",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.45,
+       "EU5": 0.42
+      },
+      "tags": [],
+      "source": "Claims severity algorithm",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "txUC": {
+      "id": "txUC",
+      "label": "Under active treatment",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.85,
+       "EU5": 0.82
+      },
+      "tags": [],
+      "source": "Claims (12-month treatment window)",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "advUC": {
+      "id": "advUC",
+      "label": "On advanced therapy",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.36,
+       "EU5": 0.25
+      },
+      "path": {
+       "method": "target",
+       "to": {
+        "US": 0.46,
+        "EU5": 0.36
+       },
+       "from": "2023-01",
+       "months": 132,
+       "curve": "linear"
+      },
+      "tags": [],
+      "source": "Patient-level claims (LAAD-type), 2023–25 trend",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "dynUC": {
+      "id": "dynUC",
+      "label": "Yearly new-to-advanced-therapy rate · UC",
+      "group": "Share & uptake",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.3,
+       "EU5": 0.26
+      },
+      "tags": [
+       "dyn"
+      ],
+      "source": "Agent estimate from switch + naïve start rates in claims",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "draft"
+     },
+     "shareUC": {
+      "id": "shareUC",
+      "label": "Peak share of new-to-brand starts · UC",
+      "group": "Share & uptake",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.14,
+       "EU5": 0.1
+      },
+      "tags": [
+       "share"
+      ],
+      "source": "NBRx trend + IL-23 class analogs",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "t2pUC": {
+      "id": "t2pUC",
+      "label": "Years to peak · UC",
+      "group": "Share & uptake",
+      "unit": "years",
+      "kind": "value",
+      "value": 4,
+      "tags": [
+       "t2p"
+      ],
+      "source": "IBD biologic analogs",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "dotUC": {
+      "id": "dotUC",
+      "label": "Median duration of therapy · UC",
+      "group": "Persistence & dosing",
+      "unit": "months",
+      "kind": "value",
+      "value": 22,
+      "tags": [],
+      "source": "Claims persistence (KM median)",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "prevCD": {
+      "id": "prevCD",
+      "label": "Crohn’s prevalence (diagnosed)",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.003,
+       "EU5": 0.0027
+      },
+      "path": {
+       "method": "target",
+       "to": {
+        "US": 0.0033,
+        "EU5": 0.003
+       },
+       "from": "2023-01",
+       "months": 156,
+       "curve": "linear"
+      },
+      "tags": [],
+      "source": "Claims prevalence; GBD 2021",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "confirmed"
+     },
+     "msCD": {
+      "id": "msCD",
+      "label": "Moderate-to-severe CD",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.55,
+       "EU5": 0.52
+      },
+      "tags": [],
+      "source": "Claims severity algorithm",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "txCD": {
+      "id": "txCD",
+      "label": "Under active treatment · CD",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.88,
+       "EU5": 0.85
+      },
+      "tags": [],
+      "source": "Claims",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "advCD": {
+      "id": "advCD",
+      "label": "On advanced therapy · CD",
+      "group": "Epidemiology & funnel",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.5,
+       "EU5": 0.38
+      },
+      "path": {
+       "method": "target",
+       "to": {
+        "US": 0.58,
+        "EU5": 0.47
+       },
+       "from": "2023-01",
+       "months": 132,
+       "curve": "linear"
+      },
+      "tags": [],
+      "source": "Patient-level claims trend",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "dynCD": {
+      "id": "dynCD",
+      "label": "Yearly new-to-advanced-therapy rate · CD",
+      "group": "Share & uptake",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.28,
+       "EU5": 0.24
+      },
+      "tags": [
+       "dyn"
+      ],
+      "source": "Switch + naïve start rates in claims",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "shareCD": {
+      "id": "shareCD",
+      "label": "Peak share of new-to-brand starts · CD",
+      "group": "Share & uptake",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.1,
+       "EU5": 0.08
+      },
+      "tags": [
+       "share"
+      ],
+      "source": "Analog: risankizumab CD early NBRx",
+      "confidence": "low",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "t2pCD": {
+      "id": "t2pCD",
+      "label": "Years to peak · CD",
+      "group": "Share & uptake",
+      "unit": "years",
+      "kind": "value",
+      "value": 4,
+      "tags": [
+       "t2p"
+      ],
+      "source": "IBD biologic analogs",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "dotCD": {
+      "id": "dotCD",
+      "label": "Median duration of therapy · CD",
+      "group": "Persistence & dosing",
+      "unit": "months",
+      "kind": "value",
+      "value": 26,
+      "tags": [],
+      "source": "Claims persistence (IL-23 class)",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "access": {
+      "id": "access",
+      "label": "Effective access × fulfilment",
+      "group": "Access",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.76,
+       "EU5": 0.86
+      },
+      "tags": [
+       "access"
+      ],
+      "source": "Formulary tracking + hub fulfilment data",
+      "confidence": "medium",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "accessStart": {
+      "id": "accessStart",
+      "label": "Effective access × fulfilment · at launch",
+      "group": "Access",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.52,
+       "EU5": 0.7
+      },
+      "status": "confirmed",
+      "source": "Formulary tracking + hub fulfilment data"
+     },
+     "accessMonths": {
+      "id": "accessMonths",
+      "label": "Effective access × fulfilment · months to mature",
+      "group": "Access",
+      "unit": "months",
+      "kind": "value",
+      "value": {
+       "US": 24,
+       "EU5": 18
+      },
+      "status": "confirmed",
+      "source": "Formulary tracking + hub fulfilment data"
+     },
+     "compliance": {
+      "id": "compliance",
+      "label": "Compliance (dose-weighted)",
+      "group": "Persistence & dosing",
+      "unit": "pct",
+      "kind": "rate",
+      "value": 0.9,
+      "tags": [],
+      "source": "Specialty pharmacy dispense data",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "dosesPerYear": {
+      "id": "dosesPerYear",
+      "label": "Maintenance SC doses per year (q8w)",
+      "group": "Persistence & dosing",
+      "unit": "number",
+      "kind": "value",
+      "value": 6.5,
+      "tags": [],
+      "source": "Label",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "inductionDoses": {
+      "id": "inductionDoses",
+      "label": "IV induction vials per new start",
+      "group": "Persistence & dosing",
+      "unit": "number",
+      "kind": "value",
+      "value": 3,
+      "tags": [],
+      "source": "Label",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "price": {
+      "id": "price",
+      "label": "Maintenance price per patient-year (WAC)",
+      "group": "Price & GTN",
+      "unit": "currency",
+      "kind": "value",
+      "value": {
+       "US": 96000,
+       "EU5": 31000
+      },
+      "tags": [
+       "price"
+      ],
+      "source": "WAC list; EU5 weighted net list",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "inductionPrice": {
+      "id": "inductionPrice",
+      "label": "Induction regimen price per start",
+      "group": "Price & GTN",
+      "unit": "currency",
+      "kind": "value",
+      "value": {
+       "US": 21600,
+       "EU5": 7000
+      },
+      "tags": [],
+      "source": "WAC list",
+      "confidence": "high",
+      "owner": "Forecaster",
+      "status": "confirmed"
+     },
+     "priceInc": {
+      "id": "priceInc",
+      "label": "Annual price change",
+      "group": "Price & GTN",
+      "unit": "pct",
+      "kind": "value",
+      "value": {
+       "US": 0.03,
+       "EU5": -0.01
+      },
+      "tags": [],
+      "source": "Finance pricing policy",
+      "confidence": "medium",
+      "owner": "Forecast lead",
+      "status": "confirmed"
+     },
+     "gtn": {
+      "id": "gtn",
+      "label": "Gross-to-net",
+      "group": "Price & GTN",
+      "unit": "pct",
+      "kind": "rate",
+      "value": {
+       "US": 0.44,
+       "EU5": 0.28
+      },
+      "path": {
+       "method": "target",
+       "to": {
+        "US": 0.55,
+        "EU5": 0.32
+       },
+       "from": "2025-01",
+       "months": 60,
+       "curve": "linear"
+      },
+      "tags": [
+       "gtn"
+      ],
+      "source": "Finance GTN instance (governed)",
+      "confidence": "medium",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "anchorTau": {
+      "id": "anchorTau",
+      "label": "Re-anchor decay τ (months)",
+      "group": "Actuals & calibration",
+      "unit": "number",
+      "kind": "value",
+      "value": 9,
+      "tags": [],
+      "source": "Model standard",
+      "confidence": "high",
+      "owner": "Forecast lead",
+      "status": "locked"
+     },
+     "launch_UC": {
+      "id": "launch_UC",
+      "label": "Launch · UC",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": {
+       "US": "2024-09",
+       "EU5": "2025-06"
+      },
+      "tags": [
+       "launch"
+      ],
+      "status": "locked"
+     },
+     "launch_CD": {
+      "id": "launch_CD",
+      "label": "Launch · CD",
+      "group": "Launch & timing",
+      "unit": "date",
+      "kind": "date",
+      "value": {
+       "US": "2026-03",
+       "EU5": "2026-11"
+      },
+      "tags": [
+       "launch"
+      ],
+      "status": "locked"
+     }
+    },
+    "flow": {
+     "roots": [
+      {
+       "id": "UC_pop",
+       "type": "population",
+       "label": "Adult population (18+)",
+       "driver": "pop",
+       "scale": 1000000,
+       "mode": "level",
+       "notes": "Ulcerative colitis",
+       "children": [
+        {
+         "id": "UC_prevUC",
+         "type": "multiply",
+         "label": "Ulcerative colitis",
+         "factors": [
+          {
+           "driver": "prevUC"
+          }
+         ],
+         "children": [
+          {
+           "id": "UC_msUC",
+           "type": "multiply",
+           "label": "Moderate-to-severe",
+           "factors": [
+            {
+             "driver": "msUC"
+            }
+           ],
+           "children": [
+            {
+             "id": "UC_txUC",
+             "type": "multiply",
+             "label": "Actively treated",
+             "factors": [
+              {
+               "driver": "txUC"
+              }
+             ],
+             "children": [
+              {
+               "id": "UC_advUC",
+               "type": "multiply",
+               "label": "On advanced therapy",
+               "factors": [
+                {
+                 "driver": "advUC"
+                }
+               ],
+               "children": [
+                {
+                 "id": "UC_ntb",
+                 "type": "multiply",
+                 "label": "New to advanced therapy (monthly)",
+                 "factors": [
+                  {
+                   "driver": "dynUC"
+                  }
+                 ],
+                 "scale": 0.08333333333333333,
+                 "measure": "flow",
+                 "children": [
+                  {
+                   "id": "UC_share",
+                   "type": "multiply",
+                   "label": "Brand share of new starts",
+                   "factors": [
+                    {
+                     "driver": "shareUC",
+                     "uptake": {
+                      "launch": "launch_UC",
+                      "t2p": "t2pUC",
+                      "curve": "fast"
+                     },
+                     "max": 0.95
+                    }
+                   ],
+                   "children": [
+                    {
+                     "id": "UC_access",
+                     "type": "multiply",
+                     "label": "New-to-brand starts with access",
+                     "factors": [
+                      {
+                       "driver": "access",
+                       "ramp": {
+                        "launch": "launch_UC",
+                        "from": "accessStart",
+                        "months": "accessMonths"
+                       }
+                      }
+                     ],
+                     "tags": [
+                      "starts"
+                     ],
+                     "children": [
+                      {
+                       "id": "UC_ot",
+                       "type": "persistence",
+                       "label": "Patients on therapy",
+                       "duration": "dotUC",
+                       "tags": [
+                        "patients"
+                       ],
+                       "children": [
+                        {
+                         "id": "UC_maint",
+                         "type": "multiply",
+                         "label": "Maintenance patient-years",
+                         "measure": "flow",
+                         "factors": [
+                          {
+                           "driver": "compliance"
+                          }
+                         ],
+                         "scale": 0.08333333333333333,
+                         "revenue": {
+                          "price": "price",
+                          "gtn": "gtn",
+                          "escalation": "priceInc",
+                          "escalationLaunch": "launch_UC"
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "id": "UC_ind",
+                       "type": "multiply",
+                       "label": "Induction regimens",
+                       "factors": [],
+                       "revenue": {
+                        "price": "inductionPrice",
+                        "gtn": "gtn",
+                        "escalation": "priceInc",
+                        "escalationLaunch": "launch_UC"
+                       }
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "CD_pop",
+       "type": "population",
+       "label": "Adult population (18+)",
+       "driver": "pop",
+       "scale": 1000000,
+       "mode": "level",
+       "notes": "Crohn’s disease",
+       "children": [
+        {
+         "id": "CD_prevCD",
+         "type": "multiply",
+         "label": "Crohn’s disease",
+         "factors": [
+          {
+           "driver": "prevCD"
+          }
+         ],
+         "children": [
+          {
+           "id": "CD_msCD",
+           "type": "multiply",
+           "label": "Moderate-to-severe",
+           "factors": [
+            {
+             "driver": "msCD"
+            }
+           ],
+           "children": [
+            {
+             "id": "CD_txCD",
+             "type": "multiply",
+             "label": "Actively treated",
+             "factors": [
+              {
+               "driver": "txCD"
+              }
+             ],
+             "children": [
+              {
+               "id": "CD_advCD",
+               "type": "multiply",
+               "label": "On advanced therapy",
+               "factors": [
+                {
+                 "driver": "advCD"
+                }
+               ],
+               "children": [
+                {
+                 "id": "CD_ntb",
+                 "type": "multiply",
+                 "label": "New to advanced therapy (monthly)",
+                 "factors": [
+                  {
+                   "driver": "dynCD"
+                  }
+                 ],
+                 "scale": 0.08333333333333333,
+                 "measure": "flow",
+                 "children": [
+                  {
+                   "id": "CD_share",
+                   "type": "multiply",
+                   "label": "Brand share of new starts",
+                   "factors": [
+                    {
+                     "driver": "shareCD",
+                     "uptake": {
+                      "launch": "launch_CD",
+                      "t2p": "t2pCD",
+                      "curve": "fast"
+                     },
+                     "max": 0.95
+                    }
+                   ],
+                   "children": [
+                    {
+                     "id": "CD_access",
+                     "type": "multiply",
+                     "label": "New-to-brand starts with access",
+                     "factors": [
+                      {
+                       "driver": "access",
+                       "ramp": {
+                        "launch": "launch_CD",
+                        "from": "accessStart",
+                        "months": "accessMonths"
+                       }
+                      }
+                     ],
+                     "tags": [
+                      "starts"
+                     ],
+                     "children": [
+                      {
+                       "id": "CD_ot",
+                       "type": "persistence",
+                       "label": "Patients on therapy",
+                       "duration": "dotCD",
+                       "tags": [
+                        "patients"
+                       ],
+                       "children": [
+                        {
+                         "id": "CD_maint",
+                         "type": "multiply",
+                         "label": "Maintenance patient-years",
+                         "measure": "flow",
+                         "factors": [
+                          {
+                           "driver": "compliance"
+                          }
+                         ],
+                         "scale": 0.08333333333333333,
+                         "revenue": {
+                          "price": "price",
+                          "gtn": "gtn",
+                          "escalation": "priceInc",
+                          "escalationLaunch": "launch_CD"
+                         }
+                        }
+                       ]
+                      },
+                      {
+                       "id": "CD_ind",
+                       "type": "multiply",
+                       "label": "Induction regimens",
+                       "factors": [],
+                       "revenue": {
+                        "price": "inductionPrice",
+                        "gtn": "gtn",
+                        "escalation": "priceInc",
+                        "escalationLaunch": "launch_CD"
+                       }
+                      }
+                     ]
+                    }
+                   ]
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "events": [
+     {
+      "id": "i1",
+      "name": "Ustekinumab biosimilars tighten step-edits",
+      "type": "Market access",
+      "date": "2025-03",
+      "magnitude": -0.06,
+      "markets": [
+       "US"
+      ],
+      "enabled": true,
+      "source": "Formulary tracking",
+      "confidence": "high",
+      "target": {
+       "tag": "access"
+      },
+      "effect": "multiply",
+      "shape": "step"
+     },
+     {
+      "id": "i2",
+      "name": "National PBM formulary win",
+      "type": "Market access",
+      "date": "2026-01",
+      "magnitude": 0.06,
+      "markets": [
+       "US"
+      ],
+      "enabled": false,
+      "source": "Signed contract",
+      "confidence": "high",
+      "target": {
+       "tag": "access"
+      },
+      "effect": "multiply",
+      "shape": "step"
+     },
+     {
+      "id": "i3",
+      "name": "AGA guideline places IL-23s ahead of TNF",
+      "type": "Guideline",
+      "date": "2027-01",
+      "magnitude": 0.08,
+      "markets": [
+       "US"
+      ],
+      "enabled": false,
+      "source": "Draft guideline, public comment",
+      "confidence": "medium",
+      "target": {
+       "tag": "share"
+      },
+      "effect": "multiply",
+      "shape": "ramp",
+      "rampMonths": 12
+     },
+     {
+      "id": "i4",
+      "name": "Oral IL-23R antagonist launches (competitor)",
+      "type": "Competitor launch",
+      "date": "2027-06",
+      "magnitude": -0.14,
+      "enabled": true,
+      "source": "Competitor filing timeline",
+      "confidence": "medium",
+      "target": {
+       "tag": "share"
+      },
+      "effect": "multiply",
+      "shape": "ramp",
+      "rampMonths": 18
+     },
+     {
+      "id": "i5",
+      "name": "IRA price negotiation applies",
+      "type": "Policy",
+      "date": "2036-01",
+      "magnitude": -0.25,
+      "markets": [
+       "US"
+      ],
+      "scenarios": [
+       "down"
+      ],
+      "enabled": true,
+      "source": "Downside narrative only",
+      "confidence": "low",
+      "target": {
+       "tag": "price"
+      },
+      "effect": "multiply",
+      "shape": "step"
+     }
+    ],
+    "scenarios": [
+     {
+      "id": "base",
+      "name": "Base",
+      "kind": "base",
+      "probability": 0.5,
+      "narrative": "Momentum continues after the PBM win; Crohn’s ramps on the UC curve; the oral IL-23R entrant takes about a seventh of new-to-brand share from mid-2027.",
+      "multipliers": {},
+      "t2pShiftYears": 0,
+      "launchShiftMonths": 0,
+      "events": {}
+     },
+     {
+      "id": "up",
+      "name": "Upside",
+      "kind": "upside",
+      "probability": 0.25,
+      "narrative": "Guideline repositioning lands early, the CD label outperforms on endoscopic data and access widens to Medicare Part D preferred tier.",
+      "multipliers": {
+       "shareUC": 1.15,
+       "shareCD": 1.2,
+       "access": 1.05
+      },
+      "t2pShiftYears": -0.5,
+      "launchShiftMonths": 0,
+      "events": {}
+     },
+     {
+      "id": "down",
+      "name": "Downside",
+      "kind": "downside",
+      "probability": 0.25,
+      "narrative": "The oral entrant reframes 1st advanced line, payers push deeper rebates, and the IRA negotiates the price in 2036.",
+      "multipliers": {
+       "shareUC": 0.82,
+       "shareCD": 0.78,
+       "dynUC": 0.9,
+       "dynCD": 0.9,
+       "gtn": 1.06
+      },
+      "t2pShiftYears": 0.5,
+      "launchShiftMonths": 0,
+      "events": {}
+     }
+    ],
+    "valuation": {
+     "margin": 0.78,
+     "wacc": 0.09,
+     "baseYear": 2026,
+     "windowStart": 2026,
+     "windowEnd": 2035
+    },
+    "uncertain": [
+     "prevUC",
+     "msUC",
+     "advUC",
+     "dynUC",
+     "shareUC",
+     "dotUC",
+     "prevCD",
+     "advCD",
+     "dynCD",
+     "shareCD",
+     "dotCD",
+     "access",
+     "price",
+     "gtn",
+     "compliance"
+    ],
+    "groups": [
+     "Epidemiology & funnel",
+     "Share & uptake",
+     "Access",
+     "Persistence & dosing",
+     "Price & GTN",
+     "Launch & timing",
+     "Actuals & calibration"
+    ]
+   }
+  }
+ ]
+}

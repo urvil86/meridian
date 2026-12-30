@@ -1,0 +1,1206 @@
+{
+ "template": {
+  "id": "hexara",
+  "name": "Hexara · Paediatric series",
+  "family": "Paediatric series",
+  "therapyArea": "Vaccines",
+  "description": "Monthly birth cohorts move through a dose schedule by age with retention and late dosing; class penetration and channel-specific brand share give brand doses; supply, channel stock and returns convert doses to shipments and revenue.",
+  "kind": "vaccine"
+ },
+ "model": {
+  "currency": "USD",
+  "volumeUnit": "doses",
+  "supply": {
+   "enabled": true,
+   "capacity": [
+    {
+     "driver": "cap"
+    },
+    {
+     "driver": "capAvail"
+    }
+   ],
+   "inventoryWeeks": "woc",
+   "returnsRate": "retR",
+   "returnsCredit": "retCredit",
+   "recognition": "sellIn"
+  },
+  "groups": [
+   "Population & burden",
+   "Policy & recommendation",
+   "Coverage & completion",
+   "Competition & share",
+   "Channel & access",
+   "Supply & phasing",
+   "Price & GTN",
+   "Launch & timing"
+  ],
+  "id": "hexara",
+  "name": "Hexara",
+  "meta": {
+   "brand": "Hexara",
+   "generic": "DTaP-IPV-Hib-HepB hexavalent vaccine",
+   "code": "VX-301",
+   "therapyArea": "Vaccines",
+   "family": "Paediatric series",
+   "indication": "Primary and booster immunisation of infants",
+   "lifecycle": "In-market",
+   "archetype": "Paediatric series · monthly birth cohorts × dose schedule",
+   "description": "Monthly birth cohorts move through a dose schedule by age with retention and late dosing; class penetration and channel-specific brand share give brand doses; supply, channel stock and returns convert doses to shipments and revenue.",
+   "question": "How exposed is Hexara to schedule changes, a competing hexavalent and public-contract re-bids, and is capacity sufficient?",
+   "tpp": [
+    [
+     "Schedule",
+     "3+1 (2, 4, 6, 15 months) or 2+1 (3, 5, 12 months)"
+    ],
+    [
+     "Presentation",
+     "Single-dose prefilled syringe"
+    ],
+    [
+     "Label",
+     "US: primary series only; EU: primary and booster"
+    ]
+   ],
+   "signals": [
+    {
+     "id": "s1",
+     "date": "2026-11-05",
+     "source": "Policy calendar",
+     "type": "Recommendation",
+     "head": "Appeal on the childhood schedule is still pending",
+     "detail": "A ruling for the government would reinstate a risk-based hepatitis B birth dose.",
+     "event": {
+      "id": "sg1",
+      "name": "Hepatitis B birth dose becomes an individual decision",
+      "type": "Recommendation",
+      "date": "2027-01",
+      "target": {
+       "driver": "pen"
+      },
+      "effect": "multiply",
+      "magnitude": 0.1,
+      "shape": "step",
+      "enabled": true,
+      "source": "Agent monitor",
+      "confidence": "low",
+      "markets": [
+       "US"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "date": "2026-10-27",
+     "source": "Contract awards",
+     "type": "Contracting",
+     "head": "Federal contract re-bid expected within 12 months",
+     "detail": "Pricing pressure of 3–6% at renewal.",
+     "event": {
+      "id": "sg2",
+      "name": "Public contract price pressure at renewal",
+      "type": "Contracting",
+      "date": "2028-01",
+      "target": {
+       "driver": "price_c1"
+      },
+      "effect": "multiply",
+      "magnitude": -0.05,
+      "shape": "step",
+      "enabled": true,
+      "source": "Agent monitor",
+      "confidence": "medium",
+      "markets": [
+       "US"
+      ]
+     }
+    },
+    {
+     "id": "s3",
+     "date": "2026-10-16",
+     "source": "Immunisation registry",
+     "type": "Demand",
+     "head": "Booster completion fell two points in the latest cohorts",
+     "detail": "Mostly private clinics; recall programmes launching.",
+     "event": {
+      "id": "sg3",
+      "name": "Lower series retention",
+      "type": "Demand",
+      "date": "2026-01",
+      "target": {
+       "tag": "ret"
+      },
+      "effect": "multiply",
+      "magnitude": -0.03,
+      "shape": "step",
+      "enabled": true,
+      "source": "Agent monitor",
+      "confidence": "medium",
+      "markets": [
+       "US"
+      ]
+     }
+    }
+   ]
+  },
+  "timeline": {
+   "start": "2022-01",
+   "end": "2036-12",
+   "yearStartMonth": 1
+  },
+  "markets": [
+   {
+    "id": "US",
+    "name": "United States"
+   },
+   {
+    "id": "EU5",
+    "name": "EU5",
+    "note": "DE, FR, IT, ES, UK"
+   }
+  ],
+  "channels": [
+   {
+    "id": "c1",
+    "name": "Public programme"
+   },
+   {
+    "id": "c2",
+    "name": "Private sector"
+   }
+  ],
+  "drivers": {
+   "birth": {
+    "id": "birth",
+    "label": "Annual births",
+    "group": "Population & burden",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "US": 3.6,
+     "EU5": 2.85
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": -0.006,
+      "EU5": -0.012
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "National vital statistics; UN WPP 2024 (2026 level)",
+    "tags": [
+     "births"
+    ]
+   },
+   "init": {
+    "id": "init",
+    "label": "Series initiation (any DTaP-containing product)",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.93,
+     "EU5": 0.95
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "National immunisation survey; registry dose-level data",
+    "tags": [
+     "start"
+    ]
+   },
+   "r2": {
+    "id": "r2",
+    "label": "Retention dose 1 → dose 2",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.965,
+     "EU5": 0.975
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Registry dose-sequence data",
+    "tags": [
+     "ret"
+    ]
+   },
+   "r3": {
+    "id": "r3",
+    "label": "Retention dose 2 → dose 3",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.94,
+     "EU5": 0.96
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Registry dose-sequence data",
+    "tags": [
+     "ret"
+    ]
+   },
+   "rB": {
+    "id": "rB",
+    "label": "Retention to booster",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.84,
+     "EU5": 0.9
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Registry; booster timeliness is the weakest link",
+    "tags": [
+     "ret"
+    ]
+   },
+   "boostHexa": {
+    "id": "boostHexa",
+    "label": "Share of booster doses where this product is used",
+    "group": "Competition & share",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0,
+     "EU5": 1
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Regulatory",
+    "source": "Labels: US primary series only; EU primary and booster"
+   },
+   "late": {
+    "id": "late",
+    "label": "Share of doses given 1–2 months late",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.22,
+     "EU5": 0.12
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Registry age-at-dose distribution"
+   },
+   "p21": {
+    "id": "p21",
+    "label": "Share of infants on a 2+1 schedule",
+    "group": "Policy & recommendation",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0,
+     "EU5": 0.55
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "National schedules",
+    "range": {
+     "low": 0.15,
+     "high": 0.15
+    },
+    "tags": [
+     "sched"
+    ]
+   },
+   "pen": {
+    "id": "pen",
+    "label": "Combination-class share of DTaP-containing doses",
+    "group": "Competition & share",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.41,
+     "EU5": 0.92
+    },
+    "status": "draft",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "path": {
+     "method": "target",
+     "to": {
+      "US": 0.55,
+      "EU5": 0.95
+     },
+     "by": "2031",
+     "from": "2026-01",
+     "curve": "linear",
+     "granularity": "year"
+    },
+    "source": "Claims and tender awards by product (2026 level)",
+    "tags": [
+     "class"
+    ]
+   },
+   "mix_c1": {
+    "id": "mix_c1",
+    "label": "Share of doses through the public programme",
+    "group": "Channel & access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.53,
+     "EU5": 0.86
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Federal programme share of paediatric volume (about 52–57%); national programmes"
+   },
+   "share_c1": {
+    "id": "share_c1",
+    "label": "Brand share · public programme",
+    "group": "Competition & share",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.5,
+     "EU5": 0.36
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Contract award split; tender results",
+    "tags": [
+     "share",
+     "share_c1"
+    ]
+   },
+   "share_c2": {
+    "id": "share_c2",
+    "label": "Brand share · private sector",
+    "group": "Competition & share",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.46,
+     "EU5": 0.3
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Claims and distributor data",
+    "tags": [
+     "share",
+     "share_c2"
+    ]
+   },
+   "launch": {
+    "id": "launch",
+    "label": "Brand launch",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": {
+     "US": "2020-01",
+     "EU5": "2023-01"
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Approvals (actual)",
+    "tags": [
+     "launch"
+    ]
+   },
+   "t2p": {
+    "id": "t2p",
+    "label": "Years to peak share",
+    "group": "Competition & share",
+    "unit": "years",
+    "kind": "value",
+    "value": {
+     "US": 3,
+     "EU5": 3
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Combination vaccine analogs",
+    "tags": [
+     "t2p"
+    ]
+   },
+   "cap": {
+    "id": "cap",
+    "label": "Supply capacity, released doses per year",
+    "group": "Supply & phasing",
+    "unit": "count",
+    "kind": "value",
+    "value": {
+     "all": 5500000
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Supply planning",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "all": 0.02
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "S&OP supply plan (lots released); 18–36 month lead time",
+    "tags": [
+     "capacity"
+    ]
+   },
+   "capAvail": {
+    "id": "capAvail",
+    "label": "Expected capacity available after batch failures",
+    "group": "Supply & phasing",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.994
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Batch history: 5% chance of losing 12% of annual volume",
+    "tags": [
+     "capacity"
+    ]
+   },
+   "woc": {
+    "id": "woc",
+    "label": "Channel inventory cover (weeks)",
+    "group": "Supply & phasing",
+    "unit": "weeks",
+    "kind": "value",
+    "value": {
+     "US": 6,
+     "EU5": 5
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Distributor and ordering data"
+   },
+   "retR": {
+    "id": "retR",
+    "label": "Expired or returned doses (share of shipments)",
+    "group": "Supply & phasing",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.02,
+     "EU5": 0.012
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "ERP returns history"
+   },
+   "retCredit": {
+    "id": "retCredit",
+    "label": "Credit given on returns",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.9
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Commercial terms",
+    "tags": [
+     "gtn"
+    ]
+   },
+   "price_c1": {
+    "id": "price_c1",
+    "label": "Price per dose · Public programme",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 64,
+     "EU5": 21
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.01,
+      "EU5": 0
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "Contract and list price files (2026)",
+    "tags": [
+     "price",
+     "price_c1"
+    ]
+   },
+   "gtn_c1": {
+    "id": "gtn_c1",
+    "label": "Gross-to-net · Public programme",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.02,
+     "EU5": 0.05
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Finance GTN instance",
+    "tags": [
+     "gtn"
+    ]
+   },
+   "price_c2": {
+    "id": "price_c2",
+    "label": "Price per dose · Private sector",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 118,
+     "EU5": 39
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.01,
+      "EU5": 0
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "Contract and list price files (2026)",
+    "tags": [
+     "price",
+     "price_c2"
+    ]
+   },
+   "gtn_c2": {
+    "id": "gtn_c2",
+    "label": "Gross-to-net · Private sector",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.12,
+     "EU5": 0.06
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Finance GTN instance",
+    "tags": [
+     "gtn"
+    ]
+   }
+  },
+  "flow": {
+   "roots": [
+    {
+     "id": "births",
+     "label": "Births",
+     "children": [
+      {
+       "id": "start",
+       "label": "Start the series",
+       "children": [
+        {
+         "id": "doses",
+         "label": "Dose schedule",
+         "children": [
+          {
+           "id": "class",
+           "label": "Combination-class share",
+           "children": [
+            {
+             "id": "chan",
+             "label": "Channel",
+             "children": [
+              {
+               "id": "b_pub",
+               "label": "Public programme",
+               "children": [
+                {
+                 "id": "b1",
+                 "label": "Brand share",
+                 "children": [],
+                 "type": "multiply",
+                 "factors": [
+                  {
+                   "driver": "share_c1",
+                   "uptake": {
+                    "launch": "launch",
+                    "t2p": "t2p",
+                    "curve": "linear"
+                   },
+                   "max": 0.98
+                  }
+                 ],
+                 "tags": [
+                  "brand"
+                 ],
+                 "revenue": {
+                  "price": "price_c1",
+                  "gtn": "gtn_c1",
+                  "channel": "c1"
+                 }
+                }
+               ],
+               "type": "multiply",
+               "factors": [],
+               "shareDriver": "mix_c1",
+               "channel": "c1"
+              },
+              {
+               "id": "b_priv",
+               "label": "Private sector",
+               "children": [
+                {
+                 "id": "b2",
+                 "label": "Brand share",
+                 "children": [],
+                 "type": "multiply",
+                 "factors": [
+                  {
+                   "driver": "share_c2",
+                   "uptake": {
+                    "launch": "launch",
+                    "t2p": "t2p",
+                    "curve": "linear"
+                   },
+                   "max": 0.98
+                  }
+                 ],
+                 "tags": [
+                  "brand"
+                 ],
+                 "revenue": {
+                  "price": "price_c2",
+                  "gtn": "gtn_c2",
+                  "channel": "c2"
+                 }
+                }
+               ],
+               "type": "multiply",
+               "factors": [],
+               "channel": "c2"
+              }
+             ],
+             "type": "split"
+            }
+           ],
+           "type": "multiply",
+           "factors": [
+            {
+             "driver": "pen"
+            }
+           ]
+          }
+         ],
+         "type": "schedule",
+         "lateShare": "late",
+         "variants": [
+          {
+           "label": "3+1 schedule",
+           "doses": [
+            {
+             "label": "Dose 1",
+             "ageMonths": 2
+            },
+            {
+             "label": "Dose 2",
+             "ageMonths": 4,
+             "retention": "r2"
+            },
+            {
+             "label": "Dose 3",
+             "ageMonths": 6,
+             "retention": "r3"
+            },
+            {
+             "label": "Booster",
+             "ageMonths": 15,
+             "retention": "rB",
+             "eligibility": "boostHexa"
+            }
+           ]
+          },
+          {
+           "label": "2+1 schedule",
+           "share": "p21",
+           "doses": [
+            {
+             "label": "Dose 1",
+             "ageMonths": 3
+            },
+            {
+             "label": "Dose 2",
+             "ageMonths": 5,
+             "retention": "r2"
+            },
+            {
+             "label": "Booster",
+             "ageMonths": 12,
+             "retention": "rB",
+             "eligibility": "boostHexa"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "type": "multiply",
+       "factors": [
+        {
+         "driver": "init"
+        }
+       ],
+       "tags": [
+        "patients"
+       ]
+      }
+     ],
+     "type": "population",
+     "driver": "birth",
+     "scale": 1000000,
+     "mode": "annual",
+     "shape": [
+      0.08,
+      0.075,
+      0.0825,
+      0.08083333333333333,
+      0.08333333333333333,
+      0.08333333333333333,
+      0.08833333333333333,
+      0.09000000000000001,
+      0.08916666666666667,
+      0.08583333333333333,
+      0.08083333333333333,
+      0.08083333333333333
+     ],
+     "tags": [
+      "births"
+     ]
+    }
+   ]
+  },
+  "events": [
+   {
+    "id": "e3",
+    "name": "Competing hexavalent enters the US public contract",
+    "type": "Competitor launch",
+    "date": "2028-01",
+    "target": {
+     "driver": "share_c1"
+    },
+    "effect": "multiply",
+    "magnitude": -0.14,
+    "shape": "ramp",
+    "enabled": true,
+    "source": "Competitor filings",
+    "confidence": "medium",
+    "rampMonths": 36,
+    "markets": [
+     "US"
+    ]
+   },
+   {
+    "id": "e4",
+    "name": "US federal contract re-bid improves award share",
+    "type": "Contracting",
+    "date": "2027-01",
+    "target": {
+     "driver": "share_c1"
+    },
+    "effect": "multiply",
+    "magnitude": 0.1,
+    "shape": "step",
+    "enabled": false,
+    "source": "Agent monitor",
+    "confidence": "low",
+    "markets": [
+     "US"
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "More EU5 countries move to a 2+1 schedule",
+    "type": "Schedule change",
+    "date": "2029-01",
+    "target": {
+     "driver": "p21"
+    },
+    "effect": "add",
+    "magnitude": 0.25,
+    "shape": "ramp",
+    "enabled": true,
+    "source": "National committee reviews",
+    "confidence": "medium",
+    "rampMonths": 36,
+    "markets": [
+     "EU5"
+    ]
+   },
+   {
+    "id": "e6",
+    "name": "Largest EU5 national tender lost at re-bid",
+    "type": "Contracting",
+    "date": "2028-01",
+    "target": {
+     "driver": "share_c1"
+    },
+    "effect": "multiply",
+    "magnitude": -0.7,
+    "shape": "pulse",
+    "enabled": false,
+    "source": "Agent monitor",
+    "confidence": "low",
+    "pulseMonths": 36,
+    "markets": [
+     "EU5"
+    ]
+   },
+   {
+    "id": "e7",
+    "name": "Faster decline in births",
+    "type": "Demand",
+    "date": "2027-01",
+    "target": {
+     "driver": "birth"
+    },
+    "effect": "multiply",
+    "magnitude": -0.05,
+    "shape": "ramp",
+    "enabled": false,
+    "source": "Agent monitor",
+    "confidence": "low",
+    "rampMonths": 48
+   },
+   {
+    "id": "e8",
+    "name": "Batch failure or delayed lot release",
+    "type": "Supply",
+    "date": "2028-01",
+    "target": {
+     "tag": "capacity"
+    },
+    "effect": "multiply",
+    "magnitude": -0.25,
+    "shape": "pulse",
+    "enabled": false,
+    "source": "Agent monitor",
+    "confidence": "low",
+    "pulseMonths": 12
+   }
+  ],
+  "scenarios": [
+   {
+    "id": "base",
+    "name": "Base",
+    "kind": "base",
+    "probability": 0.5,
+    "narrative": "The pre-2025 schedule stays in force, a competing hexavalent enters the US public contract in 2028, and EU5 keeps drifting to 2+1.",
+    "multipliers": {},
+    "events": {}
+   },
+   {
+    "id": "up",
+    "name": "Upside",
+    "kind": "upside",
+    "probability": 0.25,
+    "multipliers": {
+     "pen": 1.04
+    },
+    "events": {
+     "e4": true
+    },
+    "narrative": "The federal contract re-bid improves award share and class penetration grows faster."
+   },
+   {
+    "id": "down",
+    "name": "Downside",
+    "kind": "downside",
+    "probability": 0.25,
+    "multipliers": {
+     "share_c2": 0.92
+    },
+    "events": {
+     "e6": true,
+     "e7": true,
+     "e8": true
+    },
+    "narrative": "An EU5 tender is lost, births fall faster and a batch failure hits 2028."
+   }
+  ],
+  "uncertain": [
+   "pen",
+   "share_c1",
+   "share_c2",
+   "init",
+   "rB",
+   "late",
+   "birth",
+   "price_c1",
+   "price_c2",
+   "mix_c1",
+   "cap"
+  ],
+  "valuation": {
+   "margin": 0.6,
+   "wacc": 0.085,
+   "baseYear": 2026,
+   "windowStart": 2026,
+   "windowEnd": 2035
+  },
+  "actuals": {
+   "boundary": "2026-09",
+   "anchorWindow": 3,
+   "decayMonths": 9,
+   "nodes": {
+    "b1": {
+     "US": {
+      "2022-03": 16836.97,
+      "2022-04": 19551.39,
+      "2022-05": 40431.9,
+      "2022-06": 43824.28,
+      "2022-07": 66082.76,
+      "2022-08": 71592.35,
+      "2022-09": 76087.33,
+      "2022-10": 79045.3,
+      "2022-11": 83017.98,
+      "2022-12": 81803.08,
+      "2023-01": 82264.43,
+      "2023-02": 82605.41,
+      "2023-03": 82055.69,
+      "2023-04": 81975.76,
+      "2023-05": 81513.34,
+      "2023-06": 81996.72,
+      "2023-07": 83082.64,
+      "2023-08": 82929.71,
+      "2023-09": 87096.08,
+      "2023-10": 86277.21,
+      "2023-11": 87679.53,
+      "2023-12": 83417.87,
+      "2024-01": 84844.27,
+      "2024-02": 82814.29,
+      "2024-03": 79288.19,
+      "2024-04": 77594.36,
+      "2024-05": 80968.63,
+      "2024-06": 79512.37,
+      "2024-07": 81477.93,
+      "2024-08": 81357.61,
+      "2024-09": 88060.62,
+      "2024-10": 85645.97,
+      "2024-11": 88058.68,
+      "2024-12": 85911.14,
+      "2025-01": 85614.84,
+      "2025-02": 83916.04,
+      "2025-03": 80419.63,
+      "2025-04": 78224,
+      "2025-05": 78344.37,
+      "2025-06": 75864.71,
+      "2025-07": 78169.86,
+      "2025-08": 79691.83,
+      "2025-09": 82885.78,
+      "2025-10": 87825.31,
+      "2025-11": 89835.01,
+      "2025-12": 87308.73,
+      "2026-01": 87109.77,
+      "2026-02": 87645.07,
+      "2026-03": 83563.31,
+      "2026-04": 82305.58,
+      "2026-05": 78648.21,
+      "2026-06": 77052.26,
+      "2026-07": 79881.66,
+      "2026-08": 77817.67,
+      "2026-09": 83995.37
+     },
+     "EU5": {
+      "2023-01": 5292.22,
+      "2023-02": 10450.39,
+      "2023-03": 15909.38,
+      "2023-04": 23413.59,
+      "2023-05": 29954.05,
+      "2023-06": 36408.31,
+      "2023-07": 43115.03,
+      "2023-08": 50560.93,
+      "2023-09": 55541.11,
+      "2023-10": 62732.83,
+      "2023-11": 70070.19,
+      "2023-12": 73578.83,
+      "2024-01": 78041.31,
+      "2024-02": 82646.95,
+      "2024-03": 89993.89,
+      "2024-04": 92581.57,
+      "2024-05": 100165.49,
+      "2024-06": 106001.82,
+      "2024-07": 112674.87,
+      "2024-08": 120938.95,
+      "2024-09": 133780.39,
+      "2024-10": 142093.13,
+      "2024-11": 147687.86,
+      "2024-12": 153637.56,
+      "2025-01": 155980.46,
+      "2025-02": 154757.28,
+      "2025-03": 163381.79,
+      "2025-04": 158627.52,
+      "2025-05": 164751.45,
+      "2025-06": 169977.6,
+      "2025-07": 185814.23,
+      "2025-08": 191587.85,
+      "2025-09": 205665.63,
+      "2025-10": 221032.68,
+      "2025-11": 224900.74,
+      "2025-12": 237313.14,
+      "2026-01": 231256.24,
+      "2026-02": 224983.31,
+      "2026-03": 217808.11,
+      "2026-04": 216051.87,
+      "2026-05": 206421.65,
+      "2026-06": 212493.1,
+      "2026-07": 208780.65,
+      "2026-08": 210647.74,
+      "2026-09": 219200.36
+     }
+    },
+    "b2": {
+     "US": {
+      "2022-03": 13364.68,
+      "2022-04": 16199.64,
+      "2022-05": 32672.42,
+      "2022-06": 36477.22,
+      "2022-07": 53591.21,
+      "2022-08": 57189.05,
+      "2022-09": 62464.51,
+      "2022-10": 64854.84,
+      "2022-11": 66836.71,
+      "2022-12": 68389.48,
+      "2023-01": 67535.78,
+      "2023-02": 66936.21,
+      "2023-03": 67918.49,
+      "2023-04": 66082.52,
+      "2023-05": 68055.3,
+      "2023-06": 66477.87,
+      "2023-07": 70117.23,
+      "2023-08": 67840.81,
+      "2023-09": 70902.49,
+      "2023-10": 70312.3,
+      "2023-11": 72356.07,
+      "2023-12": 69245.64,
+      "2024-01": 69704.68,
+      "2024-02": 66321.87,
+      "2024-03": 65846.72,
+      "2024-04": 64862.27,
+      "2024-05": 65696.09,
+      "2024-06": 65704.96,
+      "2024-07": 68324.73,
+      "2024-08": 67734.31,
+      "2024-09": 71455.62,
+      "2024-10": 71131.83,
+      "2024-11": 72543.46,
+      "2024-12": 70944.85,
+      "2025-01": 70317.16,
+      "2025-02": 69168.9,
+      "2025-03": 67864.26,
+      "2025-04": 65138.95,
+      "2025-05": 63744.54,
+      "2025-06": 63598.1,
+      "2025-07": 65417.67,
+      "2025-08": 66418.7,
+      "2025-09": 69989.98,
+      "2025-10": 71715.02,
+      "2025-11": 74334.83,
+      "2025-12": 72239.31,
+      "2026-01": 73374.56,
+      "2026-02": 70611.48,
+      "2026-03": 69477.43,
+      "2026-04": 64467,
+      "2026-05": 66651.8,
+      "2026-06": 61837.96,
+      "2026-07": 63269.09,
+      "2026-08": 64676.29,
+      "2026-09": 66506.88
+     },
+     "EU5": {
+      "2023-01": 737.86,
+      "2023-02": 1446.16,
+      "2023-03": 2137.8,
+      "2023-04": 3127.07,
+      "2023-05": 3988.63,
+      "2023-06": 4847.21,
+      "2023-07": 5737.12,
+      "2023-08": 6752.67,
+      "2023-09": 7769.2,
+      "2023-10": 8379.38,
+      "2023-11": 9405.24,
+      "2023-12": 10150.73,
+      "2024-01": 10667.18,
+      "2024-02": 11342.76,
+      "2024-03": 11755.64,
+      "2024-04": 12527.07,
+      "2024-05": 13395.99,
+      "2024-06": 14481.61,
+      "2024-07": 15655.44,
+      "2024-08": 16521.91,
+      "2024-09": 17844.26,
+      "2024-10": 19380.66,
+      "2024-11": 19712.52,
+      "2024-12": 20848.79,
+      "2025-01": 21382.05,
+      "2025-02": 21062.85,
+      "2025-03": 21368.07,
+      "2025-04": 21420.78,
+      "2025-05": 22773.02,
+      "2025-06": 23173.77,
+      "2025-07": 24272.34,
+      "2025-08": 26465.98,
+      "2025-09": 28033.07,
+      "2025-10": 29356.51,
+      "2025-11": 31296.92,
+      "2025-12": 31270.64,
+      "2026-01": 32076.06,
+      "2026-02": 29729.67,
+      "2026-03": 29383.45,
+      "2026-04": 29303.72,
+      "2026-05": 28628.28,
+      "2026-06": 28819.14,
+      "2026-07": 27675.82,
+      "2026-08": 28175.03,
+      "2026-09": 28866.4
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,900 @@
+{
+ "template": {
+  "id": "nestara",
+  "name": "Nestara · Infant seasonal protection",
+  "family": "Infant seasonal protection",
+  "therapyArea": "Vaccines",
+  "description": "Infants born in season are protected at birth; those born before are caught up at season start; high-risk children get a second-season dose a year later.",
+  "kind": "vaccine"
+ },
+ "model": {
+  "currency": "USD",
+  "volumeUnit": "doses",
+  "supply": {
+   "enabled": true,
+   "capacity": [
+    {
+     "driver": "cap"
+    },
+    {
+     "driver": "capAvail"
+    }
+   ],
+   "inventoryWeeks": "woc",
+   "returnsRate": "retR",
+   "returnsCredit": "retCredit",
+   "recognition": "sellIn"
+  },
+  "groups": [
+   "Population & burden",
+   "Policy & recommendation",
+   "Coverage & completion",
+   "Competition & share",
+   "Channel & access",
+   "Supply & phasing",
+   "Price & GTN",
+   "Launch & timing"
+  ],
+  "id": "nestara",
+  "name": "Nestara",
+  "meta": {
+   "brand": "Nestara",
+   "generic": "Long-acting infant RSV monoclonal antibody",
+   "code": "VX-410",
+   "therapyArea": "Vaccines",
+   "family": "Infant seasonal protection",
+   "indication": "Protection of infants through their first RSV season",
+   "lifecycle": "Growth",
+   "archetype": "Infant seasonal protection · birth cohorts split by timing relative to the season",
+   "description": "Infants born in season are protected at birth; those born before are caught up at season start; high-risk children get a second-season dose a year later.",
+   "question": "How fast does protection grow against the competing long-acting product and maternal vaccination, and is supply enough at season start?",
+   "signals": [
+    {
+     "id": "s1",
+     "date": "2026-11-06",
+     "source": "Disease surveillance",
+     "type": "Epidemiology",
+     "head": "Season onset two weeks earlier than the 10-year median",
+     "detail": "Early onset raises early-season demand.",
+     "event": {
+      "id": "sg1",
+      "name": "Early, strong season",
+      "type": "Epidemiology",
+      "date": "2026-07",
+      "target": {
+       "tag": "coverage"
+      },
+      "effect": "multiply",
+      "magnitude": 0.04,
+      "shape": "pulse",
+      "enabled": true,
+      "source": "Agent monitor",
+      "confidence": "medium",
+      "pulseMonths": 12
+     }
+    }
+   ]
+  },
+  "timeline": {
+   "start": "2022-07",
+   "end": "2036-06",
+   "yearStartMonth": 7
+  },
+  "markets": [
+   {
+    "id": "US",
+    "name": "United States"
+   },
+   {
+    "id": "EU5",
+    "name": "EU5",
+    "note": "DE, FR, IT, ES, UK"
+   }
+  ],
+  "channels": [
+   {
+    "id": "c1",
+    "name": "Public programme"
+   },
+   {
+    "id": "c2",
+    "name": "Private and hospital"
+   }
+  ],
+  "drivers": {
+   "birth": {
+    "id": "birth",
+    "label": "Annual births",
+    "group": "Population & burden",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "US": 3.6,
+     "EU5": 2.9
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": -0.006,
+      "EU5": -0.012
+     },
+     "from": "2026-07",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "National vital statistics (2026)",
+    "tags": [
+     "births"
+    ]
+   },
+   "bornIn": {
+    "id": "bornIn",
+    "label": "Share of births occurring in season",
+    "group": "Population & burden",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.5,
+     "EU5": 0.5
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Monthly births × season window"
+   },
+   "capIn": {
+    "id": "capIn",
+    "label": "Protection rate, infants born in season",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.66,
+     "EU5": 0.5
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Birth-hospital administration",
+    "tags": [
+     "coverage"
+    ]
+   },
+   "capCatch": {
+    "id": "capCatch",
+    "label": "Protection rate, infants born before the season",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.42,
+     "EU5": 0.3
+    },
+    "status": "draft",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Outpatient claims",
+    "tags": [
+     "coverage"
+    ]
+   },
+   "hr": {
+    "id": "hr",
+    "label": "High-risk share of last season’s cohort",
+    "group": "Population & burden",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.04,
+     "EU5": 0.035
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Registry: prematurity and comorbidity"
+   },
+   "cap2": {
+    "id": "cap2",
+    "label": "Second-season uptake in high-risk children",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.55,
+     "EU5": 0.4
+    },
+    "status": "confirmed",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "source": "Early-season administration data",
+    "tags": [
+     "coverage"
+    ]
+   },
+   "share": {
+    "id": "share",
+    "label": "Brand share of infant protection",
+    "group": "Competition & share",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.7,
+     "EU5": 0.62
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Product-level administration data",
+    "tags": [
+     "share"
+    ]
+   },
+   "launch": {
+    "id": "launch",
+    "label": "Brand launch season",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": {
+     "US": "2023-07",
+     "EU5": "2024-07"
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Approvals (actual)",
+    "tags": [
+     "launch"
+    ]
+   },
+   "t2p": {
+    "id": "t2p",
+    "label": "Years to peak share",
+    "group": "Competition & share",
+    "unit": "years",
+    "kind": "value",
+    "value": {
+     "US": 1,
+     "EU5": 1.5
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Seasonal launch analogs",
+    "tags": [
+     "t2p"
+    ]
+   },
+   "mix_c1": {
+    "id": "mix_c1",
+    "label": "Share of doses through the public programme",
+    "group": "Channel & access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.5,
+     "EU5": 0.85
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Programme ordering data"
+   },
+   "cap": {
+    "id": "cap",
+    "label": "Supply capacity, released doses per year",
+    "group": "Supply & phasing",
+    "unit": "count",
+    "kind": "value",
+    "value": {
+     "all": 2400000
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Supply planning",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "all": 0.1
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "S&OP supply plan (lots released); 18–36 month lead time",
+    "tags": [
+     "capacity"
+    ]
+   },
+   "capAvail": {
+    "id": "capAvail",
+    "label": "Expected capacity available after batch failures",
+    "group": "Supply & phasing",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.994
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Batch history: 5% chance of losing 12% of annual volume",
+    "tags": [
+     "capacity"
+    ]
+   },
+   "woc": {
+    "id": "woc",
+    "label": "Channel inventory cover (weeks)",
+    "group": "Supply & phasing",
+    "unit": "weeks",
+    "kind": "value",
+    "value": {
+     "US": 6,
+     "EU5": 5
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Distributor and ordering data"
+   },
+   "retR": {
+    "id": "retR",
+    "label": "Expired or returned doses (share of shipments)",
+    "group": "Supply & phasing",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.05,
+     "EU5": 0.03
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "ERP returns history"
+   },
+   "retCredit": {
+    "id": "retCredit",
+    "label": "Credit given on returns",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.9
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Commercial terms",
+    "tags": [
+     "gtn"
+    ]
+   },
+   "price_c1": {
+    "id": "price_c1",
+    "label": "Price per dose · Public programme",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 340,
+     "EU5": 195
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.02,
+      "EU5": 0
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "Contract and list price files (2026)",
+    "tags": [
+     "price",
+     "price_c1"
+    ]
+   },
+   "gtn_c1": {
+    "id": "gtn_c1",
+    "label": "Gross-to-net · Public programme",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.03,
+     "EU5": 0.06
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Finance GTN instance",
+    "tags": [
+     "gtn"
+    ]
+   },
+   "price_c2": {
+    "id": "price_c2",
+    "label": "Price per dose · Private and hospital",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 520,
+     "EU5": 260
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.02,
+      "EU5": 0
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "Contract and list price files (2026)",
+    "tags": [
+     "price",
+     "price_c2"
+    ]
+   },
+   "gtn_c2": {
+    "id": "gtn_c2",
+    "label": "Gross-to-net · Private and hospital",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.11,
+     "EU5": 0.08
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Finance GTN instance",
+    "tags": [
+     "gtn"
+    ]
+   }
+  },
+  "flow": {
+   "roots": [
+    {
+     "id": "births",
+     "label": "Births this season",
+     "children": [
+      {
+       "id": "timing",
+       "label": "Birth timing",
+       "children": [
+        {
+         "id": "in",
+         "label": "Born in season",
+         "children": [
+          {
+           "id": "pin",
+           "label": "Protected at birth",
+           "children": [
+            {
+             "id": "pin_br",
+             "label": "Brand share",
+             "children": [
+              {
+               "id": "pin_ch",
+               "label": "Channel",
+               "children": [
+                {
+                 "id": "pin_c1",
+                 "label": "Public programme",
+                 "children": [],
+                 "type": "multiply",
+                 "factors": [],
+                 "shareDriver": "mix_c1",
+                 "channel": "c1",
+                 "revenue": {
+                  "price": "price_c1",
+                  "gtn": "gtn_c1",
+                  "channel": "c1"
+                 }
+                },
+                {
+                 "id": "pin_c2",
+                 "label": "Private and hospital",
+                 "children": [],
+                 "type": "multiply",
+                 "factors": [],
+                 "channel": "c2",
+                 "revenue": {
+                  "price": "price_c2",
+                  "gtn": "gtn_c2",
+                  "channel": "c2"
+                 }
+                }
+               ],
+               "type": "split"
+              }
+             ],
+             "type": "multiply",
+             "factors": [
+              {
+               "driver": "share",
+               "uptake": {
+                "launch": "launch",
+                "t2p": "t2p",
+                "curve": "fast"
+               },
+               "max": 0.98
+              }
+             ],
+             "tags": [
+              "brand"
+             ]
+            }
+           ],
+           "type": "multiply",
+           "factors": [
+            {
+             "driver": "capIn"
+            }
+           ],
+           "tags": [
+            "patients"
+           ]
+          }
+         ],
+         "type": "multiply",
+         "factors": [],
+         "shareDriver": "bornIn"
+        },
+        {
+         "id": "pre",
+         "label": "Born before the season",
+         "children": [
+          {
+           "id": "pc",
+           "label": "Caught up at season start",
+           "children": [
+            {
+             "id": "pc_br",
+             "label": "Brand share",
+             "children": [
+              {
+               "id": "pc_ch",
+               "label": "Channel",
+               "children": [
+                {
+                 "id": "pc_c1",
+                 "label": "Public programme",
+                 "children": [],
+                 "type": "multiply",
+                 "factors": [],
+                 "shareDriver": "mix_c1",
+                 "channel": "c1",
+                 "revenue": {
+                  "price": "price_c1",
+                  "gtn": "gtn_c1",
+                  "channel": "c1"
+                 }
+                },
+                {
+                 "id": "pc_c2",
+                 "label": "Private and hospital",
+                 "children": [],
+                 "type": "multiply",
+                 "factors": [],
+                 "channel": "c2",
+                 "revenue": {
+                  "price": "price_c2",
+                  "gtn": "gtn_c2",
+                  "channel": "c2"
+                 }
+                }
+               ],
+               "type": "split"
+              }
+             ],
+             "type": "multiply",
+             "factors": [
+              {
+               "driver": "share",
+               "uptake": {
+                "launch": "launch",
+                "t2p": "t2p",
+                "curve": "fast"
+               },
+               "max": 0.98
+              }
+             ],
+             "tags": [
+              "brand"
+             ]
+            }
+           ],
+           "type": "multiply",
+           "factors": [
+            {
+             "driver": "capCatch"
+            }
+           ],
+           "tags": [
+            "patients"
+           ]
+          }
+         ],
+         "type": "multiply",
+         "factors": []
+        }
+       ],
+       "type": "split"
+      }
+     ],
+     "type": "population",
+     "driver": "birth",
+     "scale": 1000000,
+     "mode": "annual",
+     "shape": [
+      0.09,
+      0.04,
+      0.02,
+      0.01,
+      0,
+      0,
+      0,
+      0.03,
+      0.18,
+      0.28,
+      0.2,
+      0.15
+     ],
+     "tags": [
+      "births"
+     ]
+    },
+    {
+     "id": "b0",
+     "label": "Last season’s cohort",
+     "children": [
+      {
+       "id": "lag",
+       "label": "One season later",
+       "children": [
+        {
+         "id": "hr",
+         "label": "High-risk children",
+         "children": [
+          {
+           "id": "c2",
+           "label": "Second-season dose",
+           "children": [
+            {
+             "id": "c2_br",
+             "label": "Brand share",
+             "children": [
+              {
+               "id": "c2_ch",
+               "label": "Channel",
+               "children": [
+                {
+                 "id": "c2_c1",
+                 "label": "Public programme",
+                 "children": [],
+                 "type": "multiply",
+                 "factors": [],
+                 "shareDriver": "mix_c1",
+                 "channel": "c1",
+                 "revenue": {
+                  "price": "price_c1",
+                  "gtn": "gtn_c1",
+                  "channel": "c1"
+                 }
+                },
+                {
+                 "id": "c2_c2",
+                 "label": "Private and hospital",
+                 "children": [],
+                 "type": "multiply",
+                 "factors": [],
+                 "channel": "c2",
+                 "revenue": {
+                  "price": "price_c2",
+                  "gtn": "gtn_c2",
+                  "channel": "c2"
+                 }
+                }
+               ],
+               "type": "split"
+              }
+             ],
+             "type": "multiply",
+             "factors": [
+              {
+               "driver": "share",
+               "uptake": {
+                "launch": "launch",
+                "t2p": "t2p",
+                "curve": "fast"
+               },
+               "max": 0.98
+              }
+             ],
+             "tags": [
+              "brand"
+             ]
+            }
+           ],
+           "type": "multiply",
+           "factors": [
+            {
+             "driver": "cap2"
+            }
+           ],
+           "tags": [
+            "patients"
+           ]
+          }
+         ],
+         "type": "multiply",
+         "factors": [
+          {
+           "driver": "hr"
+          }
+         ]
+        }
+       ],
+       "type": "delay",
+       "months": 12
+      }
+     ],
+     "type": "population",
+     "driver": "birth",
+     "scale": 1000000,
+     "mode": "annual",
+     "shape": [
+      0.09,
+      0.04,
+      0.02,
+      0.01,
+      0,
+      0,
+      0,
+      0.03,
+      0.18,
+      0.28,
+      0.2,
+      0.15
+     ]
+    }
+   ]
+  },
+  "events": [
+   {
+    "id": "e1",
+    "name": "Second long-acting product launches (competitor)",
+    "type": "Competitor launch",
+    "date": "2027-07",
+    "target": {
+     "driver": "share"
+    },
+    "effect": "multiply",
+    "magnitude": -0.14,
+    "shape": "ramp",
+    "enabled": true,
+    "source": "Competitor approval timeline",
+    "confidence": "medium",
+    "rampMonths": 36
+   },
+   {
+    "id": "e2",
+    "name": "Maternal vaccination uptake grows",
+    "type": "Competitor launch",
+    "date": "2026-07",
+    "target": {
+     "driver": "share"
+    },
+    "effect": "multiply",
+    "magnitude": -0.06,
+    "shape": "ramp",
+    "enabled": true,
+    "source": "Maternal immunisation survey",
+    "confidence": "medium",
+    "rampMonths": 48
+   },
+   {
+    "id": "e3",
+    "name": "Catch-up window expanded to infants up to 12 months",
+    "type": "Recommendation",
+    "date": "2028-07",
+    "target": {
+     "driver": "capCatch"
+    },
+    "effect": "multiply",
+    "magnitude": 0.08,
+    "shape": "step",
+    "enabled": false,
+    "source": "Agent monitor",
+    "confidence": "low"
+   },
+   {
+    "id": "e5",
+    "name": "Lot-release delay at start of season",
+    "type": "Supply",
+    "date": "2027-07",
+    "target": {
+     "driver": "cap"
+    },
+    "effect": "multiply",
+    "magnitude": -0.1,
+    "shape": "pulse",
+    "enabled": false,
+    "source": "Agent monitor",
+    "confidence": "low",
+    "pulseMonths": 12
+   }
+  ],
+  "scenarios": [
+   {
+    "id": "base",
+    "name": "Base",
+    "kind": "base",
+    "probability": 0.5,
+    "narrative": "A second long-acting competitor from 2027 and growing maternal vaccination trim share; supply is sufficient after 2025.",
+    "multipliers": {},
+    "events": {}
+   },
+   {
+    "id": "up",
+    "name": "Upside",
+    "kind": "upside",
+    "probability": 0.25,
+    "multipliers": {
+     "share": 1.05
+    },
+    "events": {
+     "e3": true
+    },
+    "narrative": "The catch-up window widens and share holds."
+   },
+   {
+    "id": "down",
+    "name": "Downside",
+    "kind": "downside",
+    "probability": 0.25,
+    "multipliers": {
+     "share": 0.9
+    },
+    "events": {
+     "e5": true
+    },
+    "narrative": "A lot-release delay in 2027/28 and faster competitor uptake reduce share."
+   }
+  ],
+  "uncertain": [
+   "capIn",
+   "capCatch",
+   "cap2",
+   "share",
+   "bornIn",
+   "birth",
+   "price_c1",
+   "price_c2"
+  ],
+  "valuation": {
+   "margin": 0.68,
+   "wacc": 0.09,
+   "baseYear": 2026,
+   "windowStart": 2026,
+   "windowEnd": 2035
+  }
+ }
+}

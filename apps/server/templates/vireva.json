@@ -1,0 +1,1108 @@
+{
+ "template": {
+  "id": "vireva",
+  "name": "Vireva · Adult course and stock",
+  "family": "Adult course and stock",
+  "therapyArea": "Vaccines",
+  "description": "A protected stock rises towards a coverage ceiling; each year captures part of the gap; mortality and ageing move people out and in. Starts become a two-dose course with completion, then brand share and channels.",
+  "kind": "vaccine"
+ },
+ "model": {
+  "currency": "USD",
+  "volumeUnit": "doses",
+  "supply": {
+   "enabled": true,
+   "capacity": [
+    {
+     "driver": "cap"
+    },
+    {
+     "driver": "capAvail"
+    }
+   ],
+   "inventoryWeeks": "woc",
+   "returnsRate": "retR",
+   "returnsCredit": "retCredit",
+   "recognition": "sellIn"
+  },
+  "groups": [
+   "Population & burden",
+   "Policy & recommendation",
+   "Coverage & completion",
+   "Competition & share",
+   "Channel & access",
+   "Supply & phasing",
+   "Price & GTN",
+   "Launch & timing"
+  ],
+  "id": "vireva",
+  "name": "Vireva",
+  "meta": {
+   "brand": "Vireva",
+   "generic": "Adjuvanted recombinant zoster-class vaccine",
+   "code": "VX-205",
+   "therapyArea": "Vaccines",
+   "family": "Adult course and stock",
+   "indication": "Prevention of disease in adults 50+",
+   "lifecycle": "Growth",
+   "archetype": "Adult course · standing unvaccinated pool worked down and refilled by ageing-in",
+   "description": "A protected stock rises towards a coverage ceiling; each year captures part of the gap; mortality and ageing move people out and in. Starts become a two-dose course with completion, then brand share and channels.",
+   "question": "How long does the backlog last, what is the steady state after it, and how much does a booster recommendation add?",
+   "signals": [
+    {
+     "id": "s1",
+     "date": "2026-11-05",
+     "source": "NITAG & regulatory calendar",
+     "type": "Recommendation",
+     "head": "EU5 review body publishes a draft recommendation for adults 50+",
+     "detail": "Positive for 65+; 50–64 limited to risk groups.",
+     "event": {
+      "id": "sg1",
+      "name": "EU5 restricts 50–64 to risk groups",
+      "type": "Recommendation",
+      "date": "2027-01",
+      "target": {
+       "driver": "sizeB"
+      },
+      "effect": "multiply",
+      "magnitude": -0.35,
+      "shape": "step",
+      "enabled": true,
+      "source": "Agent monitor",
+      "confidence": "medium",
+      "markets": [
+       "EU5"
+      ]
+     }
+    },
+    {
+     "id": "s2",
+     "date": "2026-10-18",
+     "source": "Claims",
+     "type": "Demand",
+     "head": "Dose-2 completion falling in pharmacy for three quarters",
+     "detail": "69% vs 72% assumed.",
+     "event": {
+      "id": "sg3",
+      "name": "Lower dose-2 completion",
+      "type": "Demand",
+      "date": "2026-01",
+      "target": {
+       "driver": "comp"
+      },
+      "effect": "add",
+      "magnitude": -0.025,
+      "shape": "step",
+      "enabled": true,
+      "source": "Agent monitor",
+      "confidence": "medium",
+      "markets": [
+       "US"
+      ]
+     }
+    }
+   ]
+  },
+  "timeline": {
+   "start": "2022-01",
+   "end": "2036-12",
+   "yearStartMonth": 1
+  },
+  "markets": [
+   {
+    "id": "US",
+    "name": "United States"
+   },
+   {
+    "id": "EU5",
+    "name": "EU5",
+    "note": "DE, FR, IT, ES, UK"
+   },
+   {
+    "id": "JP",
+    "name": "Japan"
+   }
+  ],
+  "channels": [
+   {
+    "id": "c1",
+    "name": "Retail and pharmacy"
+   },
+   {
+    "id": "c2",
+    "name": "Provider office"
+   },
+   {
+    "id": "c3",
+    "name": "Public and institutional"
+   }
+  ],
+  "drivers": {
+   "sizeA": {
+    "id": "sizeA",
+    "label": "Adults 65+ population",
+    "group": "Population & burden",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "US": 62.7,
+     "EU5": 69.8,
+     "JP": 36.3
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.022,
+      "EU5": 0.014,
+      "JP": -0.001
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "UN WPP 2024 (2026)",
+    "tags": [
+     "pop"
+    ]
+   },
+   "ceilA": {
+    "id": "ceilA",
+    "label": "Coverage ceiling, Adults 65+",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.62,
+     "EU5": 0.5,
+     "JP": 0.46
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Analog: adult conjugate and zoster-class coverage",
+    "tags": [
+     "coverage"
+    ]
+   },
+   "exitA": {
+    "id": "exitA",
+    "label": "Yearly exit from the protected pool, Adults 65+",
+    "group": "Population & burden",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.062
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Life tables"
+   },
+   "entryA": {
+    "id": "entryA",
+    "label": "Yearly ageing-in, Adults 65+",
+    "group": "Population & burden",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.055
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Single-year population"
+   },
+   "sizeB": {
+    "id": "sizeB",
+    "label": "Adults 50–64 population",
+    "group": "Population & burden",
+    "unit": "millions",
+    "kind": "value",
+    "value": {
+     "US": 63,
+     "EU5": 81.4,
+     "JP": 26.4
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Forecast lead",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0,
+      "EU5": -0.002,
+      "JP": -0.01
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "UN WPP 2024 (2026)",
+    "tags": [
+     "pop"
+    ]
+   },
+   "ceilB": {
+    "id": "ceilB",
+    "label": "Coverage ceiling, Adults 50–64",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.42,
+     "EU5": 0.3,
+     "JP": 0.28
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Analog: adult conjugate and zoster-class coverage",
+    "tags": [
+     "coverage"
+    ]
+   },
+   "exitB": {
+    "id": "exitB",
+    "label": "Yearly exit from the protected pool, Adults 50–64",
+    "group": "Population & burden",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.085
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Life tables"
+   },
+   "entryB": {
+    "id": "entryB",
+    "label": "Yearly ageing-in, Adults 50–64",
+    "group": "Population & burden",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.075
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Single-year population"
+   },
+   "prior": {
+    "id": "prior",
+    "label": "Entrants already protected",
+    "group": "Population & burden",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.12
+    },
+    "status": "confirmed",
+    "confidence": "low",
+    "owner": "Forecaster",
+    "source": "Coverage in the feeder age band"
+   },
+   "capture1": {
+    "id": "capture1",
+    "label": "First-season capture of the unvaccinated gap",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.1,
+     "EU5": 0.08,
+     "JP": 0.07
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Calibrated to launch-season actuals"
+   },
+   "capture": {
+    "id": "capture",
+    "label": "Steady-state yearly capture of the gap",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.065,
+     "EU5": 0.05,
+     "JP": 0.045
+    },
+    "status": "draft",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Calibration to actuals",
+    "tags": [
+     "capture"
+    ]
+   },
+   "comp": {
+    "id": "comp",
+    "label": "Course completion (dose 2 given)",
+    "group": "Coverage & completion",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.72,
+     "EU5": 0.8,
+     "JP": 0.85
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Claims: dose 2 within 6 months",
+    "tags": [
+     "ret"
+    ]
+   },
+   "share": {
+    "id": "share",
+    "label": "Brand share of class doses",
+    "group": "Competition & share",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.78,
+     "EU5": 0.7,
+     "JP": 0.82
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Order-of-entry analog",
+    "tags": [
+     "share"
+    ]
+   },
+   "launch": {
+    "id": "launch",
+    "label": "Recommendation and brand availability",
+    "group": "Launch & timing",
+    "unit": "date",
+    "kind": "date",
+    "value": {
+     "US": "2024-01",
+     "EU5": "2027-01",
+     "JP": "2028-01"
+    },
+    "status": "draft",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "NITAG decisions (US actual; others expected)",
+    "tags": [
+     "launch"
+    ]
+   },
+   "t2p": {
+    "id": "t2p",
+    "label": "Years to peak share",
+    "group": "Competition & share",
+    "unit": "years",
+    "kind": "value",
+    "value": {
+     "all": 0.5
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Vaccine launch analogs",
+    "tags": [
+     "t2p"
+    ]
+   },
+   "mix_c1": {
+    "id": "mix_c1",
+    "label": "Share of doses · retail and pharmacy",
+    "group": "Channel & access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.55,
+     "EU5": 0,
+     "JP": 0
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Pharmacy panel"
+   },
+   "mix_c2": {
+    "id": "mix_c2",
+    "label": "Share of doses · provider office",
+    "group": "Channel & access",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.35,
+     "EU5": 0,
+     "JP": 0.9
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "Distributor panel"
+   },
+   "cap": {
+    "id": "cap",
+    "label": "Supply capacity, released doses per year",
+    "group": "Supply & phasing",
+    "unit": "count",
+    "kind": "value",
+    "value": {
+     "all": 9800000
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Supply planning",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "all": 0.05
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "S&OP supply plan (lots released); 18–36 month lead time",
+    "tags": [
+     "capacity"
+    ]
+   },
+   "capAvail": {
+    "id": "capAvail",
+    "label": "Expected capacity available after batch failures",
+    "group": "Supply & phasing",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.994
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Batch history: 5% chance of losing 12% of annual volume",
+    "tags": [
+     "capacity"
+    ]
+   },
+   "woc": {
+    "id": "woc",
+    "label": "Channel inventory cover (weeks)",
+    "group": "Supply & phasing",
+    "unit": "weeks",
+    "kind": "value",
+    "value": {
+     "US": 6,
+     "EU5": 5,
+     "JP": 5
+    },
+    "status": "confirmed",
+    "confidence": "medium",
+    "owner": "Forecaster",
+    "source": "Distributor and ordering data"
+   },
+   "retR": {
+    "id": "retR",
+    "label": "Expired or returned doses (share of shipments)",
+    "group": "Supply & phasing",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.02,
+     "EU5": 0.015,
+     "JP": 0.015
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "source": "ERP returns history"
+   },
+   "retCredit": {
+    "id": "retCredit",
+    "label": "Credit given on returns",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "all": 0.9
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Commercial terms",
+    "tags": [
+     "gtn"
+    ]
+   },
+   "price_c1": {
+    "id": "price_c1",
+    "label": "Price per dose · Retail and pharmacy",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 192,
+     "EU5": 0,
+     "JP": 0
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.02,
+      "EU5": 0,
+      "JP": -0.01
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "Contract and list price files (2026)",
+    "tags": [
+     "price",
+     "price_c1"
+    ]
+   },
+   "gtn_c1": {
+    "id": "gtn_c1",
+    "label": "Gross-to-net · Retail and pharmacy",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.2,
+     "EU5": 0,
+     "JP": 0
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Finance GTN instance",
+    "tags": [
+     "gtn"
+    ]
+   },
+   "price_c2": {
+    "id": "price_c2",
+    "label": "Price per dose · Provider office",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 188,
+     "EU5": 0,
+     "JP": 96
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.02,
+      "EU5": 0,
+      "JP": -0.01
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "Contract and list price files (2026)",
+    "tags": [
+     "price",
+     "price_c2"
+    ]
+   },
+   "gtn_c2": {
+    "id": "gtn_c2",
+    "label": "Gross-to-net · Provider office",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.17,
+     "EU5": 0,
+     "JP": 0.03
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Finance GTN instance",
+    "tags": [
+     "gtn"
+    ]
+   },
+   "price_c3": {
+    "id": "price_c3",
+    "label": "Price per dose · Public and institutional",
+    "group": "Price & GTN",
+    "unit": "currency",
+    "kind": "value",
+    "value": {
+     "US": 152,
+     "EU5": 82,
+     "JP": 90
+    },
+    "status": "confirmed",
+    "confidence": "high",
+    "owner": "Forecaster",
+    "path": {
+     "method": "growth",
+     "growth": {
+      "US": 0.02,
+      "EU5": 0,
+      "JP": -0.01
+     },
+     "from": "2026-01",
+     "step": "annual",
+     "granularity": "year"
+    },
+    "source": "Contract and list price files (2026)",
+    "tags": [
+     "price",
+     "price_c3"
+    ]
+   },
+   "gtn_c3": {
+    "id": "gtn_c3",
+    "label": "Gross-to-net · Public and institutional",
+    "group": "Price & GTN",
+    "unit": "pct",
+    "kind": "rate",
+    "value": {
+     "US": 0.08,
+     "EU5": 0.1,
+     "JP": 0.04
+    },
+    "status": "locked",
+    "confidence": "high",
+    "owner": "Finance",
+    "source": "Finance GTN instance",
+    "tags": [
+     "gtn"
+    ]
+   }
+  },
+  "flow": {
+   "roots": [
+    {
+     "id": "popA",
+     "label": "Adults 65+",
+     "children": [
+      {
+       "id": "gapA",
+       "label": "Course starts from the unvaccinated gap",
+       "children": [
+        {
+         "id": "doA",
+         "label": "Two-dose course",
+         "children": [
+          {
+           "id": "brA",
+           "label": "Brand share",
+           "children": [
+            {
+             "id": "chA_ch",
+             "label": "Channel",
+             "children": [
+              {
+               "id": "chA_c1",
+               "label": "Retail and pharmacy",
+               "children": [],
+               "type": "multiply",
+               "factors": [],
+               "shareDriver": "mix_c1",
+               "channel": "c1",
+               "revenue": {
+                "price": "price_c1",
+                "gtn": "gtn_c1",
+                "channel": "c1"
+               }
+              },
+              {
+               "id": "chA_c2",
+               "label": "Provider office",
+               "children": [],
+               "type": "multiply",
+               "factors": [],
+               "shareDriver": "mix_c2",
+               "channel": "c2",
+               "revenue": {
+                "price": "price_c2",
+                "gtn": "gtn_c2",
+                "channel": "c2"
+               }
+              },
+              {
+               "id": "chA_c3",
+               "label": "Public and institutional",
+               "children": [],
+               "type": "multiply",
+               "factors": [],
+               "channel": "c3",
+               "revenue": {
+                "price": "price_c3",
+                "gtn": "gtn_c3",
+                "channel": "c3"
+               }
+              }
+             ],
+             "type": "split"
+            }
+           ],
+           "type": "multiply",
+           "factors": [
+            {
+             "driver": "share",
+             "uptake": {
+              "launch": "launch",
+              "t2p": "t2p",
+              "curve": "fast"
+             },
+             "max": 0.98
+            }
+           ],
+           "tags": [
+            "brand"
+           ]
+          }
+         ],
+         "type": "schedule",
+         "variants": [
+          {
+           "label": "Course",
+           "doses": [
+            {
+             "label": "Dose 1",
+             "ageMonths": 0
+            },
+            {
+             "label": "Dose 2",
+             "ageMonths": 3,
+             "retention": "comp"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "type": "coverageGap",
+       "launch": "launch",
+       "ceiling": [
+        {
+         "driver": "ceilA"
+        }
+       ],
+       "exitRate": "exitA",
+       "entryRate": "entryA",
+       "entryFactors": [
+        {
+         "driver": "prior"
+        }
+       ],
+       "seasonStartMonth": 1,
+       "phase": [
+        0.05,
+        0.05,
+        0.06,
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.11,
+        0.14,
+        0.13,
+        0.1,
+        0.06
+       ],
+       "capture": "capture",
+       "firstSeasonCapture": "capture1",
+       "tags": [
+        "patients"
+       ]
+      }
+     ],
+     "type": "population",
+     "driver": "sizeA",
+     "scale": 1000000,
+     "mode": "level",
+     "tags": [
+      "pop"
+     ]
+    },
+    {
+     "id": "popB",
+     "label": "Adults 50–64",
+     "children": [
+      {
+       "id": "gapB",
+       "label": "Course starts from the unvaccinated gap",
+       "children": [
+        {
+         "id": "doB",
+         "label": "Two-dose course",
+         "children": [
+          {
+           "id": "brB",
+           "label": "Brand share",
+           "children": [
+            {
+             "id": "chB_ch",
+             "label": "Channel",
+             "children": [
+              {
+               "id": "chB_c1",
+               "label": "Retail and pharmacy",
+               "children": [],
+               "type": "multiply",
+               "factors": [],
+               "shareDriver": "mix_c1",
+               "channel": "c1",
+               "revenue": {
+                "price": "price_c1",
+                "gtn": "gtn_c1",
+                "channel": "c1"
+               }
+              },
+              {
+               "id": "chB_c2",
+               "label": "Provider office",
+               "children": [],
+               "type": "multiply",
+               "factors": [],
+               "shareDriver": "mix_c2",
+               "channel": "c2",
+               "revenue": {
+                "price": "price_c2",
+                "gtn": "gtn_c2",
+                "channel": "c2"
+               }
+              },
+              {
+               "id": "chB_c3",
+               "label": "Public and institutional",
+               "children": [],
+               "type": "multiply",
+               "factors": [],
+               "channel": "c3",
+               "revenue": {
+                "price": "price_c3",
+                "gtn": "gtn_c3",
+                "channel": "c3"
+               }
+              }
+             ],
+             "type": "split"
+            }
+           ],
+           "type": "multiply",
+           "factors": [
+            {
+             "driver": "share",
+             "uptake": {
+              "launch": "launch",
+              "t2p": "t2p",
+              "curve": "fast"
+             },
+             "max": 0.98
+            }
+           ],
+           "tags": [
+            "brand"
+           ]
+          }
+         ],
+         "type": "schedule",
+         "variants": [
+          {
+           "label": "Course",
+           "doses": [
+            {
+             "label": "Dose 1",
+             "ageMonths": 0
+            },
+            {
+             "label": "Dose 2",
+             "ageMonths": 3,
+             "retention": "comp"
+            }
+           ]
+          }
+         ]
+        }
+       ],
+       "type": "coverageGap",
+       "launch": "launch",
+       "ceiling": [
+        {
+         "driver": "ceilB"
+        }
+       ],
+       "exitRate": "exitB",
+       "entryRate": "entryB",
+       "entryFactors": [
+        {
+         "driver": "prior"
+        }
+       ],
+       "seasonStartMonth": 1,
+       "phase": [
+        0.05,
+        0.05,
+        0.06,
+        0.06,
+        0.07,
+        0.08,
+        0.09,
+        0.11,
+        0.14,
+        0.13,
+        0.1,
+        0.06
+       ],
+       "capture": "capture",
+       "firstSeasonCapture": "capture1",
+       "tags": [
+        "patients"
+       ]
+      }
+     ],
+     "type": "population",
+     "driver": "sizeB",
+     "scale": 1000000,
+     "mode": "level",
+     "tags": [
+      "pop"
+     ]
+    }
+   ]
+  },
+  "events": [
+   {
+    "id": "e1",
+    "name": "Second adjuvanted competitor launches",
+    "type": "Competitor launch",
+    "date": "2028-01",
+    "target": {
+     "driver": "share"
+    },
+    "effect": "multiply",
+    "magnitude": -0.22,
+    "shape": "ramp",
+    "enabled": true,
+    "source": "Competitor Phase 3 timeline",
+    "confidence": "medium",
+    "rampMonths": 36
+   },
+   {
+    "id": "e3",
+    "name": "Recommendation extended to at-risk adults 50–64",
+    "type": "Recommendation",
+    "date": "2028-01",
+    "target": {
+     "driver": "ceilB"
+    },
+    "effect": "multiply",
+    "magnitude": 0.12,
+    "shape": "step",
+    "enabled": false,
+    "source": "NITAG agenda",
+    "confidence": "low"
+   },
+   {
+    "id": "e4",
+    "name": "Pharmacy network contracting win",
+    "type": "Contracting",
+    "date": "2027-01",
+    "target": {
+     "driver": "share"
+    },
+    "effect": "multiply",
+    "magnitude": 0.05,
+    "shape": "step",
+    "enabled": true,
+    "source": "Signed agreement",
+    "confidence": "high",
+    "markets": [
+     "US"
+    ]
+   },
+   {
+    "id": "e5",
+    "name": "Safety communication lowers uptake",
+    "type": "Safety",
+    "date": "2028-01",
+    "target": {
+     "tag": "capture"
+    },
+    "effect": "multiply",
+    "magnitude": -0.06,
+    "shape": "ramp",
+    "enabled": false,
+    "source": "Pharmacovigilance signal watch",
+    "confidence": "low",
+    "rampMonths": 24
+   }
+  ],
+  "scenarios": [
+   {
+    "id": "base",
+    "name": "Base",
+    "kind": "base",
+    "probability": 0.5,
+    "narrative": "The backlog depletes through 2028; a second competitor enters in 2028; no booster within the horizon.",
+    "multipliers": {},
+    "events": {}
+   },
+   {
+    "id": "up",
+    "name": "Upside",
+    "kind": "upside",
+    "probability": 0.25,
+    "multipliers": {
+     "capture": 1.12
+    },
+    "events": {
+     "e3": true
+    },
+    "narrative": "Recommendation extends to more at-risk adults and capture improves."
+   },
+   {
+    "id": "down",
+    "name": "Downside",
+    "kind": "downside",
+    "probability": 0.25,
+    "multipliers": {
+     "share": 0.9
+    },
+    "events": {
+     "e5": true
+    },
+    "narrative": "A safety communication slows uptake and the competitor takes share faster."
+   }
+  ],
+  "uncertain": [
+   "capture",
+   "capture1",
+   "ceilA",
+   "share",
+   "comp",
+   "price_c1",
+   "sizeA"
+  ],
+  "valuation": {
+   "margin": 0.7,
+   "wacc": 0.09,
+   "baseYear": 2026,
+   "windowStart": 2026,
+   "windowEnd": 2035
+  }
+ }
+}

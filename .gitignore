@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+apps/server/data
+**/*.db
+**/*.db-*
+**/secret.key
+**/demo-login.txt
+.claude
+.env
+.env.*
+**/.DS_Store
+
+*.pem
+*.log
+*.tsbuildinfo
